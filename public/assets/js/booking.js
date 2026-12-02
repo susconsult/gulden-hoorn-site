@@ -10,9 +10,9 @@
       choose: 'Kies eerst je data', pay: function (s) { return 'Betaal ' + s + ' en boek'; }, req: 'Verstuur je boekingsaanvraag',
       payNote: 'Je betaalt veilig via de betaalpagina van Viva Wallet. Daarna krijg je meteen een bevestiging.',
       testNote: 'Testmodus: online betalen is nog niet actief. Je aanvraag komt bij ons binnen en we nemen contact met je op.',
-      testPrice: 'Let op: de prijzen zijn nog testprijzen.', busy: 'bezet', free: 'vrij', selected: 'gekozen',
+      testPrice: 'Let op: de prijzen zijn nog testprijzen.', unitLine: function (p, b, m) { return p + ' per nacht voor ' + b + ' pers. · max. ' + m; }, busy: 'bezet', free: 'vrij', selected: 'gekozen',
       sending: 'Even geduld…', fields: 'Vul je naam, e-mail en telefoon in en ga akkoord met de voorwaarden.', ts: 'Even wachten: de beveiligingscontrole is nog niet klaar.',
-      errors: { taken: 'Net iemand anders voor: deze nachten zijn intussen bezet. Kies andere data.', calendar: 'De agenda is even niet bereikbaar. Probeer het over een paar minuten opnieuw.', payment: 'De betaalpagina is even niet bereikbaar. Probeer opnieuw.', minNights: 'Je verblijf is te kort.', guests: 'Kies het aantal personen.', email: 'Dat e-mailadres klopt niet.', phone: 'Dat telefoonnummer klopt niet.', name: 'Vul je naam in.', turnstile: 'De beveiligingscontrole is mislukt. Probeer opnieuw.', rate: 'Te veel pogingen. Probeer later opnieuw.', other: 'Er ging iets mis. Probeer opnieuw of mail naar holiday@deguldenhoorn.be.' },
+      errors: { unit: 'Kies een woning.', taken: 'Net iemand anders voor: deze nachten zijn intussen bezet. Kies andere data.', calendar: 'De agenda is even niet bereikbaar. Probeer het over een paar minuten opnieuw.', payment: 'De betaalpagina is even niet bereikbaar. Probeer opnieuw.', minNights: 'Je verblijf is te kort.', guests: 'Kies het aantal personen.', email: 'Dat e-mailadres klopt niet.', phone: 'Dat telefoonnummer klopt niet.', name: 'Vul je naam in.', turnstile: 'De beveiligingscontrole is mislukt. Probeer opnieuw.', rate: 'Te veel pogingen. Probeer later opnieuw.', other: 'Er ging iets mis. Probeer opnieuw of mail naar holiday@deguldenhoorn.be.' },
       night: function (n) { return n + (n > 1 ? ' nachten' : ' nacht'); }, loadErr: 'De kalender kon niet laden. Herlaad de pagina of mail naar holiday@deguldenhoorn.be.',
     },
     fr: {
@@ -21,9 +21,9 @@
       choose: 'Choisissez d’abord vos dates', pay: function (s) { return 'Payer ' + s + ' et réserver'; }, req: 'Envoyer votre demande',
       payNote: 'Vous payez en toute sécurité via la page de paiement de Viva Wallet. Vous recevez ensuite une confirmation.',
       testNote: 'Mode test : le paiement en ligne n’est pas encore actif. Votre demande nous parvient et nous vous contactons.',
-      testPrice: 'Attention : les prix sont encore des prix de test.', busy: 'occupé', free: 'libre', selected: 'choisi',
+      testPrice: 'Attention : les prix sont encore des prix de test.', unitLine: function (p, b, m) { return p + ' par nuit pour ' + b + ' pers. · max. ' + m; }, busy: 'occupé', free: 'libre', selected: 'choisi',
       sending: 'Un instant…', fields: 'Indiquez votre nom, e-mail et téléphone et acceptez les conditions.', ts: 'Un instant : le contrôle de sécurité n’est pas encore prêt.',
-      errors: { taken: 'Quelqu’un a été plus rapide : ces nuits sont maintenant occupées. Choisissez d’autres dates.', calendar: 'Le calendrier est momentanément indisponible. Réessayez dans quelques minutes.', payment: 'La page de paiement est momentanément indisponible. Réessayez.', minNights: 'Votre séjour est trop court.', guests: 'Choisissez le nombre de personnes.', email: 'Cette adresse e-mail n’est pas valable.', phone: 'Ce numéro de téléphone n’est pas valable.', name: 'Indiquez votre nom.', turnstile: 'Le contrôle de sécurité a échoué. Réessayez.', rate: 'Trop de tentatives. Réessayez plus tard.', other: 'Une erreur est survenue. Réessayez ou écrivez à holiday@deguldenhoorn.be.' },
+      errors: { unit: 'Choisissez un logement.', taken: 'Quelqu’un a été plus rapide : ces nuits sont maintenant occupées. Choisissez d’autres dates.', calendar: 'Le calendrier est momentanément indisponible. Réessayez dans quelques minutes.', payment: 'La page de paiement est momentanément indisponible. Réessayez.', minNights: 'Votre séjour est trop court.', guests: 'Choisissez le nombre de personnes.', email: 'Cette adresse e-mail n’est pas valable.', phone: 'Ce numéro de téléphone n’est pas valable.', name: 'Indiquez votre nom.', turnstile: 'Le contrôle de sécurité a échoué. Réessayez.', rate: 'Trop de tentatives. Réessayez plus tard.', other: 'Une erreur est survenue. Réessayez ou écrivez à holiday@deguldenhoorn.be.' },
       night: function (n) { return n + (n > 1 ? ' nuits' : ' nuit'); }, loadErr: 'Le calendrier n’a pas pu être chargé. Rechargez la page ou écrivez à holiday@deguldenhoorn.be.',
     },
   }[l];
@@ -38,22 +38,41 @@
   var long = function (s) { return LF.format(D(s)); };
   var MF = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-  var st = { busy: {}, s: null, today: null, last: null, cin: null, cout: null, view: null, pay: 'test' };
+  var st = { busy: {}, s: null, today: null, last: null, cin: null, cout: null, view: null, pay: 'test', unit: null };
+  var ugrid = document.querySelector('#bk-units .ugrid');
   var months = $('cal-months'), hint = $('cal-hint'), form = $('bk-form'), msg = $('bk-msg'), btn = $('bk-submit'), ts = $('bk-ts');
 
   function load() {
-    return fetch('/api/availability').then(function (r) { return r.json(); }).then(function (d) {
+    return fetch('/api/availability' + (st.unit ? '?unit=' + encodeURIComponent(st.unit) : '')).then(function (r) { return r.json(); }).then(function (d) {
       if (!d.ok) throw new Error();
       st.busy = {}; d.busy.forEach(function (n) { st.busy[n] = 1; });
-      st.s = d.settings; st.today = d.today; st.last = d.lastDay; st.pay = d.payment;
+      st.s = d.settings; st.today = d.today; st.last = d.lastDay; st.pay = d.payment; st.unit = d.unit;
       if (!st.view) st.view = d.today.slice(0, 8) + '01';
-      fillInfo(); fillGuests(); render(); summary();
+      // gekozen data nog vrij in deze woning? anders opnieuw kiezen
+      if (st.cin && (!canArrive(st.cin) || (st.cout && !rangeFree(st.cin, st.cout)))) { st.cin = st.cout = null; }
+      fillUnits(); fillInfo(); fillGuests(); render(); summary();
     }).catch(function () { months.innerHTML = '<p class="msg-err">' + T.loadErr + '</p>'; });
+  }
+  var U = function () { for (var i = 0; i < st.s.units.length; i++) if (st.s.units[i].id === st.unit) return st.s.units[i]; return st.s.units[0]; };
+  var uname = function (u) { return l === 'fr' ? u.nameFr : u.nameNl; };
+  function fillUnits() {
+    ugrid.innerHTML = '';
+    st.s.units.forEach(function (u) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ucard'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', u.id === st.unit ? 'true' : 'false');
+      b.innerHTML = '<b></b><span></span>';
+      b.children[0].textContent = uname(u);
+      b.children[1].textContent = T.unitLine(money(u.price), u.baseGuests, u.maxGuests);
+      b.addEventListener('click', function () { if (st.unit === u.id) return; st.unit = u.id; months.setAttribute('aria-busy', 'true'); load().then(function () { months.removeAttribute('aria-busy'); }); });
+      ugrid.appendChild(b);
+    });
+    ugrid.parentNode.setAttribute('role', 'radiogroup');
   }
 
   function fillInfo() {
     var s = st.s;
-    var vals = { maxGuests: s.maxGuests, checkinTime: s.checkinTime, checkoutTime: s.checkoutTime, minNights: s.minNights, pricePerNight: money(s.pricePerNight) };
+    var u0 = s.units[0], num = function (v) { return new Intl.NumberFormat(loc, { maximumFractionDigits: 2 }).format(v); };
+    var vals = { maxGuests: Math.max.apply(null, s.units.map(function (u) { return u.maxGuests; })), checkinTime: s.checkinTime, checkoutTime: s.checkoutTime, minNights: s.minNights, price: num(Math.min.apply(null, s.units.map(function (u) { return u.price; }))), extra: num(Math.min.apply(null, s.units.map(function (u) { return u.extraPerPerson; }))), baseGuests: u0.baseGuests };
     [].forEach.call(document.querySelectorAll('[data-set]'), function (el) { var k = el.getAttribute('data-set'); if (k in vals) el.textContent = vals[k]; });
     [].forEach.call(document.querySelectorAll('[data-test]'), function (el) { el.hidden = !s.testPrices; });
     $('bk-pricenote').textContent = s.testPrices ? T.testPrice : '';
@@ -62,8 +81,9 @@
   function fillGuests() {
     var sel = $('bk-guests'), cur = parseInt(sel.value || '2', 10);
     sel.innerHTML = '';
-    for (var i = 1; i <= st.s.maxGuests; i++) { var o = document.createElement('option'); o.value = i; o.textContent = i; sel.appendChild(o); }
-    sel.value = Math.min(cur, st.s.maxGuests);
+    var max = U().maxGuests;
+    for (var i = 1; i <= max; i++) { var o = document.createElement('option'); o.value = i; o.textContent = i; sel.appendChild(o); }
+    sel.value = Math.min(cur, max);
   }
 
   function rangeFree(a, b) { for (var d = a; d < b; d = add(d, 1)) if (st.busy[d]) return false; return true; }
@@ -116,16 +136,18 @@
 
   function quote() {
     if (!st.cin || !st.cout) return null;
-    var n = nights(st.cin, st.cout), g = parseInt($('bk-guests').value, 10) || 1, s = st.s;
-    var lodging = Math.round(s.pricePerNight * 100) * n, clean = Math.round(s.cleaningFee * 100), tax = Math.round(s.touristTaxPerPersonNight * 100) * n * g;
-    return { n: n, lodging: lodging / 100, clean: clean / 100, tax: tax / 100, total: (lodging + clean + tax) / 100 };
+    var n = nights(st.cin, st.cout), g = parseInt($('bk-guests').value, 10) || 1, s = st.s, u = U();
+    var perNight = Math.round((u.price + Math.max(0, g - u.baseGuests) * u.extraPerPerson) * 100);
+    var lodging = perNight * n, clean = Math.round(s.cleaningFee * 100), tax = Math.round(s.touristTaxPerPersonNight * 100) * n * g;
+    return { n: n, perNight: perNight / 100, lodging: lodging / 100, clean: clean / 100, tax: tax / 100, total: (lodging + clean + tax) / 100 };
   }
   function summary() {
     var q = quote(), s = st.s;
+    $('s-unit').textContent = uname(U());
     $('s-in').textContent = st.cin ? long(st.cin) + ', ' + s.checkinTime : '–';
     $('s-out').textContent = st.cout ? long(st.cout) + ', ' + s.checkoutTime : '–';
     $('s-n').textContent = q ? T.night(q.n) : '–';
-    $('s-lodging').textContent = q ? q.n + ' × ' + money(s.pricePerNight) : '–';
+    $('s-lodging').textContent = q ? q.n + ' × ' + money(q.perNight) : '–';
     $('s-clean-row').hidden = !(s.cleaningFee > 0); $('s-clean').textContent = money(s.cleaningFee);
     $('s-tax-row').hidden = !(s.touristTaxPerPersonNight > 0); $('s-tax').textContent = q ? money(q.tax) : '–';
     $('s-total').textContent = q ? money(q.total) : '–';
@@ -146,7 +168,7 @@
     var token = window.ghTs ? window.ghTs.token(ts) : '';
     if (!token) { startTs(); msg.className = 'msg-err'; msg.textContent = T.ts; return; }
     var body = {
-      checkin: st.cin, checkout: st.cout, guests: parseInt($('bk-guests').value, 10), name: $('bk-name').value, email: $('bk-email').value,
+      unit: st.unit, checkin: st.cin, checkout: st.cout, guests: parseInt($('bk-guests').value, 10), name: $('bk-name').value, email: $('bk-email').value,
       phone: $('bk-phone').value, note: $('bk-note').value, terms: $('bk-terms').checked, website: $('bk-web').value, lang: l, turnstile: token,
     };
     var label = btn.textContent; btn.disabled = true; btn.textContent = T.sending;

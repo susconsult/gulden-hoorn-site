@@ -11,23 +11,26 @@ const SESSION_DAYS = 30;
 const LOGIN_MIN = 15;
 
 const DEFAULT_SETTINGS = {
-  pricePerNight: 1,
+  // twee vakantiewoningen in hetzelfde pand; elk een eigen agenda in Google Calendar
+  units: [
+    { id: 'v1', nameNl: 'Verdieping 1', nameFr: '1er étage', price: 160, baseGuests: 2, extraPerPerson: 25, maxGuests: 4 },
+    { id: 'v2', nameNl: 'Verdieping 2', nameFr: '2e étage', price: 160, baseGuests: 2, extraPerPerson: 25, maxGuests: 4 },
+  ],
   cleaningFee: 0,
   touristTaxPerPersonNight: 0,
   minNights: 1,
-  maxGuests: 4,
   checkinTime: '15:00',
   checkoutTime: '11:00',
   monthsAhead: 12,
-  testPrices: true,
-  cancelNl: 'Annuleren is kosteloos tot 14 dagen voor aankomst. Daarna wordt het volledige bedrag aangerekend. (Voorstel, nog te bevestigen.)',
-  cancelFr: "L'annulation est gratuite jusqu'à 14 jours avant l'arrivée. Ensuite, le montant total est dû. (Proposition, encore à confirmer.)",
-  termsNl: 'Deze verhuurvoorwaarden zijn een voorstel en worden nog aangevuld door De Gulden Hoorn.\n\nAankomst vanaf het aankomstuur, vertrek voor het vertrekuur.\nRoken is niet toegelaten in het huis.\nHet maximum aantal gasten mag niet overschreden worden.\nLaat het huis achter zoals je het aantrof.',
-  termsFr: "Ces conditions de location sont une proposition et seront encore complétées par De Gulden Hoorn.\n\nArrivée à partir de l'heure d'arrivée, départ avant l'heure de départ.\nIl est interdit de fumer dans la maison.\nLe nombre maximum de personnes ne peut pas être dépassé.\nLaissez la maison comme vous l'avez trouvée.",
+  testPrices: false,
+  cancelNl: 'Annuleren is kosteloos tot 7 dagen voor aankomst: je krijgt het volledige bedrag terug.\nVanaf 7 dagen voor aankomst betaal je 50% van het bedrag.\nVanaf 2 dagen voor aankomst is het volledige bedrag verschuldigd.',
+  cancelFr: "L'annulation est gratuite jusqu'à 7 jours avant l'arrivée : le montant total vous est remboursé.\nÀ partir de 7 jours avant l'arrivée, 50 % du montant est dû.\nÀ partir de 2 jours avant l'arrivée, le montant total est dû.",
+  termsNl: 'Deze verhuurvoorwaarden zijn een voorstel en worden nog aangevuld door De Gulden Hoorn.\n\nAankomst vanaf het aankomstuur, vertrek voor het vertrekuur.\nRoken is niet toegelaten in de woning.\nHet maximum aantal gasten mag niet overschreden worden.\nLaat de woning achter zoals je ze aantrof.',
+  termsFr: "Ces conditions de location sont une proposition et seront encore complétées par De Gulden Hoorn.\n\nArrivée à partir de l'heure d'arrivée, départ avant l'heure de départ.\nIl est interdit de fumer dans le logement.\nLe nombre maximum de personnes ne peut pas être dépassé.\nLaissez le logement comme vous l'avez trouvé.",
 };
 const SETTING_TYPES = {
-  pricePerNight: 'money', cleaningFee: 'money', touristTaxPerPersonNight: 'money',
-  minNights: 'int', maxGuests: 'int', monthsAhead: 'int',
+  units: 'units', cleaningFee: 'money', touristTaxPerPersonNight: 'money',
+  minNights: 'int', monthsAhead: 'int',
   checkinTime: 'time', checkoutTime: 'time', testPrices: 'bool',
   cancelNl: 'text', cancelFr: 'text', termsNl: 'text', termsFr: 'text',
 };
@@ -89,9 +92,12 @@ async function ensureSchema(env) {
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL)`),
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS log (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, kind TEXT NOT NULL, detail TEXT)`),
   ]);
+  try { await env.DB.prepare("ALTER TABLE bookings ADD COLUMN unit TEXT NOT NULL DEFAULT 'v1'").run(); } catch (e) { /* kolom bestaat al */ }
   schemaReady = true;
 }
 const nowIso = () => new Date().toISOString();
+const unitOf = (s, id) => s.units.find((u) => u.id === id);
+const unitName = (s, id, lang) => { const u = unitOf(s, id); return u ? (lang === 'fr' ? u.nameFr : u.nameNl) : id; };
 async function logEvent(env, kind, detail) {
   try { await env.DB.prepare('INSERT INTO log (at, kind, detail) VALUES (?,?,?)').bind(nowIso(), kind, String(detail).slice(0, 2000)).run(); } catch (e) { /* niets */ }
 }
@@ -100,6 +106,7 @@ async function getSettings(env) {
   const rows = (await env.DB.prepare('SELECT key, value FROM settings').all()).results || [];
   const s = { ...DEFAULT_SETTINGS };
   for (const r of rows) if (r.key in DEFAULT_SETTINGS) { try { s[r.key] = JSON.parse(r.value); } catch (e) { /* negeer */ } }
+  if (!Array.isArray(s.units) || s.units.length !== DEFAULT_SETTINGS.units.length) s.units = DEFAULT_SETTINGS.units;
   return s;
 }
 
@@ -151,19 +158,20 @@ async function gas(env, action, data) {
   }
 }
 
-async function googleBusy(env, { fresh = false } = {}) {
+async function googleBusy(env, unit, { fresh = false } = {}) {
+  const key = 'gbusy:' + unit;
   if (!env.APPS_SCRIPT_URL) return { ok: true, nights: [], skipped: true };
   if (!fresh) {
-    const c = await env.DB.prepare("SELECT value, updated_at FROM cache WHERE key = 'gbusy'").first();
+    const c = await env.DB.prepare('SELECT value, updated_at FROM cache WHERE key = ?').bind(key).first();
     if (c && Date.now() - Date.parse(c.updated_at) < 120000) return { ok: true, nights: JSON.parse(c.value) };
   }
   const from = todayBrussels();
-  const d = await gas(env, 'busy', { from, to: addDays(from, 400) });
+  const d = await gas(env, 'busy', { from, to: addDays(from, 400), unit });
   if (d.ok && Array.isArray(d.nights)) {
-    await env.DB.prepare("INSERT OR REPLACE INTO cache (key, value, updated_at) VALUES ('gbusy', ?, ?)").bind(JSON.stringify(d.nights), nowIso()).run();
+    await env.DB.prepare('INSERT OR REPLACE INTO cache (key, value, updated_at) VALUES (?, ?, ?)').bind(key, JSON.stringify(d.nights), nowIso()).run();
     return { ok: true, nights: d.nights };
   }
-  const c = await env.DB.prepare("SELECT value FROM cache WHERE key = 'gbusy'").first();
+  const c = await env.DB.prepare('SELECT value FROM cache WHERE key = ?').bind(key).first();
   return { ok: false, nights: c ? JSON.parse(c.value) : [] };
 }
 
@@ -202,7 +210,7 @@ async function vivaCreateOrder(env, b) {
     headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
     body: JSON.stringify({
       amount: b.amount_cents, // bedrag in eurocent
-      customerTrns: (b.lang === 'fr' ? 'Maison de vacances De Gulden Hoorn ' : 'Vakantiehuis De Gulden Hoorn ') + b.checkin + ' > ' + b.checkout,
+      customerTrns: (b.lang === 'fr' ? 'Maison de vacances De Gulden Hoorn ' : 'Vakantiewoning De Gulden Hoorn ') + (b.unitLabel || '') + ' ' + b.checkin + ' > ' + b.checkout,
       customer: { email: b.email, fullName: b.name, phone: b.phone, requestLang: b.lang === 'fr' ? 'fr-BE' : 'nl-BE' },
       paymentTimeout: HOLD_MIN * 60 - 300,
       merchantTrns: b.ref,
@@ -232,26 +240,29 @@ function vivaAmountMatches(amount, cents) {
 
 /* ---------------- beschikbaarheid en prijs ---------------- */
 
-async function siteBusyNights(env, { fresh = false, excludeId = null } = {}) {
+async function siteBusyNights(env, unit, { fresh = false, excludeId = null } = {}) {
   const today = todayBrussels();
   const rows = (await env.DB.prepare(
-    `SELECT id, checkin, checkout, status, hold_until FROM bookings WHERE checkout > ? AND (status IN ('confirmed','request') OR (status = 'pending' AND hold_until > ?))`
-  ).bind(today, nowIso()).all()).results || [];
+    `SELECT id, checkin, checkout, status, hold_until FROM bookings WHERE unit = ? AND checkout > ? AND (status IN ('confirmed','request') OR (status = 'pending' AND hold_until > ?))`
+  ).bind(unit, today, nowIso()).all()).results || [];
   const set = new Set();
   for (const r of rows) if (r.id !== excludeId) for (const n of nightList(r.checkin, r.checkout)) set.add(n);
-  const g = await googleBusy(env, { fresh });
+  const g = await googleBusy(env, unit, { fresh });
   for (const n of g.nights) set.add(n);
   return { nights: set, googleOk: g.ok };
 }
 
-function quote(s, nights, guests) {
-  const night = Math.round(Number(s.pricePerNight) * 100);
+function quote(s, unit, nights, guests) {
+  const u = unitOf(s, unit);
+  const night = Math.round((Number(u.price) + Math.max(0, guests - u.baseGuests) * Number(u.extraPerPerson)) * 100);
   const cleaning = Math.round(Number(s.cleaningFee) * 100);
   const tax = Math.round(Number(s.touristTaxPerPersonNight) * 100) * nights * guests;
   return { nights, perNight: night, lodging: night * nights, cleaning, tax, total: night * nights + cleaning + tax };
 }
 
-function validateStay(s, checkin, checkout, guests) {
+function validateStay(s, unit, checkin, checkout, guests) {
+  const u = unitOf(s, unit);
+  if (!u) return 'unit';
   const today = todayBrussels();
   if (!isDate(checkin) || !isDate(checkout)) return 'dates';
   if (checkin < today) return 'past';
@@ -261,7 +272,7 @@ function validateStay(s, checkin, checkout, guests) {
   if (n > 60) return 'tooLong';
   const lastDay = addDays(today, Math.round(s.monthsAhead * 30.5));
   if (checkout > lastDay) return 'tooFar';
-  if (!Number.isInteger(guests) || guests < 1 || guests > s.maxGuests) return 'guests';
+  if (!Number.isInteger(guests) || guests < 1 || guests > u.maxGuests) return 'guests';
   return null;
 }
 
@@ -270,6 +281,7 @@ function validateStay(s, checkin, checkout, guests) {
 function bookingDescription(b) {
   return [
     'Boeking ' + b.ref + (b.status === 'request' ? ' (AANVRAAG, NIET BETAALD: testmodus)' : ' (betaald via Viva)'),
+    'Woning: ' + (b.unitName || b.unit),
     'Naam: ' + b.name, 'E-mail: ' + b.email, 'Telefoon: ' + b.phone,
     'Personen: ' + b.guests, 'Nachten: ' + b.nights, 'Bedrag: ' + euro(b.amount_cents),
     'Taal: ' + b.lang.toUpperCase(), b.note ? 'Opmerking: ' + b.note : '',
@@ -284,7 +296,7 @@ const T = {
     hi: (b) => 'Dag ' + esc(b.name.split(' ')[0]) + ',',
     ok: 'Bedankt voor je boeking. Je betaling is goed ontvangen, het vakantiehuis is voor jou gereserveerd.',
     req: 'Bedankt voor je aanvraag. Online betalen is nog niet actief: we nemen zo snel mogelijk contact met je op om je verblijf te bevestigen.',
-    arrive: 'Aankomst', leave: 'Vertrek', guests: 'Personen', total: 'Totaal', ref: 'Boekingsnummer',
+    arrive: 'Aankomst', leave: 'Vertrek', guests: 'Personen', unit: 'Woning', total: 'Totaal', ref: 'Boekingsnummer',
     from: 'vanaf', until: 'tot',
     end: 'Vragen? Antwoord gewoon op deze mail.<br>Tot binnenkort op de Grote Markt.<br><br>De Gulden Hoorn<br>Grote Markt 15, 1500 Halle',
   },
@@ -294,7 +306,7 @@ const T = {
     hi: (b) => 'Bonjour ' + esc(b.name.split(' ')[0]) + ',',
     ok: 'Merci pour votre réservation. Votre paiement a bien été reçu, la maison de vacances vous est réservée.',
     req: "Merci pour votre demande. Le paiement en ligne n'est pas encore actif : nous vous contactons au plus vite pour confirmer votre séjour.",
-    arrive: 'Arrivée', leave: 'Départ', guests: 'Personnes', total: 'Total', ref: 'Numéro de réservation',
+    arrive: 'Arrivée', leave: 'Départ', guests: 'Personnes', unit: 'Logement', total: 'Total', ref: 'Numéro de réservation',
     from: 'à partir de', until: "jusqu'à",
     end: 'Une question ? Répondez simplement à cet e-mail.<br>À bientôt sur la Grand-Place.<br><br>De Gulden Hoorn<br>Grote Markt 15, 1500 Hal',
   },
@@ -307,20 +319,23 @@ function mailWrap(inner) {
 
 async function afterBooking(env, b, settings) {
   const t = T[b.lang] || T.nl;
+  b.unitName = unitName(settings, b.unit, 'nl');
+  const unitGuest = unitName(settings, b.unit, b.lang);
   const title = (b.status === 'request' ? 'AANVRAAG ' : 'Boeking ') + b.name + ' (' + b.guests + ' p.) ' + b.ref;
-  const ev = await gas(env, 'event_create', { title, start: b.checkin, end: b.checkout, description: bookingDescription(b) });
+  const ev = await gas(env, 'event_create', { unit: b.unit, title, start: b.checkin, end: b.checkout, description: bookingDescription(b) });
   if (ev.ok && ev.eventId) await env.DB.prepare('UPDATE bookings SET event_id = ? WHERE id = ?').bind(ev.eventId, b.id).run();
-  await env.DB.prepare("DELETE FROM cache WHERE key = 'gbusy'").run();
+  await env.DB.prepare("DELETE FROM cache WHERE key LIKE 'gbusy%'").run();
   await gas(env, 'sheet_append', {
     tab: 'Boekingen',
     row: {
-      Datum: nowIso().slice(0, 16).replace('T', ' '), Boekingsnummer: b.ref, Status: b.status === 'request' ? 'aanvraag (testmodus)' : 'betaald',
+      Datum: nowIso().slice(0, 16).replace('T', ' '), Boekingsnummer: b.ref, Status: b.status === 'request' ? 'aanvraag (testmodus)' : 'betaald', Woning: b.unitName,
       Aankomst: b.checkin, Vertrek: b.checkout, Nachten: b.nights, Personen: b.guests, Naam: b.name, 'E-mail': b.email, Telefoon: b.phone,
       Bedrag: (b.amount_cents / 100).toFixed(2), Taal: b.lang, Opmerking: b.note || '', 'Viva-transactie': b.viva_tx || '',
     },
   });
   const rows = `<table style="border-collapse:collapse;width:100%;font-size:15px;margin:18px 0">
 <tr><td style="padding:6px 0;border-bottom:1px dotted #c9b">${t.ref}</td><td style="text-align:right;border-bottom:1px dotted #c9b"><b>${b.ref}</b></td></tr>
+<tr><td style="padding:6px 0;border-bottom:1px dotted #c9b">${t.unit}</td><td style="text-align:right;border-bottom:1px dotted #c9b">${esc(unitGuest)}</td></tr>
 <tr><td style="padding:6px 0;border-bottom:1px dotted #c9b">${t.arrive}</td><td style="text-align:right;border-bottom:1px dotted #c9b">${fmtDate(b.checkin, b.lang)}, ${t.from} ${settings.checkinTime}</td></tr>
 <tr><td style="padding:6px 0;border-bottom:1px dotted #c9b">${t.leave}</td><td style="text-align:right;border-bottom:1px dotted #c9b">${fmtDate(b.checkout, b.lang)}, ${t.until} ${settings.checkoutTime}</td></tr>
 <tr><td style="padding:6px 0;border-bottom:1px dotted #c9b">${t.guests}</td><td style="text-align:right;border-bottom:1px dotted #c9b">${b.guests}</td></tr>
@@ -329,7 +344,7 @@ async function afterBooking(env, b, settings) {
   await sendMail(env, b.email, b.status === 'request' ? t.subjReq(b) : t.subjOk(b), guestHtml, env.HOLIDAY_EMAIL || 'holiday@deguldenhoorn.be');
   const team = env.HOLIDAY_EMAIL || 'holiday@deguldenhoorn.be';
   const teamHtml = mailWrap(`<p>${b.status === 'request' ? 'Nieuwe <b>aanvraag</b> (testmodus, niet betaald)' : 'Nieuwe <b>betaalde boeking</b>'} voor het vakantiehuis.</p><pre style="font-family:inherit;font-size:15px;line-height:1.6;white-space:pre-wrap">${esc(bookingDescription(b))}</pre><p>Staat ook in de agenda en in de Sheet.</p>`);
-  await sendMail(env, team, (b.status === 'request' ? 'Aanvraag ' : 'Boeking ') + b.ref + ': ' + b.checkin + ' tot ' + b.checkout, teamHtml, b.email);
+  await sendMail(env, team, (b.status === 'request' ? 'Aanvraag ' : 'Boeking ') + b.ref + ' (' + b.unitName + '): ' + b.checkin + ' tot ' + b.checkout, teamHtml, b.email);
 }
 
 async function confirmPaid(env, b, txId) {
@@ -339,7 +354,7 @@ async function confirmPaid(env, b, txId) {
   if (!res.meta || res.meta.changes !== 1) return false; // al bevestigd: niets dubbel doen
   const fresh = await env.DB.prepare('SELECT * FROM bookings WHERE id = ?').bind(b.id).first();
   if (b.status === 'expired') {
-    const busy = await siteBusyNights(env, { fresh: true, excludeId: b.id });
+    const busy = await siteBusyNights(env, b.unit, { fresh: true, excludeId: b.id });
     if (nightList(b.checkin, b.checkout).some((n) => busy.nights.has(n))) {
       fresh.note = ((fresh.note || '') + ' [LET OP: betaald na het verlopen van de wachttijd, controleer of de nachten nog vrij zijn]').trim();
       await env.DB.prepare('UPDATE bookings SET note = ? WHERE id = ?').bind(fresh.note, b.id).run();
@@ -369,15 +384,17 @@ async function apiConfig(env) {
   return json({ ok: true, turnstileSiteKey: env.TURNSTILE_SITEKEY || TEST_SITEKEY, payment: vivaReady(env) ? 'viva' : 'test' });
 }
 
-async function apiAvailability(env) {
+async function apiAvailability(env, url) {
   const s = await getSettings(env);
-  const { nights } = await siteBusyNights(env);
+  const unit = unitOf(s, url.searchParams.get('unit')) ? url.searchParams.get('unit') : s.units[0].id;
+  const { nights } = await siteBusyNights(env, unit);
   const today = todayBrussels();
   return json({
     ok: true, today, lastDay: addDays(today, Math.round(s.monthsAhead * 30.5)), busy: [...nights].filter((n) => n >= today).sort(),
+    unit,
     settings: {
-      pricePerNight: s.pricePerNight, cleaningFee: s.cleaningFee, touristTaxPerPersonNight: s.touristTaxPerPersonNight,
-      minNights: s.minNights, maxGuests: s.maxGuests, checkinTime: s.checkinTime, checkoutTime: s.checkoutTime, testPrices: !!s.testPrices,
+      units: s.units, cleaningFee: s.cleaningFee, touristTaxPerPersonNight: s.touristTaxPerPersonNight,
+      minNights: s.minNights, checkinTime: s.checkinTime, checkoutTime: s.checkoutTime, testPrices: !!s.testPrices,
     },
     payment: vivaReady(env) ? 'viva' : 'test',
   });
@@ -385,7 +402,7 @@ async function apiAvailability(env) {
 
 async function apiTerms(env) {
   const s = await getSettings(env);
-  return json({ ok: true, termsNl: s.termsNl, termsFr: s.termsFr, cancelNl: s.cancelNl, cancelFr: s.cancelFr, checkinTime: s.checkinTime, checkoutTime: s.checkoutTime, maxGuests: s.maxGuests, minNights: s.minNights });
+  return json({ ok: true, termsNl: s.termsNl, termsFr: s.termsFr, cancelNl: s.cancelNl, cancelFr: s.cancelFr, checkinTime: s.checkinTime, checkoutTime: s.checkoutTime, maxGuests: Math.max(...s.units.map((u) => u.maxGuests)), minNights: s.minNights });
 }
 
 async function apiBook(env, req, ctx) {
@@ -402,30 +419,31 @@ async function apiBook(env, req, ctx) {
   if (!/^[+0-9 ()./-]{6,40}$/.test(phone)) return bad('phone');
   if (d.terms !== true) return bad('terms');
   const s = await getSettings(env);
-  const err = validateStay(s, d.checkin, d.checkout, guests);
+  const unit = String(d.unit || '');
+  const err = validateStay(s, unit, d.checkin, d.checkout, guests);
   if (err) return bad(err);
 
-  const busy = await siteBusyNights(env, { fresh: true });
+  const busy = await siteBusyNights(env, unit, { fresh: true });
   if (env.APPS_SCRIPT_URL && !busy.googleOk) return bad('calendar', 503);
   if (nightList(d.checkin, d.checkout).some((n) => busy.nights.has(n))) return bad('taken', 409);
 
-  const q = quote(s, nightsBetween(d.checkin, d.checkout), guests);
+  const q = quote(s, unit, nightsBetween(d.checkin, d.checkout), guests);
   if (q.total < 1) return bad('price');
   const pay = vivaReady(env);
   const b = {
-    ref: bookingRef(), status: pay ? 'pending' : 'request', checkin: d.checkin, checkout: d.checkout, nights: q.nights, guests,
+    ref: bookingRef(), unit, unitLabel: unitName(s, unit, lang), status: pay ? 'pending' : 'request', checkin: d.checkin, checkout: d.checkout, nights: q.nights, guests,
     name, email, phone, note, lang, amount_cents: q.total, hold_until: new Date(Date.now() + HOLD_MIN * 60000).toISOString(), created_at: nowIso(),
   };
   const ins = await env.DB.prepare(
-    `INSERT INTO bookings (ref, status, checkin, checkout, nights, guests, name, email, phone, note, lang, amount_cents, hold_until, created_at)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
-  ).bind(b.ref, b.status, b.checkin, b.checkout, b.nights, b.guests, b.name, b.email, b.phone, b.note, b.lang, b.amount_cents, b.hold_until, b.created_at).run();
+    `INSERT INTO bookings (ref, unit, status, checkin, checkout, nights, guests, name, email, phone, note, lang, amount_cents, hold_until, created_at)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
+  ).bind(b.ref, b.unit, b.status, b.checkin, b.checkout, b.nights, b.guests, b.name, b.email, b.phone, b.note, b.lang, b.amount_cents, b.hold_until, b.created_at).run();
   b.id = ins.meta.last_row_id;
 
   // dubbele controle tegen twee gelijktijdige boekingen: de oudste wint
   const clash = await env.DB.prepare(
-    `SELECT id FROM bookings WHERE id <> ? AND checkin < ? AND checkout > ? AND (status IN ('confirmed','request') OR (status='pending' AND hold_until > ?)) AND id < ? LIMIT 1`
-  ).bind(b.id, b.checkout, b.checkin, nowIso(), b.id).first();
+    `SELECT id FROM bookings WHERE id <> ? AND unit = ? AND checkin < ? AND checkout > ? AND (status IN ('confirmed','request') OR (status='pending' AND hold_until > ?)) AND id < ? LIMIT 1`
+  ).bind(b.id, b.unit, b.checkout, b.checkin, nowIso(), b.id).first();
   if (clash) {
     await env.DB.prepare("UPDATE bookings SET status = 'expired' WHERE id = ?").bind(b.id).run();
     return bad('taken', 409);
@@ -459,7 +477,7 @@ async function apiBookingStatus(env, url) {
   }
   const s = await getSettings(env);
   return json({
-    ok: true, ref: b.ref, status: b.status, checkin: b.checkin, checkout: b.checkout, nights: b.nights, guests: b.guests,
+    ok: true, ref: b.ref, status: b.status, unit: b.unit, unitName: unitName(s, b.unit, b.lang), checkin: b.checkin, checkout: b.checkout, nights: b.nights, guests: b.guests,
     amount: b.amount_cents / 100, lang: b.lang, checkinTime: s.checkinTime, checkoutTime: s.checkoutTime,
   });
 }
@@ -584,7 +602,7 @@ async function adminApi(env, req, url, user, ctx) {
     const rows = (await env.DB.prepare(q).bind(today).all()).results || [];
     return json({
       ok: true, bookings: rows.filter((r) => r.status !== 'pending' || r.hold_until > nowIso()).map((r) => ({
-        id: r.id, ref: r.ref, status: r.status, checkin: r.checkin, checkout: r.checkout, nights: r.nights, guests: r.guests,
+        id: r.id, ref: r.ref, unit: r.unit, status: r.status, checkin: r.checkin, checkout: r.checkout, nights: r.nights, guests: r.guests,
         name: r.name, email: r.email, phone: r.phone, note: r.note, lang: r.lang, amount: r.amount_cents / 100, createdAt: r.created_at, anonymised: !!r.anonymised,
       })),
     });
@@ -596,8 +614,8 @@ async function adminApi(env, req, url, user, ctx) {
     if (!b || !['confirmed', 'request'].includes(b.status)) return bad('notfound', 404);
     await env.DB.prepare("UPDATE bookings SET status = 'cancelled', cancelled_at = ?, cancelled_by = ? WHERE id = ?").bind(nowIso(), user.email, b.id).run();
     ctx.waitUntil((async () => {
-      if (b.event_id) await gas(env, 'event_delete', { eventId: b.event_id });
-      await env.DB.prepare("DELETE FROM cache WHERE key = 'gbusy'").run();
+      if (b.event_id) await gas(env, 'event_delete', { unit: b.unit, eventId: b.event_id });
+      await env.DB.prepare("DELETE FROM cache WHERE key LIKE 'gbusy%'").run();
       await gas(env, 'sheet_append', { tab: 'Boekingen', row: { Datum: nowIso().slice(0, 16).replace('T', ' '), Boekingsnummer: b.ref, Status: 'geannuleerd door ' + user.email, Aankomst: b.checkin, Vertrek: b.checkout, Naam: b.name } });
     })());
     await logEvent(env, 'annulering', b.ref + ' door ' + user.email);
@@ -605,10 +623,13 @@ async function adminApi(env, req, url, user, ctx) {
   }
 
   if (path === '/calendar' && m === 'GET') {
-    const g = await googleBusy(env, { fresh: url.searchParams.get('fresh') === '1' });
+    const s = await getSettings(env);
+    const fresh = url.searchParams.get('fresh') === '1';
+    const google = {}; let googleOk = true;
+    for (const u of s.units) { const g = await googleBusy(env, u.id, { fresh }); google[u.id] = g.nights; googleOk = googleOk && g.ok; }
     const today = todayBrussels();
-    const rows = (await env.DB.prepare("SELECT ref, status, checkin, checkout, name, guests FROM bookings WHERE checkout > ? AND status IN ('confirmed','request')").bind(addDays(today, -62)).all()).results || [];
-    return json({ ok: true, today, google: g.nights, googleOk: g.ok, googleConnected: !!env.APPS_SCRIPT_URL, bookings: rows });
+    const rows = (await env.DB.prepare("SELECT ref, unit, status, checkin, checkout, name, guests FROM bookings WHERE checkout > ? AND status IN ('confirmed','request')").bind(addDays(today, -62)).all()).results || [];
+    return json({ ok: true, today, units: s.units.map((u) => ({ id: u.id, name: u.nameNl })), google, googleOk, googleConnected: !!env.APPS_SCRIPT_URL, bookings: rows });
   }
 
   if (path === '/settings' && m === 'GET') return json({ ok: true, settings: await getSettings(env) });
@@ -623,6 +644,17 @@ async function adminApi(env, req, url, user, ctx) {
       if (type === 'time') { if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) return bad('waarde:' + k); }
       if (type === 'bool') v = !!v;
       if (type === 'text') v = clean(v, 20000);
+      if (type === 'units') {
+        if (!Array.isArray(v) || v.length !== DEFAULT_SETTINGS.units.length) return bad('waarde:units');
+        try { v = DEFAULT_SETTINGS.units.map((def, i) => {
+          const x = v[i] || {};
+          const num = (n, min, max) => { const r = Math.round(Number(String(n).replace(',', '.')) * 100) / 100; return isFinite(r) && r >= min && r <= max ? r : null; };
+          const out = { id: def.id, nameNl: clean(x.nameNl, 60) || def.nameNl, nameFr: clean(x.nameFr, 60) || def.nameFr,
+            price: num(x.price, 0, 100000), extraPerPerson: num(x.extraPerPerson, 0, 100000), baseGuests: parseInt(x.baseGuests, 10), maxGuests: parseInt(x.maxGuests, 10) };
+          if (out.price === null || out.extraPerPerson === null || !(out.baseGuests >= 1 && out.baseGuests <= 20) || !(out.maxGuests >= out.baseGuests && out.maxGuests <= 30)) throw new Error('units');
+          return out;
+        }); } catch (e) { return bad('waarde:units'); }
+      }
       stmts.push(env.DB.prepare('INSERT OR REPLACE INTO settings (key, value, updated_at, updated_by) VALUES (?,?,?,?)').bind(k, JSON.stringify(v), nowIso(), user.email));
     }
     if (stmts.length) await env.DB.batch(stmts);
@@ -720,7 +752,7 @@ export default {
       }
 
       if (p === '/api/config') return await apiConfig(env);
-      if (p === '/api/availability') return await apiAvailability(env);
+      if (p === '/api/availability') return await apiAvailability(env, url);
       if (p === '/api/terms') return await apiTerms(env);
       if (p === '/api/book' && req.method === 'POST') return await apiBook(env, req, ctx);
       if (p === '/api/booking') return await apiBookingStatus(env, url);

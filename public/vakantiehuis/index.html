@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vakantiehuis op de Grote Markt van Halle · De Gulden Hoorn</title>
-<meta name="description" content="Logeer in het vakantiehuis boven café De Gulden Hoorn, recht tegenover de basiliek van Halle. Bekijk de vrije data en boek rechtstreeks online.">
+<meta name="description" content="Logeer in een van de twee vakantiewoningen boven café De Gulden Hoorn, recht tegenover de basiliek van Halle. Bekijk de vrije data en boek rechtstreeks online.">
 <link rel="canonical" href="https://www.deguldenhoorn.be/vakantiehuis/">
 <link rel="alternate" hreflang="nl" href="https://www.deguldenhoorn.be/vakantiehuis/">
 <link rel="alternate" hreflang="fr" href="https://www.deguldenhoorn.be/fr/maison-de-vacances/">
 <link rel="alternate" hreflang="x-default" href="https://www.deguldenhoorn.be/vakantiehuis/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vakantiehuis op de Grote Markt van Halle · De Gulden Hoorn">
-<meta property="og:description" content="Logeer in het vakantiehuis boven café De Gulden Hoorn, recht tegenover de basiliek van Halle. Bekijk de vrije data en boek rechtstreeks online.">
+<meta property="og:description" content="Logeer in een van de twee vakantiewoningen boven café De Gulden Hoorn, recht tegenover de basiliek van Halle. Bekijk de vrije data en boek rechtstreeks online.">
 <meta property="og:image" content="https://www.deguldenhoorn.be/assets/img/woonkamer.jpg">
 <meta property="og:locale" content="nl_BE">
 <meta name="theme-color" content="#4D071D">
@@ -239,6 +239,16 @@ a:hover .arc img{transform:scale(1.04)}
 .msg-err{background:#f8e7e3}
 .dark .field input,.dark .field textarea,.dark .field select{border-color:rgba(255,253,230,.4)}
 
+.units{border:0;padding:0;margin:0 0 22px}
+.units legend{padding:0;margin-bottom:12px}
+.ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ucard{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:#fff;border:1px solid var(--lijn);padding:16px 18px;transition:border-color .2s,background .2s}
+.ucard:hover{border-color:var(--mah)}
+.ucard:focus-visible{outline:2px solid var(--mah);outline-offset:2px}
+.ucard[aria-checked="true"]{border-color:var(--mah);background:var(--mah);color:var(--wit)}
+.ucard b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.2}
+.ucard span{font-family:var(--sans);font-size:13px;letter-spacing:.02em}
+@media(max-width:480px){.ugrid{grid-template-columns:minmax(0,1fr)}}
 .booking{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
 .cal-wrap{background:#fff;border:1px solid var(--lijn);padding:clamp(16px,2.4vw,28px)}
 .cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -308,31 +318,33 @@ body{font-size:16px}
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <header class="bar" id="bar"><div class="in"><a class="logo" href="/" aria-label="De Gulden Hoorn, Home"><img src="/assets/img/mono-mahonie.png" width="147" height="150" alt="De Gulden Hoorn"></a>
 <nav class="nav lab" aria-label="Hoofdmenu"><a href="/vakantiehuis/" aria-current="page">Vakantiehuis</a><a href="/kaart/">Kaart</a><a href="/zaal/">Zaal</a><a href="/#verhaal">Verhaal</a><a href="/contact/">Contact</a></nav>
-<div class="right"><div class="lang" role="navigation" aria-label="Taal"><span aria-current="true">NL</span><a href="/fr/maison-de-vacances/" hreflang="fr" lang="fr" aria-label="Version française">FR</a></div><a class="btn" href="/vakantiehuis/#boeken">Boek het huis</a><button class="burger lab" type="button" aria-controls="menu" aria-expanded="false"><i></i>Menu</button></div></div></header>
+<div class="right"><div class="lang" role="navigation" aria-label="Taal"><span aria-current="true">NL</span><a href="/fr/maison-de-vacances/" hreflang="fr" lang="fr" aria-label="Version française">FR</a></div><a class="btn" href="/vakantiehuis/#boeken">Boek je verblijf</a><button class="burger lab" type="button" aria-controls="menu" aria-expanded="false"><i></i>Menu</button></div></div></header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Hoofdmenu"><button class="x lab" type="button">Sluiten</button>
 <img class="mlogo" src="/assets/img/mono-wit.png" width="147" height="150" alt="" loading="lazy"><span class="orn" aria-hidden="true"><i></i></span>
-<a href="/">Home</a><a href="/vakantiehuis/">Vakantiehuis</a><a href="/kaart/">Kaart</a><a href="/zaal/">Zaal</a><a href="/#verhaal">Verhaal</a><a href="/contact/">Contact</a><a href="/vakantiehuis/#boeken">Boek het huis</a>
+<a href="/">Home</a><a href="/vakantiehuis/">Vakantiehuis</a><a href="/kaart/">Kaart</a><a href="/zaal/">Zaal</a><a href="/#verhaal">Verhaal</a><a href="/contact/">Contact</a><a href="/vakantiehuis/#boeken">Boek je verblijf</a>
 <span class="orn" aria-hidden="true"><i></i></span><div class="lang" role="navigation" aria-label="Taal"><span aria-current="true">NL</span><a href="/fr/maison-de-vacances/" hreflang="fr" lang="fr" aria-label="Version française">FR</a></div><p class="lab" style="margin:10px 0 0">Grote Markt 15 · Halle</p></div>
 <main id="inhoud">
 
 <section class="phead"><div class="wrap"><div class="two">
-<div><p class="crumb"><a href="/">Home</a> &nbsp;/&nbsp; Vakantiehuis</p><p class="lab kicker">Vakantiehuis</p><h1>Slapen boven de Grote Markt</h1><p class="lead-p">Een vakantiehuis boven het café, recht tegenover de basiliek van Halle. Je boekt rechtstreeks bij ons, zonder platform ertussen.</p><div class="btns"><a class="btn" href="#boeken">Bekijk de vrije data</a><a class="btn line" href="/voorwaarden/">Voorwaarden</a></div></div>
+<div><p class="crumb"><a href="/">Home</a> &nbsp;/&nbsp; Vakantiehuis</p><p class="lab kicker">Vakantiehuis</p><h1>Slapen boven de Grote Markt</h1><p class="lead-p">Twee vakantiewoningen boven het café, op de eerste en de tweede verdieping, recht tegenover de basiliek van Halle. Je boekt rechtstreeks bij ons, zonder platform ertussen.</p><div class="btns"><a class="btn" href="#boeken">Bekijk de vrije data</a><a class="btn line" href="/voorwaarden/">Voorwaarden</a></div></div>
 <div class="arc r45"><img src="/assets/img/woonkamer-800.webp" srcset="/assets/img/woonkamer-480.webp 480w, /assets/img/woonkamer-640.webp 640w, /assets/img/woonkamer-800.webp 800w, /assets/img/woonkamer-1200.webp 1200w" sizes="(max-width: 900px) min(100vw, 520px), 480px" width="800" height="600" alt="De lichte woonkamer met rode zetel" fetchpriority="high" decoding="async"></div>
 </div></div></section>
 <section class="sec-tight"><div class="wrap two" style="align-items:start">
 <div><p class="lab kicker">Het huis</p><h2>Midden in Halle</h2>
-<p>Je logeert in het historische pand van De Gulden Hoorn, een herberg uit de zestiende eeuw met een art-nouveaugevel uit 1907. ’s Ochtends ontwaakt de Grote Markt onder je ramen, ’s avonds wacht het café beneden.</p>
+<p>Je logeert in een van de twee woningen, één per verdieping, in het historische pand van De Gulden Hoorn, een herberg uit de zestiende eeuw met een art-nouveaugevel uit 1907. ’s Ochtends ontwaakt de Grote Markt onder je ramen, ’s avonds wacht het café beneden.</p>
 <p>De basiliek van Onze-Lieve-Vrouw, de straatjes van de oude stad en het station liggen op wandelafstand. Brussel is een kwartiertje met de trein.</p>
 <ul class="ticks"><li>Rechtstreeks boeken: geen platformkosten</li><li>Rechtstreeks contact met je gastheren en -vrouwen</li><li>Veilig online betalen</li><li>Café De Gulden Hoorn net beneden</li></ul>
 </div>
 <div><p class="lab kicker">In het kort</p>
 <dl class="info" id="huis-info">
 <div><dt>Adres</dt><dd>Grote Markt 15, 1500 Halle</dd></div>
-<div><dt>Personen</dt><dd><span data-set="maxGuests">–</span> maximum</dd></div>
-<div><dt>Aankomst</dt><dd>vanaf <span data-set="checkinTime">–</span></dd></div>
-<div><dt>Vertrek</dt><dd>voor <span data-set="checkoutTime">–</span></dd></div>
-<div><dt>Minimum verblijf</dt><dd><span data-set="minNights">–</span> nacht(en)</dd></div>
-<div><dt>Prijs</dt><dd><span data-set="pricePerNight">–</span> per nacht <span class="badge" data-test hidden>testprijs</span></dd></div>
+<div><dt>Woningen</dt><dd>2: verdieping 1 en verdieping 2</dd></div>
+<div><dt>Prijs</dt><dd>€ <span data-set="price">160</span> per nacht voor <span data-set="baseGuests">2</span> pers. <span class="badge" data-test hidden>testprijs</span></dd></div>
+<div><dt>Extra persoon</dt><dd>€ <span data-set="extra">25</span> per nacht</dd></div>
+<div><dt>Schoonmaak</dt><dd>inbegrepen</dd></div>
+<div><dt>Personen</dt><dd>maximum <span data-set="maxGuests">4</span> per woning</dd></div>
+<div><dt>Aankomst</dt><dd>vanaf <span data-set="checkinTime">15:00</span></dd></div>
+<div><dt>Vertrek</dt><dd>voor <span data-set="checkoutTime">11:00</span></dd></div>
 </dl>
 <p class="note" style="margin-top:14px">Vragen voor je boekt? <a href="mailto:holiday@deguldenhoorn.be">holiday@deguldenhoorn.be</a></p>
 </div>
@@ -346,6 +358,7 @@ body{font-size:16px}
 <section class="sec" id="boeken" aria-labelledby="boeken-titel"><div class="wrap">
 <p class="lab kicker">Boeken</p><h2 id="boeken-titel">Kies je data</h2>
 <p class="note" id="bk-pricenote" style="margin-top:-10px"></p>
+<fieldset class="units" id="bk-units"><legend class="lab">1. Kies je woning</legend><div class="ugrid"></div></fieldset>
 <div class="booking" id="booking" data-lang="nl">
 <div class="cal-wrap">
 <div class="cal-nav"><button type="button" id="cal-prev" aria-label="Vorige maand">‹</button><p class="lab" id="cal-hint" aria-live="polite" style="margin:0;text-align:center">Kies je dag van aankomst</p><button type="button" id="cal-next" aria-label="Volgende maand">›</button></div>
@@ -355,6 +368,7 @@ body{font-size:16px}
 <div class="sum" id="sum">
 <h3>Jouw verblijf</h3>
 <dl class="info" id="sum-info">
+<div><dt>Woning</dt><dd id="s-unit">–</dd></div>
 <div><dt>Aankomst</dt><dd id="s-in">–</dd></div>
 <div><dt>Vertrek</dt><dd id="s-out">–</dd></div>
 <div><dt>Nachten</dt><dd id="s-n">–</dd></div>
@@ -381,7 +395,7 @@ body{font-size:16px}
 </div></section>
 <section class="sec dark"><div class="wrap narrow faq">
 <p class="lab kicker">Veelgestelde vragen</p><h2>Goed om te weten</h2>
-<details><summary>Hoe betaal ik?</summary><p>Je betaalt het volledige bedrag online bij het boeken, via de beveiligde betaalpagina van onze partner. Daarna krijg je een bevestiging per mail.</p></details><details><summary>Kan ik annuleren?</summary><p>De annuleringsregels staan in onze <a href="/voorwaarden/">verhuurvoorwaarden</a>.</p></details><details><summary>Waarom rechtstreeks boeken en niet via een platform?</summary><p>Je betaalt geen servicekosten aan een platform en je hebt rechtstreeks contact met ons, voor, tijdens en na je verblijf.</p></details><details><summary>Kan ik parkeren?</summary><p>De Grote Markt ligt midden in de stad. Vraag ons gerust naar de beste parkeermogelijkheden in de buurt.</p></details>
+<details><summary>Wat is het verschil tussen de twee woningen?</summary><p>Er is een woning op de eerste en een op de tweede verdieping, aan dezelfde prijs. Kies de woning die vrij is op jouw data, of boek ze allebei voor een groep.</p></details><details><summary>Hoe betaal ik?</summary><p>Je betaalt het volledige bedrag online bij het boeken, via de beveiligde betaalpagina van onze partner. Daarna krijg je een bevestiging per mail.</p></details><details><summary>Kan ik annuleren?</summary><p>De annuleringsregels staan in onze <a href="/voorwaarden/">verhuurvoorwaarden</a>.</p></details><details><summary>Waarom rechtstreeks boeken en niet via een platform?</summary><p>Je betaalt geen servicekosten aan een platform en je hebt rechtstreeks contact met ons, voor, tijdens en na je verblijf.</p></details><details><summary>Waar kan ik parkeren?</summary><p>Betalend parkeren kan op het Possozplein (2 minuten lopen), De Bres (5 minuten) en Nederhem (10 minuten). Let op: op donderdag- en zaterdagochtend is er markt op het Possozplein en worden de wagens weggesleept.</p></details>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><div class="grid">
@@ -391,7 +405,7 @@ body{font-size:16px}
 <div><p class="lab">Meer</p><ul><li><a href="/kaart/">De kaart</a></li><li><a href="/vakantiehuis/">Het vakantiehuis</a></li><li><a href="/zaal/">Zaal huren</a></li><li><a href="/contact/">Contact</a></li><li><a href="/voorwaarden/">Verhuurvoorwaarden</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/airbnb-halle/">Airbnb in Halle?</a></li><li><a href="/overnachten-halle/">Overnachten in Halle</a></li><li><a href="/cafe-halle/">Café in Halle</a></li></ul></div>
 </div><div class="base"><span class="sc">De Gulden Hoorn · Halle</span><span>© 2026 De Gulden Hoorn</span></div></div></footer>
 <script src="/assets/js/lenis.min.js" defer></script>
-<script src="/assets/js/site.js?v=mx6gbxl5" defer></script>
-<script src="/assets/js/booking.js?v=mx6gbxl5" defer></script>
+<script src="/assets/js/site.js?v=mx6iajsi" defer></script>
+<script src="/assets/js/booking.js?v=mx6iajsi" defer></script>
 </body>
 </html>

@@ -43,7 +43,7 @@ const SHORT_HOURS = { nl: ['Wo 16–22', 'Do 10–22', 'Vr 16–00', 'Za 10–00
 const UI = {
   nl: {
     skip: 'Naar de inhoud', nav: [['huis', 'Vakantiehuis'], ['kaart', 'Kaart'], ['zaal', 'Zaal'], ['home#verhaal', 'Verhaal'], ['contact', 'Contact']],
-    book: 'Boek het huis', menu: 'Menu', close: 'Sluiten', open: 'Menu openen', mainnav: 'Hoofdmenu', langnav: 'Taal',
+    book: 'Boek je verblijf', menu: 'Menu', close: 'Sluiten', open: 'Menu openen', mainnav: 'Hoofdmenu', langnav: 'Taal',
     addr: 'Grote Markt 15 · Halle', foot: { cafe: 'Café en events', huis: 'Vakantiehuis', follow: 'Volg ons', more: 'Meer', hours: 'Open' },
     footLinks: [['kaart', 'De kaart'], ['huis', 'Het vakantiehuis'], ['zaal', 'Zaal huren'], ['contact', 'Contact'], ['voorwaarden', 'Verhuurvoorwaarden'], ['privacy', 'Privacy']],
     seoLinks: [['airbnb', 'Airbnb in Halle?'], ['overnachten', 'Overnachten in Halle'], ['cafe', 'Café in Halle']],
@@ -51,7 +51,7 @@ const UI = {
   },
   fr: {
     skip: 'Aller au contenu', nav: [['huis', 'Maison de vacances'], ['kaart', 'Carte'], ['zaal', 'Salle'], ['home#verhaal', 'Histoire'], ['contact', 'Contact']],
-    book: 'Réserver la maison', menu: 'Menu', close: 'Fermer', open: 'Ouvrir le menu', mainnav: 'Menu principal', langnav: 'Langue',
+    book: 'Réserver un séjour', menu: 'Menu', close: 'Fermer', open: 'Ouvrir le menu', mainnav: 'Menu principal', langnav: 'Langue',
     addr: 'Grote Markt 15 · Hal', foot: { cafe: 'Café et événements', huis: 'Maison de vacances', follow: 'Suivez-nous', more: 'Plus', hours: 'Ouvert' },
     footLinks: [['kaart', 'La carte'], ['huis', 'La maison de vacances'], ['zaal', 'Louer la salle'], ['contact', 'Contact'], ['voorwaarden', 'Conditions de location'], ['privacy', 'Confidentialité']],
     seoLinks: [['airbnb', 'Un Airbnb à Hal ?'], ['overnachten', 'Logement à Hal'], ['cafe', 'Café à Hal']],
@@ -191,6 +191,7 @@ function bookingWidget(l) {
   return `<section class="sec" id="boeken" aria-labelledby="boeken-titel"><div class="wrap">
 ${kicker(fr ? 'Réserver' : 'Boeken')}<h2 id="boeken-titel">${fr ? 'Choisissez vos dates' : 'Kies je data'}</h2>
 <p class="note" id="bk-pricenote" style="margin-top:-10px"></p>
+<fieldset class="units" id="bk-units"><legend class="lab">${fr ? '1. Choisissez votre logement' : '1. Kies je woning'}</legend><div class="ugrid"></div></fieldset>
 <div class="booking" id="booking" data-lang="${l}">
 <div class="cal-wrap">
 <div class="cal-nav"><button type="button" id="cal-prev" aria-label="${fr ? 'Mois précédent' : 'Vorige maand'}">‹</button><p class="lab" id="cal-hint" aria-live="polite" style="margin:0;text-align:center">${fr ? "Choisissez votre jour d'arrivée" : 'Kies je dag van aankomst'}</p><button type="button" id="cal-next" aria-label="${fr ? 'Mois suivant' : 'Volgende maand'}">›</button></div>
@@ -200,10 +201,11 @@ ${kicker(fr ? 'Réserver' : 'Boeken')}<h2 id="boeken-titel">${fr ? 'Choisissez v
 <div class="sum" id="sum">
 <h3>${fr ? 'Votre séjour' : 'Jouw verblijf'}</h3>
 <dl class="info" id="sum-info">
+<div><dt>${fr ? 'Logement' : 'Woning'}</dt><dd id="s-unit">–</dd></div>
 <div><dt>${fr ? 'Arrivée' : 'Aankomst'}</dt><dd id="s-in">–</dd></div>
 <div><dt>${fr ? 'Départ' : 'Vertrek'}</dt><dd id="s-out">–</dd></div>
 <div><dt>${fr ? 'Nuits' : 'Nachten'}</dt><dd id="s-n">–</dd></div>
-<div><dt>${fr ? 'Logement' : 'Verblijf'}</dt><dd id="s-lodging">–</dd></div>
+<div><dt>${fr ? 'Séjour' : 'Verblijf'}</dt><dd id="s-lodging">–</dd></div>
 <div id="s-clean-row" hidden><dt>${fr ? 'Nettoyage' : 'Schoonmaak'}</dt><dd id="s-clean">–</dd></div>
 <div id="s-tax-row" hidden><dt>${fr ? 'Taxe de séjour' : 'Toeristenbelasting'}</dt><dd id="s-tax">–</dd></div>
 <div class="total"><dt>${fr ? 'Total' : 'Totaal'}</dt><dd id="s-total">–</dd></div>
@@ -247,15 +249,15 @@ ${zaal ? `<div class="field"><label for="zaal-date">${fr ? 'Date souhaitée' : '
 
 const SLIDES = {
   nl: [
-    { k: UI.nl.addr, t: ['Een herberg', 'sinds de', 'zestiende eeuw'], p: 'Geuze aan de toog, een vakantiehuis boven de zaak en een terras aan de voet van de basiliek.', b1: ['Bekijk de kaart', R.kaart.nl], b2: [UI.nl.book, R.huis.nl + '#boeken'] },
+    { k: UI.nl.addr, t: ['Een herberg', 'sinds de', 'zestiende eeuw'], p: 'Geuze aan de toog, twee vakantiewoningen boven de zaak en een terras aan de voet van de basiliek.', b1: ['Bekijk de kaart', R.kaart.nl], b2: [UI.nl.book, R.huis.nl + '#boeken'] },
     { k: 'Het café', t: ['Geuze, koffie', 'en een sterk', 'verhaal'], p: 'Lambiek uit de Zennevallei, streekbier en een hapje bij de babbel. Open van woensdag tot zaterdag.', b1: ['Bekijk de kaart', R.kaart.nl], b2: ['Uren en adres', R.contact.nl] },
-    { k: 'Het vakantiehuis', t: ['Slapen boven', 'de Grote', 'Markt'], p: 'Een vakantiehuis boven het café, recht tegenover de basiliek. Je boekt rechtstreeks bij ons.', b1: ['Bekijk de vrije data', R.huis.nl + '#boeken'], b2: ['Ontdek het huis', R.huis.nl] },
+    { k: 'Het vakantiehuis', t: ['Slapen boven', 'de Grote', 'Markt'], p: 'Twee vakantiewoningen boven het café, recht tegenover de basiliek. Je boekt rechtstreeks bij ons.', b1: ['Bekijk de vrije data', R.huis.nl + '#boeken'], b2: ['Ontdek het huis', R.huis.nl] },
     { k: 'Het terras', t: ['Een geuze', 'aan de voet van', 'de basiliek'], p: 'Een terras op de Grote Markt van Halle, met zicht op de poort van de basiliek.', b1: ['Bekijk de kaart', R.kaart.nl], b2: ['Uren en adres', R.contact.nl] },
   ],
   fr: [
-    { k: UI.fr.addr, t: ['Une auberge', 'depuis le', 'seizième siècle'], p: 'De la gueuze au comptoir, une maison de vacances au-dessus du café et une terrasse au pied de la basilique.', b1: ['Voir la carte', R.kaart.fr], b2: [UI.fr.book, R.huis.fr + '#boeken'] },
+    { k: UI.fr.addr, t: ['Une auberge', 'depuis le', 'seizième siècle'], p: 'De la gueuze au comptoir, deux logements de vacances au-dessus du café et une terrasse au pied de la basilique.', b1: ['Voir la carte', R.kaart.fr], b2: [UI.fr.book, R.huis.fr + '#boeken'] },
     { k: 'Le café', t: ['Gueuze, café', 'et belles', 'histoires'], p: 'Lambic de la vallée de la Senne, bières régionales et de quoi grignoter. Ouvert du mercredi au samedi.', b1: ['Voir la carte', R.kaart.fr], b2: ['Heures et adresse', R.contact.fr] },
-    { k: 'La maison de vacances', t: ['Dormir', 'sur la', 'Grand-Place'], p: 'Une maison de vacances au-dessus du café, face à la basilique. Réservez directement chez nous.', b1: ['Voir les dates libres', R.huis.fr + '#boeken'], b2: ['Découvrir la maison', R.huis.fr] },
+    { k: 'La maison de vacances', t: ['Dormir', 'sur la', 'Grand-Place'], p: 'Deux logements de vacances au-dessus du café, face à la basilique. Réservez directement chez nous.', b1: ['Voir les dates libres', R.huis.fr + '#boeken'], b2: ['Découvrir la maison', R.huis.fr] },
     { k: 'La terrasse', t: ['Une gueuze', 'au pied de', 'la basilique'], p: 'Une terrasse sur la Grand-Place de Hal, face au portail de la basilique.', b1: ['Voir la carte', R.kaart.fr], b2: ['Heures et adresse', R.contact.fr] },
   ],
 };
@@ -322,10 +324,10 @@ ${fr
 <section id="cafe" class="sec dark"><div class="wrap">
 ${orn('margin-bottom:56px')}
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px"><h2 style="margin:0">${fr ? 'Trois vitrines' : 'Drie vitrines'}</h2>
-<p style="margin:0;max-width:440px;font-size:16px;opacity:.92">${fr ? 'Un café de 36 places, une maison de vacances au-dessus et une salle pour votre propre fête.' : 'Een café met 36 plaatsen, een vakantiehuis boven de zaak en een zaal voor uw eigen feest.'}</p></div>
+<p style="margin:0;max-width:440px;font-size:16px;opacity:.92">${fr ? 'Un café de 36 places, deux logements de vacances au-dessus et une salle pour votre propre fête.' : 'Een café met 36 plaatsen, twee vakantiewoningen boven de zaak en een zaal voor uw eigen feest.'}</p></div>
 <div class="three">
 <a class="card" href="${R.kaart[l]}"><div class="arc r34">${img('interieur', fr ? 'Clients attablés dans le café' : 'Gasten aan tafel in het café', { sizes: '(max-width: 900px) 100vw, 33vw' })}</div><p class="lab">${fr ? 'Le café' : 'Het café'}</p><h3>${fr ? 'Gueuze, café et belles histoires' : 'Geuze, koffie en een sterk verhaal'}</h3><p>${fr ? 'Lambic de la vallée de la Senne, bières régionales et de quoi grignoter.' : 'Lambiek uit de Zennevallei, streekbier en een hapje bij de babbel.'}</p></a>
-<a class="card" href="${R.huis[l]}"><div class="arc r34">${img('slaapkamer', fr ? 'La chambre de la maison de vacances' : 'De slaapkamer van het vakantiehuis', { sizes: '(max-width: 900px) 100vw, 33vw' })}</div><p class="lab">${fr ? 'La maison de vacances' : 'Het vakantiehuis'}</p><h3>${fr ? 'Dormir sur la Grand-Place' : 'Slapen boven de Grote Markt'}</h3><p>${fr ? 'Calme, lumineux et au cœur de Hal. Voyez les dates libres et réservez tout de suite.' : 'Rustig, licht en midden in Halle. Bekijk de vrije data en boek meteen.'}</p></a>
+<a class="card" href="${R.huis[l]}"><div class="arc r34">${img('slaapkamer', fr ? 'La chambre de la maison de vacances' : 'De slaapkamer van het vakantiehuis', { sizes: '(max-width: 900px) 100vw, 33vw' })}</div><p class="lab">${fr ? 'La maison de vacances' : 'Het vakantiehuis'}</p><h3>${fr ? 'Dormir sur la Grand-Place' : 'Slapen boven de Grote Markt'}</h3><p>${fr ? 'Deux logements, calmes, lumineux et au cœur de Hal. Voyez les dates libres et réservez tout de suite.' : 'Twee woningen, rustig, licht en midden in Halle. Bekijk de vrije data en boek meteen.'}</p></a>
 <a class="card" href="${R.zaal[l]}"><div class="arc r34">${img('tafel', fr ? 'Table fleurie avec une statuette de la Vierge en vase' : 'Tafel met bloemen en een Mariabeeldje als vaas', { sizes: '(max-width: 900px) 100vw, 33vw' })}</div><p class="lab">${fr ? 'Louer la salle' : 'Zaal huren'}</p><h3>${fr ? 'Votre fête, notre auberge' : 'Uw feest, onze herberg'}</h3><p>${fr ? 'Les jours de fermeture, jusqu’à 30 invités. Baby shower, réception ou anniversaire.' : 'Op sluitingsdagen, tot 30 gasten. Babyborrel, koffietafel of verjaardag.'}</p></a>
 </div></div></section>
 
@@ -341,7 +343,7 @@ ${[MENU_TEASER.left, MENU_TEASER.right].map((g) => `<div class="mgroup"><h3 clas
 `;
   built.push(page({ key: 'home', l, home: true, ld: LD_CAFE(l),
     title: fr ? 'De Gulden Hoorn · café et maison de vacances sur la Grand-Place de Hal' : 'De Gulden Hoorn · café & vakantiehuis op de Grote Markt in Halle',
-    desc: fr ? 'Café De Gulden Hoorn : une auberge chaleureuse au pied de la basilique de Hal, avec gueuze, lambic et bières régionales, une maison de vacances au-dessus et une salle pour les petites fêtes.' : 'Café De Gulden Hoorn: een warme herberg aan de voet van de basiliek van Halle, met geuze, lambiek en streekbier, een vakantiehuis boven de zaak en een zaal voor kleine feesten.',
+    desc: fr ? 'Café De Gulden Hoorn : une auberge chaleureuse au pied de la basilique de Hal, avec gueuze, lambic et bières régionales, deux logements de vacances au-dessus et une salle pour les petites fêtes.' : 'Café De Gulden Hoorn: een warme herberg aan de voet van de basiliek van Halle, met geuze, lambiek en streekbier, twee vakantiewoningen boven de zaak en een zaal voor kleine feesten.',
     body: homeBody }));
 
   /* ===== VAKANTIEHUIS ===== */
@@ -349,23 +351,25 @@ ${[MENU_TEASER.left, MENU_TEASER.right].map((g) => `<div class="mgroup"><h3 clas
 ${phead(l, {
     label: fr ? 'Maison de vacances' : 'Vakantiehuis', photo: 'woonkamer', alt: fr ? 'Le salon lumineux avec canapé rouge' : 'De lichte woonkamer met rode zetel',
     title: fr ? 'Dormir au-dessus de la Grand-Place' : 'Slapen boven de Grote Markt',
-    lead: fr ? 'Une maison de vacances au-dessus du café, face à la basilique de Hal. Réservez directement chez nous, sans plateforme intermédiaire.' : 'Een vakantiehuis boven het café, recht tegenover de basiliek van Halle. Je boekt rechtstreeks bij ons, zonder platform ertussen.',
+    lead: fr ? 'Deux logements de vacances au-dessus du café, au 1er et au 2e étage, face à la basilique de Hal. Réservez directement chez nous, sans plateforme intermédiaire.' : 'Twee vakantiewoningen boven het café, op de eerste en de tweede verdieping, recht tegenover de basiliek van Halle. Je boekt rechtstreeks bij ons, zonder platform ertussen.',
     btns: `<div class="btns"><a class="btn" href="#boeken">${fr ? 'Voir les dates libres' : 'Bekijk de vrije data'}</a><a class="btn line" href="${R.voorwaarden[l]}">${fr ? 'Conditions' : 'Voorwaarden'}</a></div>`,
   })}
 <section class="sec-tight"><div class="wrap two" style="align-items:start">
 <div>${kicker(fr ? 'La maison' : 'Het huis')}<h2>${fr ? 'Au cœur de Hal' : 'Midden in Halle'}</h2>
-<p>${fr ? 'Vous logez dans le bâtiment historique de De Gulden Hoorn, une ancienne auberge du XVIe siècle avec sa façade Art nouveau de 1907. Le matin, la Grand-Place s’éveille sous vos fenêtres ; le soir, le café vous attend en bas.' : 'Je logeert in het historische pand van De Gulden Hoorn, een herberg uit de zestiende eeuw met een art-nouveaugevel uit 1907. ’s Ochtends ontwaakt de Grote Markt onder je ramen, ’s avonds wacht het café beneden.'}</p>
+<p>${fr ? 'Vous logez dans l’un des deux logements, un par étage, du bâtiment historique de De Gulden Hoorn, une ancienne auberge du XVIe siècle avec sa façade Art nouveau de 1907. Le matin, la Grand-Place s’éveille sous vos fenêtres ; le soir, le café vous attend en bas.' : 'Je logeert in een van de twee woningen, één per verdieping, in het historische pand van De Gulden Hoorn, een herberg uit de zestiende eeuw met een art-nouveaugevel uit 1907. ’s Ochtends ontwaakt de Grote Markt onder je ramen, ’s avonds wacht het café beneden.'}</p>
 <p>${fr ? 'La basilique Notre-Dame, les ruelles de la vieille ville et la gare sont à distance de marche. Bruxelles est à un quart d’heure en train.' : 'De basiliek van Onze-Lieve-Vrouw, de straatjes van de oude stad en het station liggen op wandelafstand. Brussel is een kwartiertje met de trein.'}</p>
 <ul class="ticks">${(fr ? ['Réservation directe : pas de frais de plateforme', 'Contact direct avec vos hôtes', 'Paiement sécurisé en ligne', 'Le café De Gulden Hoorn juste en dessous'] : ['Rechtstreeks boeken: geen platformkosten', 'Rechtstreeks contact met je gastheren en -vrouwen', 'Veilig online betalen', 'Café De Gulden Hoorn net beneden']).map((x) => `<li>${x}</li>`).join('')}</ul>
 </div>
 <div>${kicker(fr ? 'En bref' : 'In het kort')}
 <dl class="info" id="huis-info">
 <div><dt>${fr ? 'Adresse' : 'Adres'}</dt><dd>Grote Markt 15, 1500 ${Halle}</dd></div>
-<div><dt>${fr ? 'Personnes' : 'Personen'}</dt><dd><span data-set="maxGuests">–</span> ${fr ? 'maximum' : 'maximum'}</dd></div>
-<div><dt>${fr ? 'Arrivée' : 'Aankomst'}</dt><dd>${fr ? 'à partir de' : 'vanaf'} <span data-set="checkinTime">–</span></dd></div>
-<div><dt>${fr ? 'Départ' : 'Vertrek'}</dt><dd>${fr ? 'avant' : 'voor'} <span data-set="checkoutTime">–</span></dd></div>
-<div><dt>${fr ? 'Séjour minimum' : 'Minimum verblijf'}</dt><dd><span data-set="minNights">–</span> ${fr ? 'nuit(s)' : 'nacht(en)'}</dd></div>
-<div><dt>${fr ? 'Prix' : 'Prijs'}</dt><dd><span data-set="pricePerNight">–</span> ${fr ? 'par nuit' : 'per nacht'} <span class="badge" data-test hidden>${fr ? 'prix test' : 'testprijs'}</span></dd></div>
+<div><dt>${fr ? 'Logements' : 'Woningen'}</dt><dd>${fr ? '2 : au 1er et au 2e étage' : '2: verdieping 1 en verdieping 2'}</dd></div>
+<div><dt>${fr ? 'Prix' : 'Prijs'}</dt><dd>€ <span data-set="price">160</span> ${fr ? 'par nuit pour' : 'per nacht voor'} <span data-set="baseGuests">2</span> ${fr ? 'pers.' : 'pers.'} <span class="badge" data-test hidden>${fr ? 'prix test' : 'testprijs'}</span></dd></div>
+<div><dt>${fr ? 'Personne en plus' : 'Extra persoon'}</dt><dd>€ <span data-set="extra">25</span> ${fr ? 'par nuit' : 'per nacht'}</dd></div>
+<div><dt>${fr ? 'Nettoyage' : 'Schoonmaak'}</dt><dd>${fr ? 'compris' : 'inbegrepen'}</dd></div>
+<div><dt>${fr ? 'Personnes' : 'Personen'}</dt><dd>${fr ? 'maximum' : 'maximum'} <span data-set="maxGuests">4</span> ${fr ? 'par logement' : 'per woning'}</dd></div>
+<div><dt>${fr ? 'Arrivée' : 'Aankomst'}</dt><dd>${fr ? 'à partir de' : 'vanaf'} <span data-set="checkinTime">15:00</span></dd></div>
+<div><dt>${fr ? 'Départ' : 'Vertrek'}</dt><dd>${fr ? 'avant' : 'voor'} <span data-set="checkoutTime">11:00</span></dd></div>
 </dl>
 <p class="note" style="margin-top:14px">${fr ? 'Questions avant de réserver ?' : 'Vragen voor je boekt?'} <a href="mailto:holiday@deguldenhoorn.be">holiday@deguldenhoorn.be</a></p>
 </div>
@@ -380,20 +384,22 @@ ${bookingWidget(l)}
 <section class="sec dark"><div class="wrap narrow faq">
 ${kicker(fr ? 'Questions fréquentes' : 'Veelgestelde vragen')}<h2>${fr ? 'Bon à savoir' : 'Goed om te weten'}</h2>
 ${(fr ? [
+    ['Quelle est la différence entre les deux logements ?', 'Il y a un logement au 1er étage et un au 2e étage, au même prix. Choisissez celui qui est libre à vos dates, ou réservez les deux pour un groupe.'],
     ['Comment se passe le paiement ?', 'Vous payez le montant total en ligne au moment de la réservation, via la page de paiement sécurisée de notre partenaire. Vous recevez ensuite une confirmation par e-mail.'],
     ['Puis-je annuler ?', `Les règles d’annulation figurent dans nos <a href="${R.voorwaarden.fr}">conditions de location</a>.`],
     ['Pourquoi réserver en direct plutôt que via une plateforme ?', 'Vous ne payez pas de frais de service à une plateforme et vous êtes en contact direct avec nous, avant, pendant et après votre séjour.'],
-    ['Y a-t-il un parking ?', 'La Grand-Place est au cœur de la ville. Demandez-nous les meilleures options de stationnement à proximité.'],
+    ['Où puis-je me garer ?', 'Parkings payants à proximité : place Possoz (2 minutes à pied), De Bres (5 minutes) et Nederhem (10 minutes). Attention : le jeudi et le samedi matin, il y a marché sur la place Possoz et les voitures y sont enlevées.'],
   ] : [
+    ['Wat is het verschil tussen de twee woningen?', 'Er is een woning op de eerste en een op de tweede verdieping, aan dezelfde prijs. Kies de woning die vrij is op jouw data, of boek ze allebei voor een groep.'],
     ['Hoe betaal ik?', 'Je betaalt het volledige bedrag online bij het boeken, via de beveiligde betaalpagina van onze partner. Daarna krijg je een bevestiging per mail.'],
     ['Kan ik annuleren?', `De annuleringsregels staan in onze <a href="${R.voorwaarden.nl}">verhuurvoorwaarden</a>.`],
     ['Waarom rechtstreeks boeken en niet via een platform?', 'Je betaalt geen servicekosten aan een platform en je hebt rechtstreeks contact met ons, voor, tijdens en na je verblijf.'],
-    ['Kan ik parkeren?', 'De Grote Markt ligt midden in de stad. Vraag ons gerust naar de beste parkeermogelijkheden in de buurt.'],
+    ['Waar kan ik parkeren?', 'Betalend parkeren kan op het Possozplein (2 minuten lopen), De Bres (5 minuten) en Nederhem (10 minuten). Let op: op donderdag- en zaterdagochtend is er markt op het Possozplein en worden de wagens weggesleept.'],
   ]).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
 </div></section>`;
   built.push(page({ key: 'huis', l, hero: 'woonkamer', js: ['booking'], og: 'woonkamer', ld: LD_HUIS(l),
     title: fr ? 'Maison de vacances sur la Grand-Place de Hal · De Gulden Hoorn' : 'Vakantiehuis op de Grote Markt van Halle · De Gulden Hoorn',
-    desc: fr ? 'Logez dans la maison de vacances au-dessus du café De Gulden Hoorn, face à la basilique de Hal. Voyez les dates libres et réservez directement en ligne.' : 'Logeer in het vakantiehuis boven café De Gulden Hoorn, recht tegenover de basiliek van Halle. Bekijk de vrije data en boek rechtstreeks online.',
+    desc: fr ? 'Logez dans l’un des deux logements au-dessus du café De Gulden Hoorn, face à la basilique de Hal. Voyez les dates libres et réservez directement en ligne.' : 'Logeer in een van de twee vakantiewoningen boven café De Gulden Hoorn, recht tegenover de basiliek van Halle. Bekijk de vrije data en boek rechtstreeks online.',
     body: huisBody }));
 
   /* ===== KAART ===== */
@@ -453,14 +459,14 @@ ${phead(l, { label: fr ? 'Louer la salle' : 'Zaal huren', photo: 'zaal', alt: fr
   const airbnbBody = `
 ${phead(l, { label: fr ? 'Airbnb à Hal' : 'Airbnb in Halle', photo: 'woonkamer', alt: fr ? 'Le salon de la maison de vacances De Gulden Hoorn' : 'De woonkamer van vakantiehuis De Gulden Hoorn',
     title: fr ? 'Vous cherchez un Airbnb à Hal ?' : 'Op zoek naar een Airbnb in Halle?',
-    lead: fr ? 'Ne cherchez plus et passez Airbnb : réservez directement notre maison de vacances sur la Grand-Place. Sans frais de plateforme, avec des hôtes juste en bas.' : 'Zoek niet verder en sla Airbnb over: boek ons vakantiehuis op de Grote Markt rechtstreeks. Zonder platformkosten, met je gastheren en -vrouwen net beneden.',
+    lead: fr ? 'Ne cherchez plus et passez Airbnb : réservez directement l’un de nos deux logements sur la Grand-Place. Sans frais de plateforme, avec des hôtes juste en bas.' : 'Zoek niet verder en sla Airbnb over: boek een van onze twee vakantiewoningen op de Grote Markt rechtstreeks. Zonder platformkosten, met je gastheren en -vrouwen net beneden.',
     btns: `<div class="btns"><a class="btn" href="${R.huis[l]}#boeken">${fr ? 'Voir les dates libres' : 'Bekijk de vrije data'}</a><a class="btn line" href="${R.huis[l]}">${fr ? 'Découvrir la maison' : 'Ontdek het huis'}</a></div>` })}
 <section class="sec-tight"><div class="wrap two" style="align-items:start">
 <div>${kicker(fr ? 'Pourquoi en direct' : 'Waarom rechtstreeks')}<h2>${fr ? 'Le même confort, sans intermédiaire' : 'Hetzelfde comfort, zonder tussenpersoon'}</h2>
 <ul class="ticks">${(fr ? ['Pas de frais de service de plateforme', 'Vous voyez tout de suite les dates libres et réservez en ligne', 'Paiement sécurisé, confirmation immédiate par e-mail', 'Une question ? Vous parlez directement aux propriétaires', 'Un café historique juste en dessous, avec gueuze et lambic'] : ['Geen servicekosten van een platform', 'Je ziet meteen de vrije data en boekt online', 'Veilig betalen, meteen een bevestiging per mail', 'Een vraag? Je spreekt rechtstreeks met de eigenaars', 'Een historisch café net beneden, met geuze en lambiek']).map((x) => `<li>${x}</li>`).join('')}</ul>
 </div>
 <div>${kicker(fr ? 'Logement à Hal' : 'Logeren in Halle')}<h2>${fr ? 'Au cœur de la ville' : 'Midden in de stad'}</h2>
-<p>${fr ? 'Hal, à un quart d’heure de Bruxelles en train, est connue pour sa basilique Notre-Dame et comme porte d’entrée du Pajottenland, le pays de la gueuze et du lambic. La maison de vacances De Gulden Hoorn se trouve sur la Grand-Place, au-dessus de notre café, dans un bâtiment du XVIe siècle avec une façade Art nouveau de 1907.' : 'Halle, op een kwartiertje van Brussel met de trein, is bekend om de basiliek van Onze-Lieve-Vrouw en als poort naar het Pajottenland, het land van geuze en lambiek. Vakantiehuis De Gulden Hoorn ligt op de Grote Markt, boven ons café, in een pand uit de zestiende eeuw met een art-nouveaugevel uit 1907.'}</p>
+<p>${fr ? 'Hal, à un quart d’heure de Bruxelles en train, est connue pour sa basilique Notre-Dame et comme porte d’entrée du Pajottenland, le pays de la gueuze et du lambic. Les deux logements de De Gulden Hoorn se trouvent sur la Grand-Place, au-dessus de notre café, dans un bâtiment du XVIe siècle avec une façade Art nouveau de 1907.' : 'Halle, op een kwartiertje van Brussel met de trein, is bekend om de basiliek van Onze-Lieve-Vrouw en als poort naar het Pajottenland, het land van geuze en lambiek. De twee vakantiewoningen van De Gulden Hoorn liggen op de Grote Markt, boven ons café, in een pand uit de zestiende eeuw met een art-nouveaugevel uit 1907.'}</p>
 <p>${fr ? 'Idéal pour un city trip, une visite à la famille, un pèlerinage ou une étape à vélo dans la vallée de la Senne.' : 'Ideaal voor een citytrip, familiebezoek, een bedevaart of een fietstocht door de Zennevallei.'}</p>
 </div></div></section>
 <section class="sec-tight" style="padding-bottom:clamp(64px,9vw,112px)"><div class="wrap narrow" style="text-align:center">${orn('margin-bottom:28px')}
@@ -469,26 +475,26 @@ ${phead(l, { label: fr ? 'Airbnb à Hal' : 'Airbnb in Halle', photo: 'woonkamer'
 <p class="note" style="margin-top:28px">${fr ? 'Airbnb est une marque d’Airbnb, Inc. De Gulden Hoorn n’est pas lié à Airbnb.' : 'Airbnb is een merk van Airbnb, Inc. De Gulden Hoorn is niet verbonden aan Airbnb.'}</p></div></section>`;
   built.push(page({ key: 'airbnb', l, hero: 'woonkamer', og: 'woonkamer', ld: LD_HUIS(l),
     title: fr ? 'Airbnb à Hal ? Réservez en direct · De Gulden Hoorn' : 'Airbnb in Halle? Boek rechtstreeks · De Gulden Hoorn',
-    desc: fr ? 'Vous cherchez un Airbnb à Hal ? Passez Airbnb et réservez directement la maison de vacances De Gulden Hoorn sur la Grand-Place, sans frais de plateforme.' : 'Op zoek naar een Airbnb in Halle? Sla Airbnb over en boek vakantiehuis De Gulden Hoorn op de Grote Markt rechtstreeks, zonder platformkosten.',
+    desc: fr ? 'Vous cherchez un Airbnb à Hal ? Passez Airbnb et réservez directement un logement De Gulden Hoorn sur la Grand-Place, sans frais de plateforme.' : 'Op zoek naar een Airbnb in Halle? Sla Airbnb over en boek een vakantiewoning van De Gulden Hoorn op de Grote Markt rechtstreeks, zonder platformkosten.',
     body: airbnbBody }));
 
   /* ===== SEO: OVERNACHTEN ===== */
   const overBody = `
 ${phead(l, { label: fr ? 'Logement à Hal' : 'Overnachten in Halle', photo: 'slaapkamer', alt: fr ? 'La chambre de la maison de vacances' : 'De slaapkamer van het vakantiehuis',
     title: fr ? 'Logement sur la Grand-Place de Hal' : 'Overnachten op de Grote Markt van Halle',
-    lead: fr ? 'Une maison de vacances dans un bâtiment historique, face à la basilique. Réservation directe en ligne.' : 'Een vakantiehuis in een historisch pand, recht tegenover de basiliek. Rechtstreeks online boeken.',
+    lead: fr ? 'Deux logements de vacances dans un bâtiment historique, face à la basilique. Réservation directe en ligne.' : 'Twee vakantiewoningen in een historisch pand, recht tegenover de basiliek. Rechtstreeks online boeken.',
     btns: `<div class="btns"><a class="btn" href="${R.huis[l]}#boeken">${fr ? 'Voir les dates libres' : 'Bekijk de vrije data'}</a></div>` })}
 <section class="sec-tight" style="padding-bottom:clamp(64px,9vw,112px)"><div class="wrap two" style="align-items:start">
 <div>${kicker(fr ? 'À faire à Hal' : 'Te doen in Halle')}<h2>${fr ? 'Tout à pied' : 'Alles te voet'}</h2>
 <ul class="ticks">${(fr ? ['La basilique Notre-Dame de Hal, juste en face', 'Les ruelles et les terrasses de la vieille ville', 'Le Pajottenland et la vallée de la Senne, pays de la gueuze', 'Le Hallerbos et ses jacinthes au printemps, à quelques kilomètres', 'Bruxelles à un quart d’heure en train'] : ['De basiliek van Onze-Lieve-Vrouw, recht tegenover het huis', 'De straatjes en terrassen van de oude stad', 'Het Pajottenland en de Zennevallei, het land van de geuze', 'Het Hallerbos met de boshyacinten in de lente, op enkele kilometers', 'Brussel op een kwartiertje met de trein']).map((x) => `<li>${x}</li>`).join('')}</ul>
 </div>
 <div>${kicker(fr ? 'La maison' : 'Het huis')}<h2>${fr ? 'Au-dessus du café' : 'Boven het café'}</h2>
-<p>${fr ? 'Vous logez au-dessus de De Gulden Hoorn, une auberge depuis le XVIe siècle. Lumineux, calme et au centre de tout. Le soir, une gueuze vous attend en bas.' : 'Je logeert boven De Gulden Hoorn, een herberg sinds de zestiende eeuw. Licht, rustig en midden in alles. ’s Avonds wacht beneden een geuze.'}</p>
+<p>${fr ? 'Vous logez au premier ou au deuxième étage de De Gulden Hoorn, une auberge depuis le XVIe siècle. Lumineux, calme et au centre de tout. Le soir, une gueuze vous attend en bas.' : 'Je logeert op de eerste of de tweede verdieping van De Gulden Hoorn, een herberg sinds de zestiende eeuw. Licht, rustig en midden in alles. ’s Avonds wacht beneden een geuze.'}</p>
 <div class="btns"><a class="btn line" href="${R.huis[l]}">${fr ? 'Découvrir la maison' : 'Ontdek het huis'}</a><a class="btn line" href="${R.airbnb[l]}">${fr ? 'Un Airbnb à Hal ?' : 'Airbnb in Halle?'}</a></div>
 </div></div></section>`;
   built.push(page({ key: 'overnachten', l, hero: 'slaapkamer', og: 'woonkamer', ld: LD_HUIS(l),
     title: fr ? 'Logement à Hal, sur la Grand-Place · De Gulden Hoorn' : 'Overnachten in Halle, op de Grote Markt · De Gulden Hoorn',
-    desc: fr ? 'Où dormir à Hal ? Dans la maison de vacances De Gulden Hoorn, sur la Grand-Place face à la basilique. Voyez les dates libres et réservez directement.' : 'Overnachten in Halle? In vakantiehuis De Gulden Hoorn, op de Grote Markt tegenover de basiliek. Bekijk de vrije data en boek rechtstreeks.',
+    desc: fr ? 'Où dormir à Hal ? Dans les logements de vacances De Gulden Hoorn, sur la Grand-Place face à la basilique. Voyez les dates libres et réservez directement.' : 'Overnachten in Halle? In de vakantiewoningen van De Gulden Hoorn, op de Grote Markt tegenover de basiliek. Bekijk de vrije data en boek rechtstreeks.',
     body: overBody }));
 
   /* ===== SEO: CAFE ===== */
@@ -504,7 +510,7 @@ ${phead(l, { label: fr ? 'Café à Hal' : 'Café in Halle', photo: 'interieur', 
 </div>
 <div>${kicker(fr ? 'Ouvert' : 'Open')}<h2>${fr ? 'Quand passer ?' : 'Wanneer langskomen?'}</h2>
 <div class="rows" style="margin-bottom:24px">${HOURS[l].map(([d, h]) => `<div class="leader"><span>${d}</span><span aria-hidden="true"></span><span>${h}</span></div>`).join('')}</div>
-<p>${fr ? 'Envie d’y passer la nuit ? La maison de vacances est juste au-dessus.' : 'Zin om te blijven slapen? Het vakantiehuis ligt net boven het café.'} <a href="${R.huis[l]}">${fr ? 'Découvrir la maison' : 'Ontdek het huis'}</a></p>
+<p>${fr ? 'Envie d’y passer la nuit ? Nos deux logements sont juste au-dessus.' : 'Zin om te blijven slapen? Onze twee vakantiewoningen liggen net boven het café.'} <a href="${R.huis[l]}">${fr ? 'Découvrir la maison' : 'Ontdek het huis'}</a></p>
 </div></div></section>`;
   built.push(page({ key: 'cafe', l, hero: 'interieur', ld: LD_CAFE(l),
     title: fr ? 'Café à Hal : gueuze et lambic sur la Grand-Place · De Gulden Hoorn' : 'Café in Halle: geuze en lambiek op de Grote Markt · De Gulden Hoorn',

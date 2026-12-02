@@ -6,8 +6,10 @@
  * 2. Extensies > Apps Script. Plak dit hele bestand in Code.gs en bewaar.
  * 3. Projectinstellingen (tandwiel) > Scripteigenschappen > toevoegen:
  *      TOKEN        = een lange willekeurige code (dezelfde als APPS_SCRIPT_TOKEN in Cloudflare)
- *      CALENDAR_ID  = de agenda-ID van de agenda "Vakantiehuis" (Agenda-instellingen > Agenda integreren)
- *    Geen CALENDAR_ID? Dan gebruikt het script de hoofdagenda van het account.
+ *      CALENDAR_ID_V1 = de agenda-ID van de agenda "Vakantiewoning verdieping 1"
+ *      CALENDAR_ID_V2 = de agenda-ID van de agenda "Vakantiewoning verdieping 2"
+ *    (Agenda-ID: Google Agenda > instellingen van die agenda > Agenda integreren.)
+ *    Blokkeer je een nacht in de agenda van een woning, dan is enkel die woning bezet op de site.
  * 4. Implementeren > Nieuwe implementatie > Type: Web-app
  *      Uitvoeren als: Ik
  *      Wie heeft toegang: Iedereen
@@ -24,12 +26,12 @@ function doPost(e) {
     if (!req.token || req.token !== props.getProperty('TOKEN')) return reply({ ok: false, error: 'token' });
     var d = req.data || {};
     switch (req.action) {
-      case 'busy': out = busy(d.from, d.to); break;
+      case 'busy': out = busy(d.unit, d.from, d.to); break;
       case 'event_create': out = eventCreate(d); break;
-      case 'event_delete': out = eventDelete(d.eventId); break;
+      case 'event_delete': out = eventDelete(d.unit, d.eventId); break;
       case 'sheet_append': out = sheetAppend(d.tab, d.row); break;
       case 'mail': out = mail(d); break;
-      case 'ping': out = { ok: true, calendar: calendar().getName() }; break;
+      case 'ping': out = { ok: true, v1: calendar('v1').getName(), v2: calendar('v2').getName() }; break;
       default: out = { ok: false, error: 'onbekende actie' };
     }
   } catch (err) {
@@ -46,9 +48,11 @@ function reply(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
-function calendar() {
-  var id = PropertiesService.getScriptProperties().getProperty('CALENDAR_ID');
-  var cal = id ? CalendarApp.getCalendarById(id) : CalendarApp.getDefaultCalendar();
+function calendar(unit) {
+  var key = 'CALENDAR_ID_' + String(unit || '').toUpperCase();
+  var id = PropertiesService.getScriptProperties().getProperty(key);
+  if (!id) throw new Error('scripteigenschap ontbreekt: ' + key);
+  var cal = CalendarApp.getCalendarById(id);
   if (!cal) throw new Error('agenda niet gevonden: ' + id);
   return cal;
 }
@@ -58,8 +62,8 @@ function ymd(date, tz) {
 }
 
 /** Bezette nachten (yyyy-MM-dd) tussen from en to. Een nacht = de datum van de avond. */
-function busy(from, to) {
-  var cal = calendar();
+function busy(unit, from, to) {
+  var cal = calendar(unit);
   var tz = cal.getTimeZone();
   var start = new Date(from + 'T00:00:00');
   var end = new Date(to + 'T00:00:00');
@@ -95,15 +99,15 @@ function busy(from, to) {
 }
 
 function eventCreate(d) {
-  var cal = calendar();
+  var cal = calendar(d.unit);
   var start = new Date(d.start + 'T00:00:00');
   var end = new Date(d.end + 'T00:00:00');
   var ev = cal.createAllDayEvent(d.title, start, end, { description: d.description || '' });
   return { ok: true, eventId: ev.getId() };
 }
 
-function eventDelete(id) {
-  var ev = calendar().getEventById(id);
+function eventDelete(unit, id) {
+  var ev = calendar(unit).getEventById(id);
   if (ev) ev.deleteEvent();
   return { ok: true };
 }

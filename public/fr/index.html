@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>De Gulden Hoorn · café et maison de vacances sur la Grand-Place de Hal</title>
-<meta name="description" content="Café De Gulden Hoorn : une auberge chaleureuse au pied de la basilique de Hal, avec gueuze, lambic et bières régionales, une maison de vacances au-dessus et une salle pour les petites fêtes.">
+<meta name="description" content="Café De Gulden Hoorn : une auberge chaleureuse au pied de la basilique de Hal, avec gueuze, lambic et bières régionales, deux logements de vacances au-dessus et une salle pour les petites fêtes.">
 <link rel="canonical" href="https://www.deguldenhoorn.be/fr/">
 <link rel="alternate" hreflang="nl" href="https://www.deguldenhoorn.be/">
 <link rel="alternate" hreflang="fr" href="https://www.deguldenhoorn.be/fr/">
 <link rel="alternate" hreflang="x-default" href="https://www.deguldenhoorn.be/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="De Gulden Hoorn · café et maison de vacances sur la Grand-Place de Hal">
-<meta property="og:description" content="Café De Gulden Hoorn : une auberge chaleureuse au pied de la basilique de Hal, avec gueuze, lambic et bières régionales, une maison de vacances au-dessus et une salle pour les petites fêtes.">
+<meta property="og:description" content="Café De Gulden Hoorn : une auberge chaleureuse au pied de la basilique de Hal, avec gueuze, lambic et bières régionales, deux logements de vacances au-dessus et une salle pour les petites fêtes.">
 <meta property="og:image" content="https://www.deguldenhoorn.be/assets/img/gevel.jpg">
 <meta property="og:locale" content="fr_BE">
 <meta name="theme-color" content="#4D071D">
@@ -239,6 +239,16 @@ a:hover .arc img{transform:scale(1.04)}
 .msg-err{background:#f8e7e3}
 .dark .field input,.dark .field textarea,.dark .field select{border-color:rgba(255,253,230,.4)}
 
+.units{border:0;padding:0;margin:0 0 22px}
+.units legend{padding:0;margin-bottom:12px}
+.ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ucard{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:#fff;border:1px solid var(--lijn);padding:16px 18px;transition:border-color .2s,background .2s}
+.ucard:hover{border-color:var(--mah)}
+.ucard:focus-visible{outline:2px solid var(--mah);outline-offset:2px}
+.ucard[aria-checked="true"]{border-color:var(--mah);background:var(--mah);color:var(--wit)}
+.ucard b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.2}
+.ucard span{font-family:var(--sans);font-size:13px;letter-spacing:.02em}
+@media(max-width:480px){.ugrid{grid-template-columns:minmax(0,1fr)}}
 .booking{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
 .cal-wrap{background:#fff;border:1px solid var(--lijn);padding:clamp(16px,2.4vw,28px)}
 .cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -308,10 +318,10 @@ body{font-size:16px}
 <a class="skip" href="#inhoud">Aller au contenu</a>
 <header class="bar" id="bar"><div class="in"><a class="logo" href="/fr/" aria-label="De Gulden Hoorn, Accueil"><img src="/assets/img/mono-mahonie.png" width="147" height="150" alt="De Gulden Hoorn"></a>
 <nav class="nav lab" aria-label="Menu principal"><a href="/fr/maison-de-vacances/">Maison de vacances</a><a href="/fr/carte/">Carte</a><a href="/fr/salle/">Salle</a><a href="/fr/#verhaal">Histoire</a><a href="/fr/contact/">Contact</a></nav>
-<div class="right"><div class="lang" role="navigation" aria-label="Langue"><a href="/" hreflang="nl" lang="nl" aria-label="Nederlandse versie">NL</a><span aria-current="true">FR</span></div><a class="btn" href="/fr/maison-de-vacances/#boeken">Réserver la maison</a><button class="burger lab" type="button" aria-controls="menu" aria-expanded="false"><i></i>Menu</button></div></div></header>
+<div class="right"><div class="lang" role="navigation" aria-label="Langue"><a href="/" hreflang="nl" lang="nl" aria-label="Nederlandse versie">NL</a><span aria-current="true">FR</span></div><a class="btn" href="/fr/maison-de-vacances/#boeken">Réserver un séjour</a><button class="burger lab" type="button" aria-controls="menu" aria-expanded="false"><i></i>Menu</button></div></div></header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu principal"><button class="x lab" type="button">Fermer</button>
 <img class="mlogo" src="/assets/img/mono-wit.png" width="147" height="150" alt="" loading="lazy"><span class="orn" aria-hidden="true"><i></i></span>
-<a href="/fr/">Accueil</a><a href="/fr/maison-de-vacances/">Maison de vacances</a><a href="/fr/carte/">Carte</a><a href="/fr/salle/">Salle</a><a href="/fr/#verhaal">Histoire</a><a href="/fr/contact/">Contact</a><a href="/fr/maison-de-vacances/#boeken">Réserver la maison</a>
+<a href="/fr/">Accueil</a><a href="/fr/maison-de-vacances/">Maison de vacances</a><a href="/fr/carte/">Carte</a><a href="/fr/salle/">Salle</a><a href="/fr/#verhaal">Histoire</a><a href="/fr/contact/">Contact</a><a href="/fr/maison-de-vacances/#boeken">Réserver un séjour</a>
 <span class="orn" aria-hidden="true"><i></i></span><div class="lang" role="navigation" aria-label="Langue"><a href="/" hreflang="nl" lang="nl" aria-label="Nederlandse versie">NL</a><span aria-current="true">FR</span></div><p class="lab" style="margin:10px 0 0">Grote Markt 15 · Hal</p></div>
 <main id="inhoud">
 
@@ -323,8 +333,8 @@ body{font-size:16px}
 <div class="st on">
 <p class="lab kicker">Grote Markt 15 · Hal</p>
 <h1 class="h1"><span class="ln"><span>Une auberge</span></span><span class="ln"><span>depuis le</span></span><span class="ln"><span>seizième siècle</span></span></h1>
-<p class="lead-p">De la gueuze au comptoir, une maison de vacances au-dessus du café et une terrasse au pied de la basilique.</p>
-<div class="btns"><a class="btn" href="/fr/carte/">Voir la carte</a><a class="btn line" href="/fr/maison-de-vacances/#boeken">Réserver la maison</a></div>
+<p class="lead-p">De la gueuze au comptoir, deux logements de vacances au-dessus du café et une terrasse au pied de la basilique.</p>
+<div class="btns"><a class="btn" href="/fr/carte/">Voir la carte</a><a class="btn line" href="/fr/maison-de-vacances/#boeken">Réserver un séjour</a></div>
 </div>
 <div class="st" aria-hidden="true" inert>
 <p class="lab kicker">Le café</p>
@@ -335,7 +345,7 @@ body{font-size:16px}
 <div class="st" aria-hidden="true" inert>
 <p class="lab kicker">La maison de vacances</p>
 <p class="h1"><span class="ln"><span>Dormir</span></span><span class="ln"><span>sur la</span></span><span class="ln"><span>Grand-Place</span></span></p>
-<p class="lead-p">Une maison de vacances au-dessus du café, face à la basilique. Réservez directement chez nous.</p>
+<p class="lead-p">Deux logements de vacances au-dessus du café, face à la basilique. Réservez directement chez nous.</p>
 <div class="btns"><a class="btn" href="/fr/maison-de-vacances/#boeken">Voir les dates libres</a><a class="btn line" href="/fr/maison-de-vacances/">Découvrir la maison</a></div>
 </div>
 <div class="st" aria-hidden="true" inert>
@@ -377,10 +387,10 @@ body{font-size:16px}
 <section id="cafe" class="sec dark"><div class="wrap">
 <span class="orn" aria-hidden="true" style="margin-bottom:56px"><i></i></span>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px"><h2 style="margin:0">Trois vitrines</h2>
-<p style="margin:0;max-width:440px;font-size:16px;opacity:.92">Un café de 36 places, une maison de vacances au-dessus et une salle pour votre propre fête.</p></div>
+<p style="margin:0;max-width:440px;font-size:16px;opacity:.92">Un café de 36 places, deux logements de vacances au-dessus et une salle pour votre propre fête.</p></div>
 <div class="three">
 <a class="card" href="/fr/carte/"><div class="arc r34"><img src="/assets/img/interieur-800.webp" srcset="/assets/img/interieur-480.webp 480w, /assets/img/interieur-640.webp 640w, /assets/img/interieur-800.webp 800w, /assets/img/interieur-1050.webp 1050w" sizes="(max-width: 900px) 100vw, 33vw" width="800" height="1067" alt="Clients attablés dans le café" loading="lazy" decoding="async"></div><p class="lab">Le café</p><h3>Gueuze, café et belles histoires</h3><p>Lambic de la vallée de la Senne, bières régionales et de quoi grignoter.</p></a>
-<a class="card" href="/fr/maison-de-vacances/"><div class="arc r34"><img src="/assets/img/slaapkamer-800.webp" srcset="/assets/img/slaapkamer-480.webp 480w, /assets/img/slaapkamer-640.webp 640w, /assets/img/slaapkamer-800.webp 800w, /assets/img/slaapkamer-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 33vw" width="800" height="600" alt="La chambre de la maison de vacances" loading="lazy" decoding="async"></div><p class="lab">La maison de vacances</p><h3>Dormir sur la Grand-Place</h3><p>Calme, lumineux et au cœur de Hal. Voyez les dates libres et réservez tout de suite.</p></a>
+<a class="card" href="/fr/maison-de-vacances/"><div class="arc r34"><img src="/assets/img/slaapkamer-800.webp" srcset="/assets/img/slaapkamer-480.webp 480w, /assets/img/slaapkamer-640.webp 640w, /assets/img/slaapkamer-800.webp 800w, /assets/img/slaapkamer-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 33vw" width="800" height="600" alt="La chambre de la maison de vacances" loading="lazy" decoding="async"></div><p class="lab">La maison de vacances</p><h3>Dormir sur la Grand-Place</h3><p>Deux logements, calmes, lumineux et au cœur de Hal. Voyez les dates libres et réservez tout de suite.</p></a>
 <a class="card" href="/fr/salle/"><div class="arc r34"><img src="/assets/img/tafel-800.webp" srcset="/assets/img/tafel-480.webp 480w, /assets/img/tafel-640.webp 640w, /assets/img/tafel-800.webp 800w, /assets/img/tafel-1050.webp 1050w" sizes="(max-width: 900px) 100vw, 33vw" width="800" height="1067" alt="Table fleurie avec une statuette de la Vierge en vase" loading="lazy" decoding="async"></div><p class="lab">Louer la salle</p><h3>Votre fête, notre auberge</h3><p>Les jours de fermeture, jusqu’à 30 invités. Baby shower, réception ou anniversaire.</p></a>
 </div></div></section>
 
@@ -402,7 +412,7 @@ body{font-size:16px}
 <div><p class="lab">Plus</p><ul><li><a href="/fr/carte/">La carte</a></li><li><a href="/fr/maison-de-vacances/">La maison de vacances</a></li><li><a href="/fr/salle/">Louer la salle</a></li><li><a href="/fr/contact/">Contact</a></li><li><a href="/fr/conditions/">Conditions de location</a></li><li><a href="/fr/confidentialite/">Confidentialité</a></li><li><a href="/fr/airbnb-hal/">Un Airbnb à Hal ?</a></li><li><a href="/fr/logement-hal/">Logement à Hal</a></li><li><a href="/fr/cafe-hal/">Café à Hal</a></li></ul></div>
 </div><div class="base"><span class="sc">De Gulden Hoorn · Hal</span><span>© 2026 De Gulden Hoorn</span></div></div></footer>
 <script src="/assets/js/lenis.min.js" defer></script>
-<script src="/assets/js/site.js?v=mx6gbxl5" defer></script>
+<script src="/assets/js/site.js?v=mx6iajsi" defer></script>
 
 </body>
 </html>

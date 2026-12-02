@@ -10,8 +10,10 @@ Het volledige concept (talen, boeken, beheer, Google, Viva, SEO) staat in **[CON
 - Volledige site in het **Nederlands en Frans** (22 pagina's), met boekingsmodule, beheer en formulieren.
 - Testadres: https://gh.susio.be/ (het echte domein deguldenhoorn.be draait nog op Webflow en is **niet** verhuisd).
 - Boeken werkt in **testmodus** zolang Viva Wallet niet gekoppeld is: boekingen komen binnen als aanvraag, zonder betaling.
-- Google (agenda, Sheet, mails) is **nog niet gekoppeld**: wacht op het Google-account van De Gulden Hoorn.
-- Prijs staat op **€ 1 per nacht (testprijs)**, aanpasbaar in het beheer.
+- **Twee woningen** (verdieping 1 en verdieping 2), elk met een eigen Google-agenda. De gast kiest eerst de woning.
+- Prijzen van Cleo: **€ 160 per nacht voor 2 personen, + € 25 per extra persoon per nacht**, schoonmaak inbegrepen. Maximum personen voorlopig **4 per woning** (Pieter vraagt het na). Alles aanpasbaar in het beheer, per woning.
+- Annuleren: volledige terugbetaling tot 7 dagen voor aankomst, daarna 50%, vanaf 2 dagen voor aankomst het volledige bedrag.
+- Google (agenda's, Sheet, mails) is **nog niet gekoppeld**. Account: **deguldenhoorn@gmail.com**. Sheet staat klaar in Drive (KLANTEN/De Gulden Hoorn), nog niet gedeeld.
 - Lighthouse lokaal gemeten (2 december 2026): 100 op desktop voor alle geteste pagina's; op gsm 97 tot 100 voor prestaties (schommelt per meting), 100 voor toegankelijkheid, beste praktijken en SEO.
 
 ## Pagina's
@@ -87,14 +89,15 @@ npx wrangler dev          # met .dev.vars, bv. DEV_MODE=1 (inloglink verschijnt 
 | Code | github.com/susconsult/gulden-hoorn-site | SUS Consult GitHub |
 | Hosting + database | Cloudflare, Worker `gulden-hoorn-site`, D1 `gulden-hoorn-db` | SUS Consult Cloudflare |
 | Testadres | gh.susio.be | SUS Consult Cloudflare |
-| Agenda, Sheet, mails | Google-account De Gulden Hoorn | nog na te vragen |
+| Agenda's (2), Sheet, mails | deguldenhoorn@gmail.com; Sheet in Drive van Pieter (KLANTEN/De Gulden Hoorn), te delen | Cleo |
 | Betalingen | Viva Wallet | nog aan te maken, account van De Gulden Hoorn |
 | Huidige site | deguldenhoorn.be op Webflow | account Cleo / Hurae |
 | Mail | info@ en holiday@deguldenhoorn.be | nog na te vragen |
 
 ## Open punten
 
-- Vragen aan Cleo: zie CONCEPT.md, punt 8 (Google-account, betaalmethodes, prijzen, regels, voorwaarden, e-mailadressen beheer, bedrijfsgegevens).
+- Nog na te vragen bij Cleo: maximum aantal personen per woning, verschil tussen de woningen (FAQ), verhuurvoorwaarden, e-mailadressen voor het beheer, bedrijfsgegevens.
+- Apps Script: in de scripteigenschappen `TOKEN`, `CALENDAR_ID_V1` (agenda verdieping 1) en `CALENDAR_ID_V2` (agenda verdieping 2). Zie bovenaan `google/apps-script.gs`.
 - Turnstile-sleutels aanmaken in Cloudflare en invullen.
 - Google koppelen (Apps Script installeren) en Viva Wallet koppelen; daarna een echte testbetaling in Viva demo.
 - Professionele foto's (huidige foto's zijn gsm-foto's van Cleo).

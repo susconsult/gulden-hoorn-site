@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>De Gulden Hoorn · café &amp; vakantiehuis op de Grote Markt in Halle</title>
-<meta name="description" content="Café De Gulden Hoorn: een warme herberg aan de voet van de basiliek van Halle, met geuze, lambiek en streekbier, een vakantiehuis boven de zaak en een zaal voor kleine feesten.">
+<meta name="description" content="Café De Gulden Hoorn: een warme herberg aan de voet van de basiliek van Halle, met geuze, lambiek en streekbier, twee vakantiewoningen boven de zaak en een zaal voor kleine feesten.">
 <link rel="canonical" href="https://www.deguldenhoorn.be/">
 <link rel="alternate" hreflang="nl" href="https://www.deguldenhoorn.be/">
 <link rel="alternate" hreflang="fr" href="https://www.deguldenhoorn.be/fr/">
 <link rel="alternate" hreflang="x-default" href="https://www.deguldenhoorn.be/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="De Gulden Hoorn · café &amp; vakantiehuis op de Grote Markt in Halle">
-<meta property="og:description" content="Café De Gulden Hoorn: een warme herberg aan de voet van de basiliek van Halle, met geuze, lambiek en streekbier, een vakantiehuis boven de zaak en een zaal voor kleine feesten.">
+<meta property="og:description" content="Café De Gulden Hoorn: een warme herberg aan de voet van de basiliek van Halle, met geuze, lambiek en streekbier, twee vakantiewoningen boven de zaak en een zaal voor kleine feesten.">
 <meta property="og:image" content="https://www.deguldenhoorn.be/assets/img/gevel.jpg">
 <meta property="og:locale" content="nl_BE">
 <meta name="theme-color" content="#4D071D">
@@ -239,6 +239,16 @@ a:hover .arc img{transform:scale(1.04)}
 .msg-err{background:#f8e7e3}
 .dark .field input,.dark .field textarea,.dark .field select{border-color:rgba(255,253,230,.4)}
 
+.units{border:0;padding:0;margin:0 0 22px}
+.units legend{padding:0;margin-bottom:12px}
+.ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ucard{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:#fff;border:1px solid var(--lijn);padding:16px 18px;transition:border-color .2s,background .2s}
+.ucard:hover{border-color:var(--mah)}
+.ucard:focus-visible{outline:2px solid var(--mah);outline-offset:2px}
+.ucard[aria-checked="true"]{border-color:var(--mah);background:var(--mah);color:var(--wit)}
+.ucard b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.2}
+.ucard span{font-family:var(--sans);font-size:13px;letter-spacing:.02em}
+@media(max-width:480px){.ugrid{grid-template-columns:minmax(0,1fr)}}
 .booking{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
 .cal-wrap{background:#fff;border:1px solid var(--lijn);padding:clamp(16px,2.4vw,28px)}
 .cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -308,10 +318,10 @@ body{font-size:16px}
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <header class="bar" id="bar"><div class="in"><a class="logo" href="/" aria-label="De Gulden Hoorn, Home"><img src="/assets/img/mono-mahonie.png" width="147" height="150" alt="De Gulden Hoorn"></a>
 <nav class="nav lab" aria-label="Hoofdmenu"><a href="/vakantiehuis/">Vakantiehuis</a><a href="/kaart/">Kaart</a><a href="/zaal/">Zaal</a><a href="/#verhaal">Verhaal</a><a href="/contact/">Contact</a></nav>
-<div class="right"><div class="lang" role="navigation" aria-label="Taal"><span aria-current="true">NL</span><a href="/fr/" hreflang="fr" lang="fr" aria-label="Version française">FR</a></div><a class="btn" href="/vakantiehuis/#boeken">Boek het huis</a><button class="burger lab" type="button" aria-controls="menu" aria-expanded="false"><i></i>Menu</button></div></div></header>
+<div class="right"><div class="lang" role="navigation" aria-label="Taal"><span aria-current="true">NL</span><a href="/fr/" hreflang="fr" lang="fr" aria-label="Version française">FR</a></div><a class="btn" href="/vakantiehuis/#boeken">Boek je verblijf</a><button class="burger lab" type="button" aria-controls="menu" aria-expanded="false"><i></i>Menu</button></div></div></header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Hoofdmenu"><button class="x lab" type="button">Sluiten</button>
 <img class="mlogo" src="/assets/img/mono-wit.png" width="147" height="150" alt="" loading="lazy"><span class="orn" aria-hidden="true"><i></i></span>
-<a href="/">Home</a><a href="/vakantiehuis/">Vakantiehuis</a><a href="/kaart/">Kaart</a><a href="/zaal/">Zaal</a><a href="/#verhaal">Verhaal</a><a href="/contact/">Contact</a><a href="/vakantiehuis/#boeken">Boek het huis</a>
+<a href="/">Home</a><a href="/vakantiehuis/">Vakantiehuis</a><a href="/kaart/">Kaart</a><a href="/zaal/">Zaal</a><a href="/#verhaal">Verhaal</a><a href="/contact/">Contact</a><a href="/vakantiehuis/#boeken">Boek je verblijf</a>
 <span class="orn" aria-hidden="true"><i></i></span><div class="lang" role="navigation" aria-label="Taal"><span aria-current="true">NL</span><a href="/fr/" hreflang="fr" lang="fr" aria-label="Version française">FR</a></div><p class="lab" style="margin:10px 0 0">Grote Markt 15 · Halle</p></div>
 <main id="inhoud">
 
@@ -323,8 +333,8 @@ body{font-size:16px}
 <div class="st on">
 <p class="lab kicker">Grote Markt 15 · Halle</p>
 <h1 class="h1"><span class="ln"><span>Een herberg</span></span><span class="ln"><span>sinds de</span></span><span class="ln"><span>zestiende eeuw</span></span></h1>
-<p class="lead-p">Geuze aan de toog, een vakantiehuis boven de zaak en een terras aan de voet van de basiliek.</p>
-<div class="btns"><a class="btn" href="/kaart/">Bekijk de kaart</a><a class="btn line" href="/vakantiehuis/#boeken">Boek het huis</a></div>
+<p class="lead-p">Geuze aan de toog, twee vakantiewoningen boven de zaak en een terras aan de voet van de basiliek.</p>
+<div class="btns"><a class="btn" href="/kaart/">Bekijk de kaart</a><a class="btn line" href="/vakantiehuis/#boeken">Boek je verblijf</a></div>
 </div>
 <div class="st" aria-hidden="true" inert>
 <p class="lab kicker">Het café</p>
@@ -335,7 +345,7 @@ body{font-size:16px}
 <div class="st" aria-hidden="true" inert>
 <p class="lab kicker">Het vakantiehuis</p>
 <p class="h1"><span class="ln"><span>Slapen boven</span></span><span class="ln"><span>de Grote</span></span><span class="ln"><span>Markt</span></span></p>
-<p class="lead-p">Een vakantiehuis boven het café, recht tegenover de basiliek. Je boekt rechtstreeks bij ons.</p>
+<p class="lead-p">Twee vakantiewoningen boven het café, recht tegenover de basiliek. Je boekt rechtstreeks bij ons.</p>
 <div class="btns"><a class="btn" href="/vakantiehuis/#boeken">Bekijk de vrije data</a><a class="btn line" href="/vakantiehuis/">Ontdek het huis</a></div>
 </div>
 <div class="st" aria-hidden="true" inert>
@@ -377,10 +387,10 @@ body{font-size:16px}
 <section id="cafe" class="sec dark"><div class="wrap">
 <span class="orn" aria-hidden="true" style="margin-bottom:56px"><i></i></span>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px"><h2 style="margin:0">Drie vitrines</h2>
-<p style="margin:0;max-width:440px;font-size:16px;opacity:.92">Een café met 36 plaatsen, een vakantiehuis boven de zaak en een zaal voor uw eigen feest.</p></div>
+<p style="margin:0;max-width:440px;font-size:16px;opacity:.92">Een café met 36 plaatsen, twee vakantiewoningen boven de zaak en een zaal voor uw eigen feest.</p></div>
 <div class="three">
 <a class="card" href="/kaart/"><div class="arc r34"><img src="/assets/img/interieur-800.webp" srcset="/assets/img/interieur-480.webp 480w, /assets/img/interieur-640.webp 640w, /assets/img/interieur-800.webp 800w, /assets/img/interieur-1050.webp 1050w" sizes="(max-width: 900px) 100vw, 33vw" width="800" height="1067" alt="Gasten aan tafel in het café" loading="lazy" decoding="async"></div><p class="lab">Het café</p><h3>Geuze, koffie en een sterk verhaal</h3><p>Lambiek uit de Zennevallei, streekbier en een hapje bij de babbel.</p></a>
-<a class="card" href="/vakantiehuis/"><div class="arc r34"><img src="/assets/img/slaapkamer-800.webp" srcset="/assets/img/slaapkamer-480.webp 480w, /assets/img/slaapkamer-640.webp 640w, /assets/img/slaapkamer-800.webp 800w, /assets/img/slaapkamer-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 33vw" width="800" height="600" alt="De slaapkamer van het vakantiehuis" loading="lazy" decoding="async"></div><p class="lab">Het vakantiehuis</p><h3>Slapen boven de Grote Markt</h3><p>Rustig, licht en midden in Halle. Bekijk de vrije data en boek meteen.</p></a>
+<a class="card" href="/vakantiehuis/"><div class="arc r34"><img src="/assets/img/slaapkamer-800.webp" srcset="/assets/img/slaapkamer-480.webp 480w, /assets/img/slaapkamer-640.webp 640w, /assets/img/slaapkamer-800.webp 800w, /assets/img/slaapkamer-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 33vw" width="800" height="600" alt="De slaapkamer van het vakantiehuis" loading="lazy" decoding="async"></div><p class="lab">Het vakantiehuis</p><h3>Slapen boven de Grote Markt</h3><p>Twee woningen, rustig, licht en midden in Halle. Bekijk de vrije data en boek meteen.</p></a>
 <a class="card" href="/zaal/"><div class="arc r34"><img src="/assets/img/tafel-800.webp" srcset="/assets/img/tafel-480.webp 480w, /assets/img/tafel-640.webp 640w, /assets/img/tafel-800.webp 800w, /assets/img/tafel-1050.webp 1050w" sizes="(max-width: 900px) 100vw, 33vw" width="800" height="1067" alt="Tafel met bloemen en een Mariabeeldje als vaas" loading="lazy" decoding="async"></div><p class="lab">Zaal huren</p><h3>Uw feest, onze herberg</h3><p>Op sluitingsdagen, tot 30 gasten. Babyborrel, koffietafel of verjaardag.</p></a>
 </div></div></section>
 
@@ -402,7 +412,7 @@ body{font-size:16px}
 <div><p class="lab">Meer</p><ul><li><a href="/kaart/">De kaart</a></li><li><a href="/vakantiehuis/">Het vakantiehuis</a></li><li><a href="/zaal/">Zaal huren</a></li><li><a href="/contact/">Contact</a></li><li><a href="/voorwaarden/">Verhuurvoorwaarden</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/airbnb-halle/">Airbnb in Halle?</a></li><li><a href="/overnachten-halle/">Overnachten in Halle</a></li><li><a href="/cafe-halle/">Café in Halle</a></li></ul></div>
 </div><div class="base"><span class="sc">De Gulden Hoorn · Halle</span><span>© 2026 De Gulden Hoorn</span></div></div></footer>
 <script src="/assets/js/lenis.min.js" defer></script>
-<script src="/assets/js/site.js?v=mx6gbxl5" defer></script>
+<script src="/assets/js/site.js?v=mx6iajsi" defer></script>
 
 </body>
 </html>

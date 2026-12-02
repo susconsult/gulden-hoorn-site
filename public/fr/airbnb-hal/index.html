@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Airbnb à Hal ? Réservez en direct · De Gulden Hoorn</title>
-<meta name="description" content="Vous cherchez un Airbnb à Hal ? Passez Airbnb et réservez directement la maison de vacances De Gulden Hoorn sur la Grand-Place, sans frais de plateforme.">
+<meta name="description" content="Vous cherchez un Airbnb à Hal ? Passez Airbnb et réservez directement un logement De Gulden Hoorn sur la Grand-Place, sans frais de plateforme.">
 <link rel="canonical" href="https://www.deguldenhoorn.be/fr/airbnb-hal/">
 <link rel="alternate" hreflang="nl" href="https://www.deguldenhoorn.be/airbnb-halle/">
 <link rel="alternate" hreflang="fr" href="https://www.deguldenhoorn.be/fr/airbnb-hal/">
 <link rel="alternate" hreflang="x-default" href="https://www.deguldenhoorn.be/airbnb-halle/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Airbnb à Hal ? Réservez en direct · De Gulden Hoorn">
-<meta property="og:description" content="Vous cherchez un Airbnb à Hal ? Passez Airbnb et réservez directement la maison de vacances De Gulden Hoorn sur la Grand-Place, sans frais de plateforme.">
+<meta property="og:description" content="Vous cherchez un Airbnb à Hal ? Passez Airbnb et réservez directement un logement De Gulden Hoorn sur la Grand-Place, sans frais de plateforme.">
 <meta property="og:image" content="https://www.deguldenhoorn.be/assets/img/woonkamer.jpg">
 <meta property="og:locale" content="fr_BE">
 <meta name="theme-color" content="#4D071D">
@@ -239,6 +239,16 @@ a:hover .arc img{transform:scale(1.04)}
 .msg-err{background:#f8e7e3}
 .dark .field input,.dark .field textarea,.dark .field select{border-color:rgba(255,253,230,.4)}
 
+.units{border:0;padding:0;margin:0 0 22px}
+.units legend{padding:0;margin-bottom:12px}
+.ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ucard{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:#fff;border:1px solid var(--lijn);padding:16px 18px;transition:border-color .2s,background .2s}
+.ucard:hover{border-color:var(--mah)}
+.ucard:focus-visible{outline:2px solid var(--mah);outline-offset:2px}
+.ucard[aria-checked="true"]{border-color:var(--mah);background:var(--mah);color:var(--wit)}
+.ucard b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.2}
+.ucard span{font-family:var(--sans);font-size:13px;letter-spacing:.02em}
+@media(max-width:480px){.ugrid{grid-template-columns:minmax(0,1fr)}}
 .booking{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
 .cal-wrap{background:#fff;border:1px solid var(--lijn);padding:clamp(16px,2.4vw,28px)}
 .cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -308,15 +318,15 @@ body{font-size:16px}
 <a class="skip" href="#inhoud">Aller au contenu</a>
 <header class="bar" id="bar"><div class="in"><a class="logo" href="/fr/" aria-label="De Gulden Hoorn, Accueil"><img src="/assets/img/mono-mahonie.png" width="147" height="150" alt="De Gulden Hoorn"></a>
 <nav class="nav lab" aria-label="Menu principal"><a href="/fr/maison-de-vacances/">Maison de vacances</a><a href="/fr/carte/">Carte</a><a href="/fr/salle/">Salle</a><a href="/fr/#verhaal">Histoire</a><a href="/fr/contact/">Contact</a></nav>
-<div class="right"><div class="lang" role="navigation" aria-label="Langue"><a href="/airbnb-halle/" hreflang="nl" lang="nl" aria-label="Nederlandse versie">NL</a><span aria-current="true">FR</span></div><a class="btn" href="/fr/maison-de-vacances/#boeken">Réserver la maison</a><button class="burger lab" type="button" aria-controls="menu" aria-expanded="false"><i></i>Menu</button></div></div></header>
+<div class="right"><div class="lang" role="navigation" aria-label="Langue"><a href="/airbnb-halle/" hreflang="nl" lang="nl" aria-label="Nederlandse versie">NL</a><span aria-current="true">FR</span></div><a class="btn" href="/fr/maison-de-vacances/#boeken">Réserver un séjour</a><button class="burger lab" type="button" aria-controls="menu" aria-expanded="false"><i></i>Menu</button></div></div></header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu principal"><button class="x lab" type="button">Fermer</button>
 <img class="mlogo" src="/assets/img/mono-wit.png" width="147" height="150" alt="" loading="lazy"><span class="orn" aria-hidden="true"><i></i></span>
-<a href="/fr/">Accueil</a><a href="/fr/maison-de-vacances/">Maison de vacances</a><a href="/fr/carte/">Carte</a><a href="/fr/salle/">Salle</a><a href="/fr/#verhaal">Histoire</a><a href="/fr/contact/">Contact</a><a href="/fr/maison-de-vacances/#boeken">Réserver la maison</a>
+<a href="/fr/">Accueil</a><a href="/fr/maison-de-vacances/">Maison de vacances</a><a href="/fr/carte/">Carte</a><a href="/fr/salle/">Salle</a><a href="/fr/#verhaal">Histoire</a><a href="/fr/contact/">Contact</a><a href="/fr/maison-de-vacances/#boeken">Réserver un séjour</a>
 <span class="orn" aria-hidden="true"><i></i></span><div class="lang" role="navigation" aria-label="Langue"><a href="/airbnb-halle/" hreflang="nl" lang="nl" aria-label="Nederlandse versie">NL</a><span aria-current="true">FR</span></div><p class="lab" style="margin:10px 0 0">Grote Markt 15 · Hal</p></div>
 <main id="inhoud">
 
 <section class="phead"><div class="wrap"><div class="two">
-<div><p class="crumb"><a href="/fr/">Accueil</a> &nbsp;/&nbsp; Airbnb à Hal</p><p class="lab kicker">Airbnb à Hal</p><h1>Vous cherchez un Airbnb à Hal ?</h1><p class="lead-p">Ne cherchez plus et passez Airbnb : réservez directement notre maison de vacances sur la Grand-Place. Sans frais de plateforme, avec des hôtes juste en bas.</p><div class="btns"><a class="btn" href="/fr/maison-de-vacances/#boeken">Voir les dates libres</a><a class="btn line" href="/fr/maison-de-vacances/">Découvrir la maison</a></div></div>
+<div><p class="crumb"><a href="/fr/">Accueil</a> &nbsp;/&nbsp; Airbnb à Hal</p><p class="lab kicker">Airbnb à Hal</p><h1>Vous cherchez un Airbnb à Hal ?</h1><p class="lead-p">Ne cherchez plus et passez Airbnb : réservez directement l’un de nos deux logements sur la Grand-Place. Sans frais de plateforme, avec des hôtes juste en bas.</p><div class="btns"><a class="btn" href="/fr/maison-de-vacances/#boeken">Voir les dates libres</a><a class="btn line" href="/fr/maison-de-vacances/">Découvrir la maison</a></div></div>
 <div class="arc r45"><img src="/assets/img/woonkamer-800.webp" srcset="/assets/img/woonkamer-480.webp 480w, /assets/img/woonkamer-640.webp 640w, /assets/img/woonkamer-800.webp 800w, /assets/img/woonkamer-1200.webp 1200w" sizes="(max-width: 900px) min(100vw, 520px), 480px" width="800" height="600" alt="Le salon de la maison de vacances De Gulden Hoorn" fetchpriority="high" decoding="async"></div>
 </div></div></section>
 <section class="sec-tight"><div class="wrap two" style="align-items:start">
@@ -324,12 +334,12 @@ body{font-size:16px}
 <ul class="ticks"><li>Pas de frais de service de plateforme</li><li>Vous voyez tout de suite les dates libres et réservez en ligne</li><li>Paiement sécurisé, confirmation immédiate par e-mail</li><li>Une question ? Vous parlez directement aux propriétaires</li><li>Un café historique juste en dessous, avec gueuze et lambic</li></ul>
 </div>
 <div><p class="lab kicker">Logement à Hal</p><h2>Au cœur de la ville</h2>
-<p>Hal, à un quart d’heure de Bruxelles en train, est connue pour sa basilique Notre-Dame et comme porte d’entrée du Pajottenland, le pays de la gueuze et du lambic. La maison de vacances De Gulden Hoorn se trouve sur la Grand-Place, au-dessus de notre café, dans un bâtiment du XVIe siècle avec une façade Art nouveau de 1907.</p>
+<p>Hal, à un quart d’heure de Bruxelles en train, est connue pour sa basilique Notre-Dame et comme porte d’entrée du Pajottenland, le pays de la gueuze et du lambic. Les deux logements de De Gulden Hoorn se trouvent sur la Grand-Place, au-dessus de notre café, dans un bâtiment du XVIe siècle avec une façade Art nouveau de 1907.</p>
 <p>Idéal pour un city trip, une visite à la famille, un pèlerinage ou une étape à vélo dans la vallée de la Senne.</p>
 </div></div></section>
 <section class="sec-tight" style="padding-bottom:clamp(64px,9vw,112px)"><div class="wrap narrow" style="text-align:center"><span class="orn" aria-hidden="true" style="margin-bottom:28px"><i></i></span>
 <p class="lead-p">Pas besoin d’Airbnb : réservez la maison directement et en toute sécurité chez nous.</p>
-<div class="btns" style="justify-content:center"><a class="btn" href="/fr/maison-de-vacances/#boeken">Réserver la maison</a></div>
+<div class="btns" style="justify-content:center"><a class="btn" href="/fr/maison-de-vacances/#boeken">Réserver un séjour</a></div>
 <p class="note" style="margin-top:28px">Airbnb est une marque d’Airbnb, Inc. De Gulden Hoorn n’est pas lié à Airbnb.</p></div></section>
 </main>
 <footer class="foot"><div class="wrap"><div class="grid">
@@ -339,7 +349,7 @@ body{font-size:16px}
 <div><p class="lab">Plus</p><ul><li><a href="/fr/carte/">La carte</a></li><li><a href="/fr/maison-de-vacances/">La maison de vacances</a></li><li><a href="/fr/salle/">Louer la salle</a></li><li><a href="/fr/contact/">Contact</a></li><li><a href="/fr/conditions/">Conditions de location</a></li><li><a href="/fr/confidentialite/">Confidentialité</a></li><li><a href="/fr/airbnb-hal/">Un Airbnb à Hal ?</a></li><li><a href="/fr/logement-hal/">Logement à Hal</a></li><li><a href="/fr/cafe-hal/">Café à Hal</a></li></ul></div>
 </div><div class="base"><span class="sc">De Gulden Hoorn · Hal</span><span>© 2026 De Gulden Hoorn</span></div></div></footer>
 <script src="/assets/js/lenis.min.js" defer></script>
-<script src="/assets/js/site.js?v=mx6gbxl5" defer></script>
+<script src="/assets/js/site.js?v=mx6iajsi" defer></script>
 
 </body>
 </html>

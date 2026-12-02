@@ -10,21 +10,21 @@
       fail: 'De betaling is niet gelukt', failT: 'Er is niets aangerekend. Probeer opnieuw of mail naar holiday@deguldenhoorn.be.',
       cancel: 'Deze boeking is geannuleerd', cancelT: 'Vragen? Mail naar holiday@deguldenhoorn.be.',
       nf: 'Boeking niet gevonden', nfT: 'We vinden deze boeking niet. Mail naar holiday@deguldenhoorn.be met je naam en data.',
-      ref: 'Boekingsnummer', in: 'Aankomst', out: 'Vertrek', g: 'Personen', tot: 'Totaal', from: 'vanaf', until: 'tot', again: 'Opnieuw proberen' },
+      ref: 'Boekingsnummer', unit: 'Woning', in: 'Aankomst', out: 'Vertrek', g: 'Personen', tot: 'Totaal', from: 'vanaf', until: 'tot', again: 'Opnieuw proberen' },
     fr: { ok: 'Votre réservation est confirmée', okT: 'Merci ! Votre paiement a été reçu et la maison vous est réservée. Vous recevez une confirmation par e-mail.',
       req: 'Votre demande est envoyée', reqT: 'Merci ! Le paiement en ligne n’est pas encore actif : nous vous contactons au plus vite pour confirmer votre séjour.',
       wait: 'Votre paiement est en cours de traitement', waitT: 'Cela peut prendre un moment. Vous recevrez un e-mail dès que le paiement est confirmé. Vous pouvez fermer cette page.',
       fail: 'Le paiement n’a pas abouti', failT: 'Rien n’a été débité. Réessayez ou écrivez à holiday@deguldenhoorn.be.',
       cancel: 'Cette réservation est annulée', cancelT: 'Une question ? Écrivez à holiday@deguldenhoorn.be.',
       nf: 'Réservation introuvable', nfT: 'Nous ne trouvons pas cette réservation. Écrivez à holiday@deguldenhoorn.be avec votre nom et vos dates.',
-      ref: 'Numéro de réservation', in: 'Arrivée', out: 'Départ', g: 'Personnes', tot: 'Total', from: 'à partir de', until: 'avant', again: 'Réessayer' },
+      ref: 'Numéro de réservation', unit: 'Logement', in: 'Arrivée', out: 'Départ', g: 'Personnes', tot: 'Total', from: 'à partir de', until: 'avant', again: 'Réessayer' },
   }[l];
   var q = new URLSearchParams(location.search), tries = 0;
   var title = document.getElementById('bs-title'), text = document.getElementById('bs-text'), info = document.getElementById('bs-info');
   var long = function (s) { return new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(s + 'T00:00:00Z')); };
   var set = function (a, b) { title.textContent = a; text.textContent = b; };
   function show(d) {
-    var rows = [[T.ref, d.ref], [T.in, long(d.checkin) + ', ' + T.from + ' ' + d.checkinTime], [T.out, long(d.checkout) + ', ' + T.until + ' ' + d.checkoutTime], [T.g, d.guests], [T.tot, new Intl.NumberFormat(loc, { style: 'currency', currency: 'EUR' }).format(d.amount)]];
+    var rows = [[T.ref, d.ref], [T.unit, d.unitName || ''], [T.in, long(d.checkin) + ', ' + T.from + ' ' + d.checkinTime], [T.out, long(d.checkout) + ', ' + T.until + ' ' + d.checkoutTime], [T.g, d.guests], [T.tot, new Intl.NumberFormat(loc, { style: 'currency', currency: 'EUR' }).format(d.amount)]];
     info.innerHTML = rows.map(function (r) { return '<div><dt></dt><dd></dd></div>'; }).join('');
     [].forEach.call(info.children, function (el, i) { el.children[0].textContent = rows[i][0]; el.children[1].textContent = rows[i][1]; });
     info.hidden = false;

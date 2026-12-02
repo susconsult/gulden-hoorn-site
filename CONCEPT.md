@@ -43,15 +43,15 @@ Afgesproken met Pieter (spraakgesprek, 2 december 2026). Wat nog bij Cleo nagevr
 - Cleo, Johan en Astrid zien:
   - **Boekingen**: komende en voorbije, met enkel wat nodig is (naam, e-mail, telefoon, personen, data, bedrag, status). Een boeking kan geannuleerd worden (het blok verdwijnt dan uit de agenda; terugbetalen gebeurt in Viva).
   - **Kalender**: maandoverzicht met boekingen en blokken uit Google Calendar. Blokkeren gebeurt in Google Calendar zelf.
-  - **Instellingen**: prijs per nacht, schoonmaakkost, minimum aantal nachten, maximum personen, aankomst- en vertrekuur, hoe ver vooruit boekbaar, annuleringsregels (NL/FR) en verhuurvoorwaarden (NL/FR).
-- Startprijs: **€ 1 per nacht, duidelijk als dummy**, tot Cleo de echte prijzen geeft.
+  - **Instellingen**: per woning naam (NL/FR), prijs per nacht, personen in die prijs, prijs per extra persoon en maximum personen; verder schoonmaakkost, minimum aantal nachten, aankomst- en vertrekuur, hoe ver vooruit boekbaar, annuleringsregels (NL/FR) en verhuurvoorwaarden (NL/FR).
+- Prijzen (Cleo, december 2026): € 160 per nacht voor 2 personen, + € 25 per extra persoon per nacht, schoonmaak inbegrepen. Twee woningen: verdieping 1 en verdieping 2.
 - Privacy: persoonsgegevens van een boeking worden 12 maanden na vertrek automatisch gewist (de cijfers blijven).
 
 ## 5. Google
-- Eén Google-account van De Gulden Hoorn (nog te vragen welk).
+- Google-account van De Gulden Hoorn: deguldenhoorn@gmail.com, met **één agenda per woning**.
 - In de Google Sheet van dat account zit een klein script (Apps Script, gepubliceerd als web-app). De site praat alleen met dat script. Het script:
-  - leest de bezette dagen uit de agenda van het vakantiehuis;
-  - zet een bevestigde boeking als blok in die agenda, met de gegevens van de gast;
+  - leest de bezette dagen uit de agenda van elke woning;
+  - zet een bevestigde boeking als blok in de agenda van die woning, met de gegevens van de gast;
   - schrijft elke boeking en elk formulier (contact, zaal) als rij in de Sheet;
   - verstuurt de mails (inloglink, bevestiging, melding) vanuit dat account.
 - De agenda moet **privé** blijven: alleen Cleo, Johan en Astrid (de gegevens van gasten staan erin).

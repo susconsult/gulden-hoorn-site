@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maison de vacances sur la Grand-Place de Hal · De Gulden Hoorn</title>
-<meta name="description" content="Logez dans la maison de vacances au-dessus du café De Gulden Hoorn, face à la basilique de Hal. Voyez les dates libres et réservez directement en ligne.">
+<meta name="description" content="Logez dans l’un des deux logements au-dessus du café De Gulden Hoorn, face à la basilique de Hal. Voyez les dates libres et réservez directement en ligne.">
 <link rel="canonical" href="https://www.deguldenhoorn.be/fr/maison-de-vacances/">
 <link rel="alternate" hreflang="nl" href="https://www.deguldenhoorn.be/vakantiehuis/">
 <link rel="alternate" hreflang="fr" href="https://www.deguldenhoorn.be/fr/maison-de-vacances/">
 <link rel="alternate" hreflang="x-default" href="https://www.deguldenhoorn.be/vakantiehuis/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Maison de vacances sur la Grand-Place de Hal · De Gulden Hoorn">
-<meta property="og:description" content="Logez dans la maison de vacances au-dessus du café De Gulden Hoorn, face à la basilique de Hal. Voyez les dates libres et réservez directement en ligne.">
+<meta property="og:description" content="Logez dans l’un des deux logements au-dessus du café De Gulden Hoorn, face à la basilique de Hal. Voyez les dates libres et réservez directement en ligne.">
 <meta property="og:image" content="https://www.deguldenhoorn.be/assets/img/woonkamer.jpg">
 <meta property="og:locale" content="fr_BE">
 <meta name="theme-color" content="#4D071D">
@@ -239,6 +239,16 @@ a:hover .arc img{transform:scale(1.04)}
 .msg-err{background:#f8e7e3}
 .dark .field input,.dark .field textarea,.dark .field select{border-color:rgba(255,253,230,.4)}
 
+.units{border:0;padding:0;margin:0 0 22px}
+.units legend{padding:0;margin-bottom:12px}
+.ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ucard{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:#fff;border:1px solid var(--lijn);padding:16px 18px;transition:border-color .2s,background .2s}
+.ucard:hover{border-color:var(--mah)}
+.ucard:focus-visible{outline:2px solid var(--mah);outline-offset:2px}
+.ucard[aria-checked="true"]{border-color:var(--mah);background:var(--mah);color:var(--wit)}
+.ucard b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.2}
+.ucard span{font-family:var(--sans);font-size:13px;letter-spacing:.02em}
+@media(max-width:480px){.ugrid{grid-template-columns:minmax(0,1fr)}}
 .booking{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
 .cal-wrap{background:#fff;border:1px solid var(--lijn);padding:clamp(16px,2.4vw,28px)}
 .cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -308,31 +318,33 @@ body{font-size:16px}
 <a class="skip" href="#inhoud">Aller au contenu</a>
 <header class="bar" id="bar"><div class="in"><a class="logo" href="/fr/" aria-label="De Gulden Hoorn, Accueil"><img src="/assets/img/mono-mahonie.png" width="147" height="150" alt="De Gulden Hoorn"></a>
 <nav class="nav lab" aria-label="Menu principal"><a href="/fr/maison-de-vacances/" aria-current="page">Maison de vacances</a><a href="/fr/carte/">Carte</a><a href="/fr/salle/">Salle</a><a href="/fr/#verhaal">Histoire</a><a href="/fr/contact/">Contact</a></nav>
-<div class="right"><div class="lang" role="navigation" aria-label="Langue"><a href="/vakantiehuis/" hreflang="nl" lang="nl" aria-label="Nederlandse versie">NL</a><span aria-current="true">FR</span></div><a class="btn" href="/fr/maison-de-vacances/#boeken">Réserver la maison</a><button class="burger lab" type="button" aria-controls="menu" aria-expanded="false"><i></i>Menu</button></div></div></header>
+<div class="right"><div class="lang" role="navigation" aria-label="Langue"><a href="/vakantiehuis/" hreflang="nl" lang="nl" aria-label="Nederlandse versie">NL</a><span aria-current="true">FR</span></div><a class="btn" href="/fr/maison-de-vacances/#boeken">Réserver un séjour</a><button class="burger lab" type="button" aria-controls="menu" aria-expanded="false"><i></i>Menu</button></div></div></header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu principal"><button class="x lab" type="button">Fermer</button>
 <img class="mlogo" src="/assets/img/mono-wit.png" width="147" height="150" alt="" loading="lazy"><span class="orn" aria-hidden="true"><i></i></span>
-<a href="/fr/">Accueil</a><a href="/fr/maison-de-vacances/">Maison de vacances</a><a href="/fr/carte/">Carte</a><a href="/fr/salle/">Salle</a><a href="/fr/#verhaal">Histoire</a><a href="/fr/contact/">Contact</a><a href="/fr/maison-de-vacances/#boeken">Réserver la maison</a>
+<a href="/fr/">Accueil</a><a href="/fr/maison-de-vacances/">Maison de vacances</a><a href="/fr/carte/">Carte</a><a href="/fr/salle/">Salle</a><a href="/fr/#verhaal">Histoire</a><a href="/fr/contact/">Contact</a><a href="/fr/maison-de-vacances/#boeken">Réserver un séjour</a>
 <span class="orn" aria-hidden="true"><i></i></span><div class="lang" role="navigation" aria-label="Langue"><a href="/vakantiehuis/" hreflang="nl" lang="nl" aria-label="Nederlandse versie">NL</a><span aria-current="true">FR</span></div><p class="lab" style="margin:10px 0 0">Grote Markt 15 · Hal</p></div>
 <main id="inhoud">
 
 <section class="phead"><div class="wrap"><div class="two">
-<div><p class="crumb"><a href="/fr/">Accueil</a> &nbsp;/&nbsp; Maison de vacances</p><p class="lab kicker">Maison de vacances</p><h1>Dormir au-dessus de la Grand-Place</h1><p class="lead-p">Une maison de vacances au-dessus du café, face à la basilique de Hal. Réservez directement chez nous, sans plateforme intermédiaire.</p><div class="btns"><a class="btn" href="#boeken">Voir les dates libres</a><a class="btn line" href="/fr/conditions/">Conditions</a></div></div>
+<div><p class="crumb"><a href="/fr/">Accueil</a> &nbsp;/&nbsp; Maison de vacances</p><p class="lab kicker">Maison de vacances</p><h1>Dormir au-dessus de la Grand-Place</h1><p class="lead-p">Deux logements de vacances au-dessus du café, au 1er et au 2e étage, face à la basilique de Hal. Réservez directement chez nous, sans plateforme intermédiaire.</p><div class="btns"><a class="btn" href="#boeken">Voir les dates libres</a><a class="btn line" href="/fr/conditions/">Conditions</a></div></div>
 <div class="arc r45"><img src="/assets/img/woonkamer-800.webp" srcset="/assets/img/woonkamer-480.webp 480w, /assets/img/woonkamer-640.webp 640w, /assets/img/woonkamer-800.webp 800w, /assets/img/woonkamer-1200.webp 1200w" sizes="(max-width: 900px) min(100vw, 520px), 480px" width="800" height="600" alt="Le salon lumineux avec canapé rouge" fetchpriority="high" decoding="async"></div>
 </div></div></section>
 <section class="sec-tight"><div class="wrap two" style="align-items:start">
 <div><p class="lab kicker">La maison</p><h2>Au cœur de Hal</h2>
-<p>Vous logez dans le bâtiment historique de De Gulden Hoorn, une ancienne auberge du XVIe siècle avec sa façade Art nouveau de 1907. Le matin, la Grand-Place s’éveille sous vos fenêtres ; le soir, le café vous attend en bas.</p>
+<p>Vous logez dans l’un des deux logements, un par étage, du bâtiment historique de De Gulden Hoorn, une ancienne auberge du XVIe siècle avec sa façade Art nouveau de 1907. Le matin, la Grand-Place s’éveille sous vos fenêtres ; le soir, le café vous attend en bas.</p>
 <p>La basilique Notre-Dame, les ruelles de la vieille ville et la gare sont à distance de marche. Bruxelles est à un quart d’heure en train.</p>
 <ul class="ticks"><li>Réservation directe : pas de frais de plateforme</li><li>Contact direct avec vos hôtes</li><li>Paiement sécurisé en ligne</li><li>Le café De Gulden Hoorn juste en dessous</li></ul>
 </div>
 <div><p class="lab kicker">En bref</p>
 <dl class="info" id="huis-info">
 <div><dt>Adresse</dt><dd>Grote Markt 15, 1500 Hal</dd></div>
-<div><dt>Personnes</dt><dd><span data-set="maxGuests">–</span> maximum</dd></div>
-<div><dt>Arrivée</dt><dd>à partir de <span data-set="checkinTime">–</span></dd></div>
-<div><dt>Départ</dt><dd>avant <span data-set="checkoutTime">–</span></dd></div>
-<div><dt>Séjour minimum</dt><dd><span data-set="minNights">–</span> nuit(s)</dd></div>
-<div><dt>Prix</dt><dd><span data-set="pricePerNight">–</span> par nuit <span class="badge" data-test hidden>prix test</span></dd></div>
+<div><dt>Logements</dt><dd>2 : au 1er et au 2e étage</dd></div>
+<div><dt>Prix</dt><dd>€ <span data-set="price">160</span> par nuit pour <span data-set="baseGuests">2</span> pers. <span class="badge" data-test hidden>prix test</span></dd></div>
+<div><dt>Personne en plus</dt><dd>€ <span data-set="extra">25</span> par nuit</dd></div>
+<div><dt>Nettoyage</dt><dd>compris</dd></div>
+<div><dt>Personnes</dt><dd>maximum <span data-set="maxGuests">4</span> par logement</dd></div>
+<div><dt>Arrivée</dt><dd>à partir de <span data-set="checkinTime">15:00</span></dd></div>
+<div><dt>Départ</dt><dd>avant <span data-set="checkoutTime">11:00</span></dd></div>
 </dl>
 <p class="note" style="margin-top:14px">Questions avant de réserver ? <a href="mailto:holiday@deguldenhoorn.be">holiday@deguldenhoorn.be</a></p>
 </div>
@@ -346,6 +358,7 @@ body{font-size:16px}
 <section class="sec" id="boeken" aria-labelledby="boeken-titel"><div class="wrap">
 <p class="lab kicker">Réserver</p><h2 id="boeken-titel">Choisissez vos dates</h2>
 <p class="note" id="bk-pricenote" style="margin-top:-10px"></p>
+<fieldset class="units" id="bk-units"><legend class="lab">1. Choisissez votre logement</legend><div class="ugrid"></div></fieldset>
 <div class="booking" id="booking" data-lang="fr">
 <div class="cal-wrap">
 <div class="cal-nav"><button type="button" id="cal-prev" aria-label="Mois précédent">‹</button><p class="lab" id="cal-hint" aria-live="polite" style="margin:0;text-align:center">Choisissez votre jour d'arrivée</p><button type="button" id="cal-next" aria-label="Mois suivant">›</button></div>
@@ -355,10 +368,11 @@ body{font-size:16px}
 <div class="sum" id="sum">
 <h3>Votre séjour</h3>
 <dl class="info" id="sum-info">
+<div><dt>Logement</dt><dd id="s-unit">–</dd></div>
 <div><dt>Arrivée</dt><dd id="s-in">–</dd></div>
 <div><dt>Départ</dt><dd id="s-out">–</dd></div>
 <div><dt>Nuits</dt><dd id="s-n">–</dd></div>
-<div><dt>Logement</dt><dd id="s-lodging">–</dd></div>
+<div><dt>Séjour</dt><dd id="s-lodging">–</dd></div>
 <div id="s-clean-row" hidden><dt>Nettoyage</dt><dd id="s-clean">–</dd></div>
 <div id="s-tax-row" hidden><dt>Taxe de séjour</dt><dd id="s-tax">–</dd></div>
 <div class="total"><dt>Total</dt><dd id="s-total">–</dd></div>
@@ -381,7 +395,7 @@ body{font-size:16px}
 </div></section>
 <section class="sec dark"><div class="wrap narrow faq">
 <p class="lab kicker">Questions fréquentes</p><h2>Bon à savoir</h2>
-<details><summary>Comment se passe le paiement ?</summary><p>Vous payez le montant total en ligne au moment de la réservation, via la page de paiement sécurisée de notre partenaire. Vous recevez ensuite une confirmation par e-mail.</p></details><details><summary>Puis-je annuler ?</summary><p>Les règles d’annulation figurent dans nos <a href="/fr/conditions/">conditions de location</a>.</p></details><details><summary>Pourquoi réserver en direct plutôt que via une plateforme ?</summary><p>Vous ne payez pas de frais de service à une plateforme et vous êtes en contact direct avec nous, avant, pendant et après votre séjour.</p></details><details><summary>Y a-t-il un parking ?</summary><p>La Grand-Place est au cœur de la ville. Demandez-nous les meilleures options de stationnement à proximité.</p></details>
+<details><summary>Quelle est la différence entre les deux logements ?</summary><p>Il y a un logement au 1er étage et un au 2e étage, au même prix. Choisissez celui qui est libre à vos dates, ou réservez les deux pour un groupe.</p></details><details><summary>Comment se passe le paiement ?</summary><p>Vous payez le montant total en ligne au moment de la réservation, via la page de paiement sécurisée de notre partenaire. Vous recevez ensuite une confirmation par e-mail.</p></details><details><summary>Puis-je annuler ?</summary><p>Les règles d’annulation figurent dans nos <a href="/fr/conditions/">conditions de location</a>.</p></details><details><summary>Pourquoi réserver en direct plutôt que via une plateforme ?</summary><p>Vous ne payez pas de frais de service à une plateforme et vous êtes en contact direct avec nous, avant, pendant et après votre séjour.</p></details><details><summary>Où puis-je me garer ?</summary><p>Parkings payants à proximité : place Possoz (2 minutes à pied), De Bres (5 minutes) et Nederhem (10 minutes). Attention : le jeudi et le samedi matin, il y a marché sur la place Possoz et les voitures y sont enlevées.</p></details>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><div class="grid">
@@ -391,7 +405,7 @@ body{font-size:16px}
 <div><p class="lab">Plus</p><ul><li><a href="/fr/carte/">La carte</a></li><li><a href="/fr/maison-de-vacances/">La maison de vacances</a></li><li><a href="/fr/salle/">Louer la salle</a></li><li><a href="/fr/contact/">Contact</a></li><li><a href="/fr/conditions/">Conditions de location</a></li><li><a href="/fr/confidentialite/">Confidentialité</a></li><li><a href="/fr/airbnb-hal/">Un Airbnb à Hal ?</a></li><li><a href="/fr/logement-hal/">Logement à Hal</a></li><li><a href="/fr/cafe-hal/">Café à Hal</a></li></ul></div>
 </div><div class="base"><span class="sc">De Gulden Hoorn · Hal</span><span>© 2026 De Gulden Hoorn</span></div></div></footer>
 <script src="/assets/js/lenis.min.js" defer></script>
-<script src="/assets/js/site.js?v=mx6gbxl5" defer></script>
-<script src="/assets/js/booking.js?v=mx6gbxl5" defer></script>
+<script src="/assets/js/site.js?v=mx6iajsi" defer></script>
+<script src="/assets/js/booking.js?v=mx6iajsi" defer></script>
 </body>
 </html>
