@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.deguldenhoorn.be/sitemap.xml
