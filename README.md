@@ -28,7 +28,7 @@ De site is de art-nouveauvitrine van het pand (1907): je kijkt erdoor naar binne
 
 | Adres | Inhoud |
 |---|---|
-| `/` | Homepage: blikvanger, vandaag open + wie achter de toog staat, verhaal, drie vitrines (café, vakantiehuis, zaal), kaart, terras, contact |
+| `/` | Homepage: hero "De gevel" (mahonie vlak + boog; boog opent bij laden, 4 scrollmomenten: gevel, café, vakantiehuis, terras), vandaag open + wie achter de toog staat, verhaal, drie vitrines, kaart, terras, contact |
 | `/404` | Eigen foutpagina |
 | `/hero/` | Drie hero-voorstellen (A, B, C) met vloeiende scroll, niet geïndexeerd |
 | `/hero/gevel/` | Gekozen richting: hero B uitgewerkt (boog opent, 4 scrollmomenten: gevel, café, vakantiehuis, terras) |
