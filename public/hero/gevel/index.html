@@ -13,7 +13,7 @@ html,body{margin:0;background:#4D071D;color:#FFFDE6}
 body{font-family:'Public Sans',sans-serif}
 a{color:inherit}
 .lab{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-.stage{height:440vh;position:relative}
+.stage{height:100vh;min-height:620px;position:relative}
 .sticky{position:sticky;top:0;height:100vh;display:flex;overflow:hidden}
 .left{width:42%;max-width:620px;flex:none;padding:40px clamp(24px,4.4vw,64px) 44px;display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;justify-content:space-between;align-items:center;gap:20px}
@@ -36,7 +36,7 @@ h1,.h{margin:0 0 26px;font-family:'Cormorant Garamond',serif;font-weight:300;fon
 .hours{position:relative;display:flex;gap:22px;flex-wrap:wrap;padding-top:16px;font-size:12px;font-weight:600;letter-spacing:.06em}
 .hours:before{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:rgba(255,253,230,.35);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .5s}
 .ready .hours:before{transform:none}
-.dots{display:flex;gap:8px}.dots i{display:block;width:22px;height:2px;background:rgba(255,253,230,.3);transition:background .4s,width .4s}.dots i.on{background:#FFFDE6;width:40px}
+.dots{display:flex;gap:4px}.dots button{all:unset;cursor:pointer;padding:14px 4px;display:block}.dots button:before{content:"";display:block;width:22px;height:2px;background:rgba(255,253,230,.3);transition:background .4s,width .4s}.dots button.on:before{background:#FFFDE6;width:40px}.dots button:focus-visible{outline:1px solid #FFFDE6}
 .right{flex:1;position:relative;padding:28px 28px 0 0}
 .arch{position:relative;width:100%;height:100%;border-radius:440px 440px 0 0;overflow:hidden;clip-path:inset(100% 0 0 0 round 440px 440px 0 0);transition:clip-path 1.5s cubic-bezier(.7,0,.2,1)}
 .ready .arch{clip-path:inset(0 0 0 0 round 440px 440px 0 0)}
@@ -77,28 +77,10 @@ h1,.h{font-size:40px;margin-bottom:14px}.p{font-size:18px;margin-bottom:18px}
 <p class="p">Geuze aan de toog, een vakantiehuis boven de zaak en een terras aan de voet van de basiliek.</p>
 <div class="cta lab"><a class="b1" href="#">Bekijk de kaart</a><a class="b2" href="#">Boek het huis</a></div>
 </div>
-<div class="step" data-i="1">
-<span class="lab">| Het café</span>
-<p class="h">Geuze, koffie en een sterk verhaal</p>
-<p class="p">Lambiek uit de Zennevallei, streekbier van om de hoek en een hapje bij de babbel. Woensdag schenkt Johan de koffie.</p>
-<div class="cta lab"><a class="b1" href="#">Bekijk de kaart</a></div>
-</div>
-<div class="step" data-i="2">
-<span class="lab">| Het vakantiehuis</span>
-<p class="h">Slapen boven de Grote Markt</p>
-<p class="p">Licht, rustig en midden in Halle. Wakker worden met zicht op de basiliek.</p>
-<div class="cta lab"><a class="b1" href="#">Bekijk vrije data</a></div>
-</div>
-<div class="step" data-i="3">
-<span class="lab">| Het terras</span>
-<p class="h">Aan de voet van de basiliek</p>
-<p class="p">Op zonnige dagen schuiven de tafels de Grote Markt op. Ook uw feest past hier: tot 30 gasten op sluitingsdagen.</p>
-<div class="cta lab"><a class="b1" href="#">Zaal huren</a></div>
-</div>
 </div>
 <div class="bottom">
 <div class="hours"><span>Wo 16–22</span><span>Do 10–22</span><span>Vr 16–00</span><span>Za 10–00</span></div>
-<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+<div class="dots" role="group" aria-label="Kies een foto"><button class="on" aria-label="De gevel"></button><button aria-label="De rode zaal"></button><button aria-label="Het vakantiehuis"></button><button aria-label="Het terras"></button></div>
 </div>
 </div>
 <div class="right">
@@ -119,13 +101,14 @@ h1,.h{font-size:40px;margin-bottom:14px}.p{font-size:18px;margin-bottom:18px}
 <script>
 (function(){
 requestAnimationFrame(function(){setTimeout(function(){document.body.classList.add('ready')},120)});
-var steps=[].slice.call(document.querySelectorAll('.step')),figs=[].slice.call(document.querySelectorAll('.arch figure')),dots=[].slice.call(document.querySelectorAll('.dots i'));
-var cur=0,n=steps.length;
-function set(i){if(i===cur)return;cur=i;[steps,figs,dots].forEach(function(l){l.forEach(function(el,k){el.classList.toggle('on',k===i)})});}
-onScrollProgress(document.getElementById('stage'),function(p){
- set(Math.min(n-1,Math.floor(p*n*0.999)));
- figs.forEach(function(f){var img=f.querySelector('img');if(f.classList.contains('on')&&document.body.classList.contains('ready')){img.style.translate='0 '+(((p*n)%1)*-6)+'%';}});
-});
+var figs=[].slice.call(document.querySelectorAll('.arch figure')),dots=[].slice.call(document.querySelectorAll('.dots button'));
+var cur=0,n=figs.length,timer=null,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function set(i){cur=(i+n)%n;figs.forEach(function(f,k){f.classList.toggle('on',k===cur)});dots.forEach(function(d,k){d.classList.toggle('on',k===cur)});}
+function start(){if(reduce)return;stop();timer=setInterval(function(){set(cur+1)},5500);}
+function stop(){if(timer)clearInterval(timer);timer=null;}
+dots.forEach(function(d,k){d.addEventListener('click',function(){set(k);start();});});
+var arch=document.getElementById('arch');arch.addEventListener('mouseenter',stop);arch.addEventListener('mouseleave',start);
+setTimeout(start,2600);
 })();
 </script>
 </body>
