@@ -28,10 +28,12 @@ De site is de art-nouveauvitrine van het pand (1907): je kijkt erdoor naar binne
 
 | Adres | Inhoud |
 |---|---|
-| `/` | Homepage: hero "De gevel" (mahonie vlak + boog; boog opent bij laden, 4 scrollmomenten: gevel, café, vakantiehuis, terras), vandaag open + wie achter de toog staat, verhaal, drie vitrines, kaart, terras, contact |
+| `/` | Homepage: hero "De gevel" (mahonie vlak + boog die opent bij laden; 4 foto's wisselen vanzelf, klikbare streepjes), vandaag open + wie achter de toog staat, verhaal, drie vitrines, kaart, terras, contact |
 | `/404` | Eigen foutpagina |
-| `/hero/` | Drie hero-voorstellen (A, B, C) met vloeiende scroll, niet geïndexeerd |
-| `/hero/gevel/` | Gekozen richting: hero B uitgewerkt (boog opent, 4 scrollmomenten: gevel, café, vakantiehuis, terras) |
+
+Navigatie: na de hero schuift een dunne balk in (monogram, links, "Boek het huis"); op de gsm een knop "Menu" met een volledig scherm-menu.
+
+De hero-proeven (A, B, C, /hero/gevel) en ongebruikte foto's zijn opgeruimd op 2 december 2026; ze zitten nog in de git-geschiedenis (commit 278eb44 en ouder).
 
 "Vandaag" wordt in de browser berekend: woensdag Johan, donderdag en zaterdag Astrid, vrijdag Cleo.
 
@@ -39,7 +41,7 @@ De site is de art-nouveauvitrine van het pand (1907): je kijkt erdoor naar binne
 
 - Statische HTML in `public/`, zonder bouwstap.
 - Geen formulier, geen database, geen meetscripts, geen cookiebanner nodig.
-- Vloeiende scroll: Lenis (`/assets/js/lenis.min.js`, lokaal, geen externe dienst) + `/assets/js/hero.js`. Respecteert 'minder beweging' in het besturingssysteem.
+- Vloeiende scroll: Lenis (`/assets/js/lenis.min.js`, lokaal, geen externe dienst) + `/assets/js/site.js`. Respecteert 'minder beweging' in het besturingssysteem.
 
 ## Cloudflare
 
