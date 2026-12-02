@@ -65,6 +65,24 @@
     var stop = function () { if (timer) clearInterval(timer); timer = null; };
     var start = function () { if (reduce) return; stop(); timer = setInterval(function () { set(cur + 1); }, 5500); };
     dots.forEach(function (b, k) { b.addEventListener('click', function () { set(k); start(); }); });
+    var go = function (dir) { set(cur + dir); start(); };
+    var pv = d.getElementById('s-prev'), nx = d.getElementById('s-next');
+    if (pv) pv.addEventListener('click', function () { go(-1); });
+    if (nx) nx.addEventListener('click', function () { go(1); });
+    // vegen op gsm
+    var x0 = null, y0 = null, archEl = d.getElementById('arch');
+    archEl.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    archEl.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+      x0 = null;
+    }, { passive: true });
+    // pijltjestoetsen als de focus in de hero staat
+    hero.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    });
     var arch = d.getElementById('arch');
     arch.addEventListener('mouseenter', stop); arch.addEventListener('mouseleave', start);
     d.addEventListener('visibilitychange', function () { if (d.hidden) stop(); else start(); });

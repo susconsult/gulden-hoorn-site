@@ -273,7 +273,7 @@ for (const l of ['nl', 'fr']) {
 <div class="btns"><a class="btn" href="${R.kaart[l]}">${fr ? 'Voir la carte' : 'Bekijk de kaart'}</a><a class="btn line" href="${R.huis[l]}#boeken">${UI[l].book}</a></div>
 </div>
 <div class="bottom"><div class="hours">${SHORT_HOURS[l].map((h) => `<span>${h}</span>`).join('')}</div>
-<div class="dots" role="group" aria-label="${fr ? 'Choisir une photo' : 'Kies een foto'}">${figs.map((f, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="${f[2]}"${i ? '' : ' aria-pressed="true"'}></button>`).join('')}</div></div>
+<div class="snav" role="group" aria-label="${fr ? 'Photos' : "Foto's"}"><button type="button" class="sarrow" id="s-prev" aria-label="${fr ? 'Photo précédente' : 'Vorige foto'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots">${figs.map((f, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="${f[2]}"${i ? '' : ' aria-pressed="true"'}></button>`).join('')}</div><button type="button" class="sarrow" id="s-next" aria-label="${fr ? 'Photo suivante' : 'Volgende foto'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 </div>
 <div class="right">
 <div class="frame" aria-hidden="true"></div><span class="key" aria-hidden="true"></span><span class="side" aria-hidden="true">${fr ? 'Depuis le XVIe siècle' : 'Sinds de XVIde eeuw'}</span>
