@@ -13,6 +13,8 @@ const V = Date.now().toString(36); // versie voor JS-bestanden
 const R = {
   home: { nl: '/', fr: '/fr/' },
   huis: { nl: '/vakantiehuis/', fr: '/fr/maison-de-vacances/' },
+  v1: { nl: '/vakantiehuis/verdieping-1/', fr: '/fr/maison-de-vacances/1er-etage/' },
+  v2: { nl: '/vakantiehuis/verdieping-2/', fr: '/fr/maison-de-vacances/2e-etage/' },
   kaart: { nl: '/kaart/', fr: '/fr/carte/' },
   zaal: { nl: '/zaal/', fr: '/fr/salle/' },
   contact: { nl: '/contact/', fr: '/fr/contact/' },
@@ -22,6 +24,32 @@ const R = {
   voorwaarden: { nl: '/voorwaarden/', fr: '/fr/conditions/' },
   privacy: { nl: '/privacy/', fr: '/fr/confidentialite/' },
   boeking: { nl: '/boeking/', fr: '/fr/reservation/' },
+};
+const UNITS = {
+  v1: {
+    name: { nl: 'Verdieping 1', fr: '1er étage' }, style: { nl: 'Kleurrijk en speels', fr: 'Coloré et ludique' },
+    photo: 'woonkamer', alt: { nl: 'De woonkamer op de eerste verdieping, met rode zetel', fr: 'Le salon du 1er étage, avec canapé rouge' },
+    title: { nl: 'Verdieping 1, kleurrijk en speels', fr: 'Le 1er étage, coloré et ludique' },
+    lead: { nl: 'De vakantiewoning op de eerste verdieping, ingericht door interieurarchitecten Dries Otten en Axelle Vertommen.', fr: 'Le logement du 1er étage, aménagé par les architectes d’intérieur Dries Otten et Axelle Vertommen.' },
+    short: { nl: 'Ingericht door interieurarchitecten Dries Otten en Axelle Vertommen.', fr: 'Aménagé par les architectes d’intérieur Dries Otten et Axelle Vertommen.' },
+    h2: { nl: 'Kleur boven de Grote Markt', fr: 'De la couleur sur la Grand-Place' },
+    text: { nl: ['Interieurarchitecten Dries Otten en Axelle Vertommen gaven deze woning een kleurrijke en speelse stijl, met veel licht van de ramen aan de Grote Markt.', 'Even groot en even goed uitgerust als de woning op de tweede verdieping, aan dezelfde prijs.'], fr: ['Les architectes d’intérieur Dries Otten et Axelle Vertommen ont donné à ce logement un style coloré et ludique, avec beaucoup de lumière par les fenêtres sur la Grand-Place.', 'Même taille, même équipement et même prix que le logement du 2e étage.'] },
+    photos: [['woonkamer', { nl: 'De woonkamer', fr: 'Le salon' }], ['slaapkamer', { nl: 'De slaapkamer', fr: 'La chambre' }], ['eettafel', { nl: 'De eettafel aan de ramen', fr: 'La table à manger près des fenêtres' }], ['basiliek', { nl: 'Zicht op de basiliek', fr: 'Vue sur la basilique' }]],
+    seoTitle: { nl: 'Vakantiewoning verdieping 1 op de Grote Markt van Halle · De Gulden Hoorn', fr: 'Logement 1er étage sur la Grand-Place de Hal · De Gulden Hoorn' },
+    seoDesc: { nl: 'De kleurrijke vakantiewoning op de eerste verdieping van De Gulden Hoorn, ingericht door Dries Otten en Axelle Vertommen. Bekijk de vrije data en boek rechtstreeks.', fr: 'Le logement coloré du 1er étage de De Gulden Hoorn, aménagé par Dries Otten et Axelle Vertommen. Voyez les dates libres et réservez directement.' },
+  },
+  v2: {
+    name: { nl: 'Verdieping 2', fr: '2e étage' }, style: { nl: 'Klassiek en historisch', fr: 'Classique et historique' },
+    photo: 'gevel', alt: { nl: 'De gevel van De Gulden Hoorn aan de Grote Markt', fr: 'La façade de De Gulden Hoorn sur la Grand-Place' },
+    title: { nl: 'Verdieping 2, klassiek en historisch', fr: 'Le 2e étage, classique et historique' },
+    lead: { nl: 'De vakantiewoning op de tweede verdieping, met historische plafond- en muurschilderingen.', fr: 'Le logement du 2e étage, avec des peintures historiques au plafond et aux murs.' },
+    short: { nl: 'Met historische plafond- en muurschilderingen, met liefde voor de erfgoedwaarde ingericht.', fr: 'Avec des peintures historiques au plafond et aux murs, aménagé avec amour pour sa valeur patrimoniale.' },
+    h2: { nl: 'Wonen in een stuk erfgoed', fr: 'Habiter un morceau de patrimoine' },
+    text: { nl: ['De tweede verdieping heeft historische plafond- en muurschilderingen en is met liefde voor de erfgoedwaarde ingericht, iets klassieker van stijl.', 'Even groot en even goed uitgerust als de woning op de eerste verdieping, aan dezelfde prijs.'], fr: ['Le 2e étage a des peintures historiques au plafond et aux murs, et a été aménagé avec amour pour sa valeur patrimoniale, dans un style plus classique.', 'Même taille, même équipement et même prix que le logement du 1er étage.'] },
+    photos: [],
+    seoTitle: { nl: 'Vakantiewoning verdieping 2 op de Grote Markt van Halle · De Gulden Hoorn', fr: 'Logement 2e étage sur la Grand-Place de Hal · De Gulden Hoorn' },
+    seoDesc: { nl: 'De klassieke vakantiewoning op de tweede verdieping van De Gulden Hoorn, met historische plafond- en muurschilderingen. Bekijk de vrije data en boek rechtstreeks.', fr: 'Le logement classique du 2e étage de De Gulden Hoorn, avec des peintures historiques au plafond et aux murs. Voyez les dates libres et réservez directement.' },
+  },
 };
 const tr = (o, l) => (o && typeof o === 'object' && 'nl' in o ? o[l] : o);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -68,7 +96,7 @@ function langSwitch(key, l) {
 }
 
 function navLinks(key, l) {
-  return UI[l].nav.map(([k, label]) => `<a href="${href(k, l)}"${k === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+  return UI[l].nav.map(([k, label]) => `<a href="${href(k, l)}"${k === key || (k === 'huis' && (key === 'v1' || key === 'v2')) ? ' aria-current="page"' : ''}>${label}</a>`).join('');
 }
 
 function bar(key, l) {
@@ -171,7 +199,7 @@ ${js.map((f) => `<script src="/assets/js/${f}.js?v=${V}" defer></script>`).join(
 
 const kicker = (t) => `<p class="lab kicker">${t}</p>`;
 const orn = (style = '') => `<span class="orn" aria-hidden="true"${style ? ` style="${style}"` : ''}><i></i></span>`;
-const crumb = (l, label) => `<p class="crumb"><a href="${R.home[l]}">${UI[l].home}</a> &nbsp;/&nbsp; ${label}</p>`;
+const crumb = (l, label, mid = null) => `<p class="crumb"><a href="${R.home[l]}">${UI[l].home}</a> &nbsp;/&nbsp; ${mid ? `<a href="${R[mid[0]][l]}">${mid[1]}</a> &nbsp;/&nbsp; ` : ''}${label}</p>`;
 
 function menuItem(it, l) {
   const [n, note, p] = it;
@@ -179,20 +207,20 @@ function menuItem(it, l) {
   return `<div class="mi"><span class="n">${esc(nn)}${no ? ` <small>(${esc(no)})</small>` : ''}</span><span class="d" aria-hidden="true"></span><span class="p">${esc(p)}</span></div>`;
 }
 
-function phead(l, { label, title, lead, photo, alt, pos = '', btns = '' }) {
+function phead(l, { label, title, lead, photo, alt, pos = '', btns = '', mid = null }) {
   return `<section class="phead"><div class="wrap"><div class="two">
-<div>${crumb(l, label)}${kicker(label)}<h1>${title}</h1><p class="lead-p">${lead}</p>${btns}</div>
+<div>${crumb(l, label, mid)}${kicker(label)}<h1>${title}</h1><p class="lead-p">${lead}</p>${btns}</div>
 <div class="arc r45">${img(photo, alt, { eager: true, pos, sizes: '(max-width: 900px) min(100vw, 520px), 480px' })}</div>
 </div></div></section>`;
 }
 
-function bookingWidget(l) {
+function bookingWidget(l, unit = '') {
   const fr = l === 'fr';
   return `<section class="sec" id="boeken" aria-labelledby="boeken-titel"><div class="wrap">
 ${kicker(fr ? 'Réserver' : 'Boeken')}<h2 id="boeken-titel">${fr ? 'Choisissez vos dates' : 'Kies je data'}</h2>
 <p class="note" id="bk-pricenote" style="margin-top:-10px"></p>
 <fieldset class="units" id="bk-units"><legend class="lab">${fr ? '1. Choisissez votre logement' : '1. Kies je woning'}</legend><div class="ugrid"></div></fieldset>
-<div class="booking" id="booking" data-lang="${l}">
+<div class="booking" id="booking" data-lang="${l}"${unit ? ` data-unit="${unit}"` : ''}>
 <div class="cal-wrap">
 <div class="cal-nav"><button type="button" id="cal-prev" aria-label="${fr ? 'Mois précédent' : 'Vorige maand'}">‹</button><p class="lab" id="cal-hint" aria-live="polite" style="margin:0;text-align:center">${fr ? "Choisissez votre jour d'arrivée" : 'Kies je dag van aankomst'}</p><button type="button" id="cal-next" aria-label="${fr ? 'Mois suivant' : 'Volgende maand'}">›</button></div>
 <div class="cal-months" id="cal-months"><p>${fr ? 'Chargement du calendrier…' : 'Kalender laden…'}</p></div>
@@ -380,17 +408,23 @@ ${phead(l, {
 <div class="arc">${img('eettafel', fr ? 'La table à manger près des fenêtres' : 'De eettafel aan de ramen', { sizes: '(max-width: 900px) 50vw, 25vw' })}</div>
 <div class="arc">${img('basiliek', fr ? 'Vue sur la basilique depuis la terrasse' : 'Zicht op de basiliek vanaf het terras', { sizes: '(max-width: 900px) 50vw, 25vw' })}</div>
 </div></section>
+<section class="sec-tight" aria-labelledby="h-units"><div class="wrap">
+${kicker(fr ? 'Les deux logements' : 'De twee woningen')}
+<h2 id="h-units">${fr ? 'Même confort, deux styles' : 'Zelfde comfort, twee stijlen'}</h2>
+<p class="note" style="margin:6px 0 28px">${fr ? 'Les deux logements ont la même taille, le même équipement et le même prix.' : 'Beide woningen zijn even groot, even goed uitgerust en kosten hetzelfde.'}</p>
+<div class="cols2">${['v1', 'v2'].map((u) => { const d = UNITS[u]; return `<a class="card" href="${R[u][l]}"><div class="arc r34">${img(d.photo, tr(d.alt, l), { sizes: '(max-width: 900px) 100vw, 45vw' })}</div><p class="lab">${tr(d.name, l)}</p><h3>${tr(d.style, l)}</h3><p>${tr(d.short, l)}</p><p class="lab" style="margin-top:14px;text-decoration:underline">${fr ? 'Voir ce logement' : 'Bekijk deze woning'}</p></a>`; }).join('')}</div>
+</div></section>
 ${bookingWidget(l)}
 <section class="sec dark"><div class="wrap narrow faq">
 ${kicker(fr ? 'Questions fréquentes' : 'Veelgestelde vragen')}<h2>${fr ? 'Bon à savoir' : 'Goed om te weten'}</h2>
 ${(fr ? [
-    ['Quelle est la différence entre les deux logements ?', 'Il y a un logement au 1er étage et un au 2e étage, au même prix. Choisissez celui qui est libre à vos dates, ou réservez les deux pour un groupe.'],
+    ['Quelle est la différence entre les deux logements ?', 'Aucune différence d’équipement : les deux logements ont la même taille et le même prix, seul le style change. Le 1er étage a été aménagé par les architectes d’intérieur Dries Otten et Axelle Vertommen dans un style coloré et ludique. Le 2e étage a des peintures historiques au plafond et aux murs, et a été aménagé avec amour pour sa valeur patrimoniale, dans un style plus classique.'],
     ['Comment se passe le paiement ?', 'Vous payez le montant total en ligne au moment de la réservation, via la page de paiement sécurisée de notre partenaire. Vous recevez ensuite une confirmation par e-mail.'],
     ['Puis-je annuler ?', `Les règles d’annulation figurent dans nos <a href="${R.voorwaarden.fr}">conditions de location</a>.`],
     ['Pourquoi réserver en direct plutôt que via une plateforme ?', 'Vous ne payez pas de frais de service à une plateforme et vous êtes en contact direct avec nous, avant, pendant et après votre séjour.'],
     ['Où puis-je me garer ?', 'Parkings payants à proximité : place Possoz (2 minutes à pied), De Bres (5 minutes) et Nederhem (10 minutes). Attention : le jeudi et le samedi matin, il y a marché sur la place Possoz et les voitures y sont enlevées.'],
   ] : [
-    ['Wat is het verschil tussen de twee woningen?', 'Er is een woning op de eerste en een op de tweede verdieping, aan dezelfde prijs. Kies de woning die vrij is op jouw data, of boek ze allebei voor een groep.'],
+    ['Wat is het verschil tussen de twee woningen?', 'Er is geen verschil in uitrusting: beide woningen zijn even groot en kosten hetzelfde, alleen de stijl verschilt. De eerste verdieping is ingericht door interieurarchitecten Dries Otten en Axelle Vertommen, in een kleurrijke en speelse stijl. De tweede verdieping heeft historische plafond- en muurschilderingen en is met liefde voor de erfgoedwaarde ingericht, iets klassieker van stijl.'],
     ['Hoe betaal ik?', 'Je betaalt het volledige bedrag online bij het boeken, via de beveiligde betaalpagina van onze partner. Daarna krijg je een bevestiging per mail.'],
     ['Kan ik annuleren?', `De annuleringsregels staan in onze <a href="${R.voorwaarden.nl}">verhuurvoorwaarden</a>.`],
     ['Waarom rechtstreeks boeken en niet via een platform?', 'Je betaalt geen servicekosten aan een platform en je hebt rechtstreeks contact met ons, voor, tijdens en na je verblijf.'],
@@ -401,6 +435,31 @@ ${(fr ? [
     title: fr ? 'Maison de vacances sur la Grand-Place de Hal · De Gulden Hoorn' : 'Vakantiehuis op de Grote Markt van Halle · De Gulden Hoorn',
     desc: fr ? 'Logez dans l’un des deux logements au-dessus du café De Gulden Hoorn, face à la basilique de Hal. Voyez les dates libres et réservez directement en ligne.' : 'Logeer in een van de twee vakantiewoningen boven café De Gulden Hoorn, recht tegenover de basiliek van Halle. Bekijk de vrije data en boek rechtstreeks online.',
     body: huisBody }));
+
+  /* ===== WONINGEN ===== */
+  for (const u of ['v1', 'v2']) {
+    const d = UNITS[u], other = u === 'v1' ? 'v2' : 'v1';
+    const body = `
+${phead(l, { label: tr(d.name, l), mid: ['huis', fr ? 'Maison de vacances' : 'Vakantiehuis'], photo: d.photo, alt: tr(d.alt, l),
+    title: tr(d.title, l), lead: tr(d.lead, l),
+    btns: `<div class="btns"><a class="btn" href="#boeken">${fr ? 'Voir les dates libres' : 'Bekijk de vrije data'}</a><a class="btn line" href="${R[other][l]}">${fr ? 'Voir l’autre étage' : 'Bekijk de andere verdieping'}</a></div>` })}
+<section class="sec-tight"><div class="wrap two" style="align-items:start">
+<div>${kicker(tr(d.style, l))}<h2>${tr(d.h2, l)}</h2>${tr(d.text, l).map((t) => `<p>${t}</p>`).join('')}</div>
+<div>${kicker(fr ? 'En bref' : 'In het kort')}
+<dl class="info">
+<div><dt>${fr ? 'Étage' : 'Verdieping'}</dt><dd>${tr(d.name, l)}</dd></div>
+<div><dt>${fr ? 'Prix' : 'Prijs'}</dt><dd>€ <span data-set="price">160</span> ${fr ? 'par nuit pour' : 'per nacht voor'} <span data-set="baseGuests">2</span> pers.</dd></div>
+<div><dt>${fr ? 'Personne en plus' : 'Extra persoon'}</dt><dd>€ <span data-set="extra">25</span> ${fr ? 'par nuit' : 'per nacht'}</dd></div>
+<div><dt>${fr ? 'Nettoyage' : 'Schoonmaak'}</dt><dd>${fr ? 'compris' : 'inbegrepen'}</dd></div>
+<div><dt>${fr ? 'Personnes' : 'Personen'}</dt><dd>maximum <span data-set="maxGuests">4</span></dd></div>
+<div><dt>${fr ? 'Arrivée' : 'Aankomst'}</dt><dd>${fr ? 'à partir de' : 'vanaf'} <span data-set="checkinTime">15:00</span></dd></div>
+<div><dt>${fr ? 'Départ' : 'Vertrek'}</dt><dd>${fr ? 'avant' : 'voor'} <span data-set="checkoutTime">11:00</span></dd></div>
+</dl></div>
+</div></section>
+${d.photos.length ? `<section class="sec-tight" aria-label="${fr ? 'Photos' : "Foto's"}"><div class="wrap gallery">${d.photos.map(([n, alt]) => `<div class="arc">${img(n, tr(alt, l), { sizes: '(max-width: 900px) 50vw, 25vw' })}</div>`).join('')}</div></section>` : `<section class="sec-tight"><div class="wrap narrow" style="text-align:center"><p class="note">${fr ? 'Les photos de ce logement arrivent bientôt.' : 'Foto’s van deze woning volgen binnenkort.'}</p></div></section>`}
+${bookingWidget(l, u)}`;
+    built.push(page({ key: u, l, hero: d.photo, js: ['booking'], og: d.photo, ld: LD_HUIS(l), title: tr(d.seoTitle, l), desc: tr(d.seoDesc, l), body }));
+  }
 
   /* ===== KAART ===== */
   const kaartBody = `
@@ -626,7 +685,7 @@ ${phead(l, { label: fr ? 'Café à Hal' : 'Café in Halle', photo: 'interieur', 
 
 /* ===== sitemap en robots ===== */
 {
-  const keys = ['home', 'huis', 'kaart', 'zaal', 'contact', 'airbnb', 'overnachten', 'cafe', 'voorwaarden', 'privacy'];
+  const keys = ['home', 'huis', 'v1', 'v2', 'kaart', 'zaal', 'contact', 'airbnb', 'overnachten', 'cafe', 'voorwaarden', 'privacy'];
   const urls = keys.flatMap((k) => ['nl', 'fr'].map((l) => `<url><loc>${BASE}${R[k][l]}</loc><xhtml:link rel="alternate" hreflang="nl" href="${BASE}${R[k].nl}"/><xhtml:link rel="alternate" hreflang="fr" href="${BASE}${R[k].fr}"/></url>`));
   writeFileSync(ROOT + 'public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
   writeFileSync(ROOT + 'public/robots.txt', `User-agent: *\nDisallow: /beheer/\nDisallow: /api/\n\nSitemap: ${BASE}/sitemap.xml\n`);

@@ -10,7 +10,7 @@
       choose: 'Kies eerst je data', pay: function (s) { return 'Betaal ' + s + ' en boek'; }, req: 'Verstuur je boekingsaanvraag',
       payNote: 'Je betaalt veilig via de betaalpagina van Viva Wallet. Daarna krijg je meteen een bevestiging.',
       testNote: 'Testmodus: online betalen is nog niet actief. Je aanvraag komt bij ons binnen en we nemen contact met je op.',
-      testPrice: 'Let op: de prijzen zijn nog testprijzen.', unitLine: function (p, b, m) { return p + ' per nacht voor ' + b + ' pers. · max. ' + m; }, busy: 'bezet', free: 'vrij', selected: 'gekozen',
+      testPrice: 'Let op: de prijzen zijn nog testprijzen.', style: { v1: 'Kleurrijk en speels', v2: 'Klassiek en historisch' }, unitLine: function (p, b, m) { return p + ' per nacht voor ' + b + ' pers. · max. ' + m; }, busy: 'bezet', free: 'vrij', selected: 'gekozen',
       sending: 'Even geduld…', fields: 'Vul je naam, e-mail en telefoon in en ga akkoord met de voorwaarden.', ts: 'Even wachten: de beveiligingscontrole is nog niet klaar.',
       errors: { unit: 'Kies een woning.', taken: 'Net iemand anders voor: deze nachten zijn intussen bezet. Kies andere data.', calendar: 'De agenda is even niet bereikbaar. Probeer het over een paar minuten opnieuw.', payment: 'De betaalpagina is even niet bereikbaar. Probeer opnieuw.', minNights: 'Je verblijf is te kort.', guests: 'Kies het aantal personen.', email: 'Dat e-mailadres klopt niet.', phone: 'Dat telefoonnummer klopt niet.', name: 'Vul je naam in.', turnstile: 'De beveiligingscontrole is mislukt. Probeer opnieuw.', rate: 'Te veel pogingen. Probeer later opnieuw.', other: 'Er ging iets mis. Probeer opnieuw of mail naar holiday@deguldenhoorn.be.' },
       night: function (n) { return n + (n > 1 ? ' nachten' : ' nacht'); }, loadErr: 'De kalender kon niet laden. Herlaad de pagina of mail naar holiday@deguldenhoorn.be.',
@@ -21,7 +21,7 @@
       choose: 'Choisissez d’abord vos dates', pay: function (s) { return 'Payer ' + s + ' et réserver'; }, req: 'Envoyer votre demande',
       payNote: 'Vous payez en toute sécurité via la page de paiement de Viva Wallet. Vous recevez ensuite une confirmation.',
       testNote: 'Mode test : le paiement en ligne n’est pas encore actif. Votre demande nous parvient et nous vous contactons.',
-      testPrice: 'Attention : les prix sont encore des prix de test.', unitLine: function (p, b, m) { return p + ' par nuit pour ' + b + ' pers. · max. ' + m; }, busy: 'occupé', free: 'libre', selected: 'choisi',
+      testPrice: 'Attention : les prix sont encore des prix de test.', style: { v1: 'Coloré et ludique', v2: 'Classique et historique' }, unitLine: function (p, b, m) { return p + ' par nuit pour ' + b + ' pers. · max. ' + m; }, busy: 'occupé', free: 'libre', selected: 'choisi',
       sending: 'Un instant…', fields: 'Indiquez votre nom, e-mail et téléphone et acceptez les conditions.', ts: 'Un instant : le contrôle de sécurité n’est pas encore prêt.',
       errors: { unit: 'Choisissez un logement.', taken: 'Quelqu’un a été plus rapide : ces nuits sont maintenant occupées. Choisissez d’autres dates.', calendar: 'Le calendrier est momentanément indisponible. Réessayez dans quelques minutes.', payment: 'La page de paiement est momentanément indisponible. Réessayez.', minNights: 'Votre séjour est trop court.', guests: 'Choisissez le nombre de personnes.', email: 'Cette adresse e-mail n’est pas valable.', phone: 'Ce numéro de téléphone n’est pas valable.', name: 'Indiquez votre nom.', turnstile: 'Le contrôle de sécurité a échoué. Réessayez.', rate: 'Trop de tentatives. Réessayez plus tard.', other: 'Une erreur est survenue. Réessayez ou écrivez à holiday@deguldenhoorn.be.' },
       night: function (n) { return n + (n > 1 ? ' nuits' : ' nuit'); }, loadErr: 'Le calendrier n’a pas pu être chargé. Rechargez la page ou écrivez à holiday@deguldenhoorn.be.',
@@ -40,6 +40,7 @@
 
   var st = { busy: {}, s: null, today: null, last: null, cin: null, cout: null, view: null, pay: 'test', unit: null };
   var ugrid = document.querySelector('#bk-units .ugrid');
+  var bkEl = document.getElementById('booking'), pageUnit = bkEl && bkEl.getAttribute('data-unit'); if (pageUnit) st.unit = pageUnit;
   var months = $('cal-months'), hint = $('cal-hint'), form = $('bk-form'), msg = $('bk-msg'), btn = $('bk-submit'), ts = $('bk-ts');
 
   function load() {
@@ -62,7 +63,7 @@
       b.type = 'button'; b.className = 'ucard'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', u.id === st.unit ? 'true' : 'false');
       b.innerHTML = '<b></b><span></span>';
       b.children[0].textContent = uname(u);
-      b.children[1].textContent = T.unitLine(money(u.price), u.baseGuests, u.maxGuests);
+      b.children[1].textContent = (T.style[u.id] ? T.style[u.id] + ' · ' : '') + T.unitLine(money(u.price), u.baseGuests, u.maxGuests);
       b.addEventListener('click', function () { if (st.unit === u.id) return; st.unit = u.id; months.setAttribute('aria-busy', 'true'); load().then(function () { months.removeAttribute('aria-busy'); }); });
       ugrid.appendChild(b);
     });
@@ -71,8 +72,9 @@
 
   function fillInfo() {
     var s = st.s;
-    var u0 = s.units[0], num = function (v) { return new Intl.NumberFormat(loc, { maximumFractionDigits: 2 }).format(v); };
-    var vals = { maxGuests: Math.max.apply(null, s.units.map(function (u) { return u.maxGuests; })), checkinTime: s.checkinTime, checkoutTime: s.checkoutTime, minNights: s.minNights, price: num(Math.min.apply(null, s.units.map(function (u) { return u.price; }))), extra: num(Math.min.apply(null, s.units.map(function (u) { return u.extraPerPerson; }))), baseGuests: u0.baseGuests };
+    var list = s.units.filter(function (u) { return !pageUnit || u.id === pageUnit; }); if (!list.length) list = s.units;
+    var u0 = list[0], num = function (v) { return new Intl.NumberFormat(loc, { maximumFractionDigits: 2 }).format(v); };
+    var vals = { maxGuests: Math.max.apply(null, list.map(function (u) { return u.maxGuests; })), checkinTime: s.checkinTime, checkoutTime: s.checkoutTime, minNights: s.minNights, price: num(Math.min.apply(null, list.map(function (u) { return u.price; }))), extra: num(Math.min.apply(null, list.map(function (u) { return u.extraPerPerson; }))), baseGuests: u0.baseGuests };
     [].forEach.call(document.querySelectorAll('[data-set]'), function (el) { var k = el.getAttribute('data-set'); if (k in vals) el.textContent = vals[k]; });
     [].forEach.call(document.querySelectorAll('[data-test]'), function (el) { el.hidden = !s.testPrices; });
     $('bk-pricenote').textContent = s.testPrices ? T.testPrice : '';

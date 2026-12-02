@@ -22,6 +22,8 @@ Het volledige concept (talen, boeken, beheer, Google, Viva, SEO) staat in **[CON
 |---|---|---|
 | `/` | `/fr/` | Homepage: hero De gevel, vandaag open, verhaal, drie vitrines, kaart (uittreksel), avondfoto |
 | `/vakantiehuis/` | `/fr/maison-de-vacances/` | Het huis + **boekingskalender** (`#boeken`) |
+| `/vakantiehuis/verdieping-1/` | `/fr/maison-de-vacances/1er-etage/` | Woning verdieping 1 (kleurrijk, Dries Otten & Axelle Vertommen) + boeken, woning voorgekozen |
+| `/vakantiehuis/verdieping-2/` | `/fr/maison-de-vacances/2e-etage/` | Woning verdieping 2 (historische schilderingen) + boeken; **nog geen eigen foto's** |
 | `/kaart/` | `/fr/carte/` | Volledige kaart (uit de menukaart-PDF, data in `scripts/menu.mjs`) |
 | `/zaal/` | `/fr/salle/` | Zaal huren + aanvraagformulier |
 | `/contact/` | `/fr/contact/` | Adres, uren, contactformulier |
@@ -100,6 +102,6 @@ npx wrangler dev          # met .dev.vars, bv. DEV_MODE=1 (inloglink verschijnt 
 - Apps Script: in de scripteigenschappen `TOKEN`, `CALENDAR_ID_V1` (agenda verdieping 1) en `CALENDAR_ID_V2` (agenda verdieping 2). Zie bovenaan `google/apps-script.gs`.
 - Turnstile-sleutels aanmaken in Cloudflare en invullen.
 - Google koppelen (Apps Script installeren) en Viva Wallet koppelen; daarna een echte testbetaling in Viva demo.
-- Professionele foto's (huidige foto's zijn gsm-foto's van Cleo).
+- Professionele foto's per verdieping (huidige foto's zijn gsm-foto's van Cleo; welke foto bij welke verdieping hoort is nog niet bevestigd). Foto's per woning staan in `UNITS` bovenaan `scripts/build.mjs`.
 - Bedrijfsnaam, adres en ondernemingsnummer van de uitbatende vennootschap in de voettekst en de privacyverklaring.
 - Domein deguldenhoorn.be verhuizen naar Cloudflare (pas na inventaris van de DNS-records, mail mag niet plat).
