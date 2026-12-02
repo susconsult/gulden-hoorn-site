@@ -30,6 +30,7 @@ De site is de art-nouveauvitrine van het pand (1907): je kijkt erdoor naar binne
 |---|---|
 | `/` | Homepage: blikvanger, vandaag open + wie achter de toog staat, verhaal, drie vitrines (café, vakantiehuis, zaal), kaart, terras, contact |
 | `/404` | Eigen foutpagina |
+| `/hero/` | Drie hero-voorstellen (A, B, C) met vloeiende scroll, niet geïndexeerd |
 
 "Vandaag" wordt in de browser berekend: woensdag Johan, donderdag en zaterdag Astrid, vrijdag Cleo.
 
@@ -37,6 +38,7 @@ De site is de art-nouveauvitrine van het pand (1907): je kijkt erdoor naar binne
 
 - Statische HTML in `public/`, zonder bouwstap.
 - Geen formulier, geen database, geen meetscripts, geen cookiebanner nodig.
+- Vloeiende scroll: Lenis (`/assets/js/lenis.min.js`, lokaal, geen externe dienst) + `/assets/js/hero.js`. Respecteert 'minder beweging' in het besturingssysteem.
 
 ## Cloudflare
 

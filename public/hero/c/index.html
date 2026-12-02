@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hero C · Drie vitrines · De Gulden Hoorn</title>
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Public+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#FFFDE6;color:#4D071D}
+body{font-family:'Public Sans',sans-serif}
+a{color:inherit}
+.lab{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);border-bottom:1px solid rgba(77,7,29,.25)}
+.nav nav{display:flex;gap:30px}.nav a{text-decoration:none}
+.top{text-align:center;padding:9vh 20px 0}
+.top img{height:clamp(64px,8vw,96px)}
+.name{margin:22px 0 0;font-family:'Cormorant SC',serif;font-weight:300;font-size:clamp(46px,8.4vw,132px);letter-spacing:.14em;line-height:1;padding-left:.14em}
+.sub{margin:18px 0 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(20px,2.2vw,28px)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,36px);max-width:1240px;margin:10vh auto 0;padding:0 clamp(16px,4vw,56px);align-items:end}
+.card{text-decoration:none;display:block;will-change:transform}
+.card .img{aspect-ratio:3/4.2;border-radius:999px 999px 0 0;overflow:hidden}
+.card img{width:100%;height:118%;object-fit:cover;display:block;will-change:transform}
+.card .lab{display:block;margin-top:16px}
+.card:nth-child(2) .img{aspect-ratio:3/4.8}
+.rule{max-width:1240px;margin:0 auto;height:1px;background:#4D071D;transform-origin:left;transform:scaleX(0)}
+.closing{max-width:1240px;margin:0 auto;padding:22px clamp(16px,4vw,56px) 30vh;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.nav nav{display:none}.row{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card .lab{font-size:10px;letter-spacing:.12em}}
+</style>
+</head>
+<body>
+<header class="nav lab">
+<span>Grote Markt 15 · Halle</span>
+<nav aria-label="Hoofdmenu"><a href="#">Café</a><a href="#">Kaart</a><a href="#">Zaal</a><a href="#">Verhaal</a></nav>
+<a href="#" style="text-decoration:none;border-bottom:1px solid #4D071D;padding-bottom:3px">Boek het huis</a>
+</header>
+<main>
+<section class="top">
+<img src="/assets/img/mono-mahonie.png" alt="">
+<h1 class="name">De Gulden Hoorn</h1>
+<p class="sub">café &amp; vakantiehuis, sinds de zestiende eeuw</p>
+</section>
+<section class="row" id="row">
+<a class="card" href="#" data-speed="0.05"><div class="img"><img src="/assets/img/zaal.jpg" alt="De rode zaal met eiken banken"></div><span class="lab">| Het café</span></a>
+<a class="card" href="#" data-speed="0.12"><div class="img"><img src="/assets/img/vitrine.jpg" alt="Mariabeelden in de art-nouveauvitrine"></div><span class="lab">| Het verhaal</span></a>
+<a class="card" href="#" data-speed="0.08"><div class="img"><img src="/assets/img/woonkamer.jpg" alt="Woonkamer van het vakantiehuis"></div><span class="lab">| Het vakantiehuis</span></a>
+</section>
+<div class="rule" id="rule"></div>
+<div class="closing lab"><span>Wo – za open · elke 3de zondag</span><span>info@deguldenhoorn.be</span></div>
+</main>
+<script src="/assets/js/lenis.min.js"></script>
+<script src="/assets/js/hero.js"></script>
+<script>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.card')),rule=document.getElementById('rule');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function upd(){var y=scrollY,vh=innerHeight;
+ cards.forEach(function(c){var s=+c.dataset.speed;if(!reduce){c.style.transform='translateY('+(-y*s)+'px)';c.querySelector('img').style.transform='translateY('+(-8+Math.min(1,y/vh)*8)+'%)';}});
+ rule.style.transform='scaleX('+(reduce?1:Math.min(1,y/(vh*0.6)))+')';
+ requestAnimationFrame(upd);}
+requestAnimationFrame(upd);
+})();
+</script>
+</body>
+</html>
