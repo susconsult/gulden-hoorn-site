@@ -688,6 +688,18 @@ async function maintenance(env) {
   ]);
 }
 
+// Het gratis Cloudflare-plan laat maar 5 cron-triggers per account toe: daarom draait het onderhoud
+// hooguit één keer per dag, bij de eerste API-aanvraag van die dag.
+async function dailyMaintenance(env) {
+  try {
+    const today = todayBrussels();
+    const r = await env.DB.prepare("SELECT value FROM cache WHERE key = 'maint'").first();
+    if (r && JSON.parse(r.value) === today) return;
+    await env.DB.prepare("INSERT OR REPLACE INTO cache (key, value, updated_at) VALUES ('maint', ?, ?)").bind(JSON.stringify(today), nowIso()).run();
+    await maintenance(env);
+  } catch (e) { await logEvent(env, 'onderhoud-fout', e.message); }
+}
+
 /* ---------------- router ---------------- */
 
 
@@ -699,6 +711,7 @@ export default {
       if (p === '/beheer/login') { await ensureSchema(env); return await loginWithToken(env, req, url); }
       if (!p.startsWith('/api/')) return env.ASSETS.fetch(req);
       await ensureSchema(env);
+      ctx.waitUntil(dailyMaintenance(env));
 
       // schrijfacties alleen vanaf de eigen site (behalve de webhook van Viva)
       if (req.method !== 'GET' && p !== '/api/viva/webhook') {

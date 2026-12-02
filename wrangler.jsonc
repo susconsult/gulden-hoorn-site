@@ -12,7 +12,6 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "gulden-hoorn-db" }
   ],
-  "triggers": { "crons": ["17 3 * * *"] },
   "vars": {
     "SUPERADMINS": "pieter@susconsult.be",
     "INFO_EMAIL": "info@deguldenhoorn.be",

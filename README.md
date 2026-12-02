@@ -39,7 +39,7 @@ Het volledige concept (talen, boeken, beheer, Google, Viva, SEO) staat in **[CON
 - **Scripts in de browser** (`public/assets/js/`): `site.js` (menu, hero, vandaag open, Turnstile laden, vloeiende scroll), `booking.js` (kalender), `forms.js`, `terms.js`, `boeking.js`, `beheer.js`, `lenis.min.js`.
 - **Worker** (`src/index.js`): alles onder `/api/` en de inloglink `/beheer/login`. Database: Cloudflare D1 `gulden-hoorn-db` (binding `DB`), tabellen maakt de Worker zelf aan.
 - **Google**: één Apps Script in de Google Sheet van De Gulden Hoorn (`google/apps-script.gs`, installatie staat bovenaan dat bestand). Leest bezette dagen uit de agenda, zet boekingen in de agenda, schrijft rijen in de Sheet en verstuurt de mails.
-- **Elke nacht** (cron 03:17 UTC): verlopen betalingen opruimen, inlogcodes wissen, persoonsgegevens van boekingen 12 maanden na vertrek wissen, formulieren ouder dan 12 maanden wissen.
+- **Eén keer per dag** (bij de eerste API-aanvraag van de dag; geen cron, want het gratis plan heeft maar 5 cron-triggers per account en die zijn op): verlopen betalingen opruimen, inlogcodes wissen, persoonsgegevens van boekingen 12 maanden na vertrek wissen, formulieren ouder dan 12 maanden wissen.
 
 ## Onderdelen
 
