@@ -54,12 +54,13 @@
   }
 
   // homepage: foto's in de boog wisselen vanzelf
-  var figs = [].slice.call(d.querySelectorAll('.arch figure')), dots = [].slice.call(d.querySelectorAll('.dots button'));
+  var texts = [].slice.call(d.querySelectorAll('.hero .st')), figs = [].slice.call(d.querySelectorAll('.arch figure')), dots = [].slice.call(d.querySelectorAll('.dots button'));
   if (figs.length > 1) {
     var cur = 0, n = figs.length, timer = null;
     var set = function (i) {
       cur = (i + n) % n;
       figs.forEach(function (f, k) { f.classList.toggle('on', k === cur); });
+      texts.forEach(function (t, k) { var on = k === cur; t.classList.toggle('on', on); t.inert = !on; if (on) t.removeAttribute('aria-hidden'); else t.setAttribute('aria-hidden', 'true'); });
       dots.forEach(function (b, k) { b.classList.toggle('on', k === cur); b.setAttribute('aria-pressed', k === cur ? 'true' : 'false'); });
     };
     var stop = function () { if (timer) clearInterval(timer); timer = null; };

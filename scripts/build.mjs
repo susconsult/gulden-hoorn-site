@@ -245,6 +245,21 @@ ${zaal ? `<div class="field"><label for="zaal-date">${fr ? 'Date souhaitée' : '
 </form>`;
 }
 
+const SLIDES = {
+  nl: [
+    { k: UI.nl.addr, t: ['Een herberg', 'sinds de', 'zestiende eeuw'], p: 'Geuze aan de toog, een vakantiehuis boven de zaak en een terras aan de voet van de basiliek.', b1: ['Bekijk de kaart', R.kaart.nl], b2: [UI.nl.book, R.huis.nl + '#boeken'] },
+    { k: 'Het café', t: ['Geuze, koffie', 'en een sterk', 'verhaal'], p: 'Lambiek uit de Zennevallei, streekbier en een hapje bij de babbel. Open van woensdag tot zaterdag.', b1: ['Bekijk de kaart', R.kaart.nl], b2: ['Uren en adres', R.contact.nl] },
+    { k: 'Het vakantiehuis', t: ['Slapen boven', 'de Grote', 'Markt'], p: 'Een vakantiehuis boven het café, recht tegenover de basiliek. Je boekt rechtstreeks bij ons.', b1: ['Bekijk de vrije data', R.huis.nl + '#boeken'], b2: ['Ontdek het huis', R.huis.nl] },
+    { k: 'Het terras', t: ['Een geuze', 'aan de voet van', 'de basiliek'], p: 'Een terras op de Grote Markt van Halle, met zicht op de poort van de basiliek.', b1: ['Bekijk de kaart', R.kaart.nl], b2: ['Uren en adres', R.contact.nl] },
+  ],
+  fr: [
+    { k: UI.fr.addr, t: ['Une auberge', 'depuis le', 'seizième siècle'], p: 'De la gueuze au comptoir, une maison de vacances au-dessus du café et une terrasse au pied de la basilique.', b1: ['Voir la carte', R.kaart.fr], b2: [UI.fr.book, R.huis.fr + '#boeken'] },
+    { k: 'Le café', t: ['Gueuze, café', 'et belles', 'histoires'], p: 'Lambic de la vallée de la Senne, bières régionales et de quoi grignoter. Ouvert du mercredi au samedi.', b1: ['Voir la carte', R.kaart.fr], b2: ['Heures et adresse', R.contact.fr] },
+    { k: 'La maison de vacances', t: ['Dormir', 'sur la', 'Grand-Place'], p: 'Une maison de vacances au-dessus du café, face à la basilique. Réservez directement chez nous.', b1: ['Voir les dates libres', R.huis.fr + '#boeken'], b2: ['Découvrir la maison', R.huis.fr] },
+    { k: 'La terrasse', t: ['Une gueuze', 'au pied de', 'la basilique'], p: 'Une terrasse sur la Grand-Place de Hal, face au portail de la basilique.', b1: ['Voir la carte', R.kaart.fr], b2: ['Heures et adresse', R.contact.fr] },
+  ],
+};
+
 /* ---------- pagina's ---------- */
 
 const built = [];
@@ -267,10 +282,12 @@ for (const l of ['nl', 'fr']) {
 <div class="top"><a class="logo" href="${R.home[l]}" aria-label="De Gulden Hoorn"><img src="/assets/img/mono-wit.png" width="147" height="150" alt="De Gulden Hoorn"></a>
 <nav class="lab" aria-label="${UI[l].mainnav}">${UI[l].nav.slice(0, 4).map(([k, t]) => `<a class="tl" href="${href(k, l)}">${t}</a>`).join('')}${langSwitch('home', l)}<button class="burger lab" type="button" aria-controls="menu" aria-expanded="false"><i></i>${UI[l].menu}</button></nav></div>
 <div class="mid">
-<p class="lab kicker">${UI[l].addr}</p>
-<h1>${fr ? '<span class="ln"><span>Une auberge</span></span><span class="ln"><span>depuis le</span></span><span class="ln"><span>seizième siècle</span></span>' : '<span class="ln"><span>Een herberg</span></span><span class="ln"><span>sinds de</span></span><span class="ln"><span>zestiende eeuw</span></span>'}</h1>
-<p class="lead-p">${fr ? 'De la gueuze au comptoir, une maison de vacances au-dessus du café et une terrasse au pied de la basilique.' : 'Geuze aan de toog, een vakantiehuis boven de zaak en een terras aan de voet van de basiliek.'}</p>
-<div class="btns"><a class="btn" href="${R.kaart[l]}">${fr ? 'Voir la carte' : 'Bekijk de kaart'}</a><a class="btn line" href="${R.huis[l]}#boeken">${UI[l].book}</a></div>
+${SLIDES[l].map((sl, i) => `<div class="st${i ? '' : ' on'}"${i ? ' aria-hidden="true" inert' : ''}>
+<p class="lab kicker">${sl.k}</p>
+<${i ? 'p' : 'h1'} class="h1">${sl.t.map((x) => `<span class="ln"><span>${x}</span></span>`).join('')}</${i ? 'p' : 'h1'}>
+<p class="lead-p">${sl.p}</p>
+<div class="btns"><a class="btn" href="${sl.b1[1]}">${sl.b1[0]}</a><a class="btn line" href="${sl.b2[1]}">${sl.b2[0]}</a></div>
+</div>`).join('\n')}
 </div>
 <div class="bottom"><div class="hours">${SHORT_HOURS[l].map((h) => `<span>${h}</span>`).join('')}</div>
 <div class="snav" role="group" aria-label="${fr ? 'Photos' : "Foto's"}"><button type="button" class="sarrow" id="s-prev" aria-label="${fr ? 'Photo précédente' : 'Vorige foto'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots">${figs.map((f, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="${f[2]}"${i ? '' : ' aria-pressed="true"'}></button>`).join('')}</div><button type="button" class="sarrow" id="s-next" aria-label="${fr ? 'Photo suivante' : 'Volgende foto'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>

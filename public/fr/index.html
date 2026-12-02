@@ -111,11 +111,15 @@ a:hover .arc img{transform:scale(1.04)}
 .top .burger{display:none}
 @media(max-width:1399px){.top nav .tl{display:none}.top .burger{display:flex}}
 .top nav a{white-space:nowrap}
-.hero .mid{flex:1;display:flex;flex-direction:column;justify-content:center}
-.hero h1{font-size:clamp(44px,5.4vw,84px);line-height:.98;letter-spacing:-.01em;margin:0 0 24px}
+.hero .mid{flex:1;display:grid;align-items:center}
+.st{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.st.on{opacity:1;visibility:visible;transition:opacity .6s ease .15s}
+.st .lead-p,.st .btns,.st .kicker{transform:translateY(10px);transition:transform .8s var(--ease) .35s}
+.st.on .lead-p,.st.on .btns,.st.on .kicker{transform:none}
+.hero .h1{font-family:var(--disp);font-weight:300;font-size:clamp(44px,5.4vw,84px);line-height:.98;letter-spacing:-.01em;margin:0 0 24px}
 .ln{display:block;overflow:hidden;padding-bottom:.06em}.ln>span{display:block;transform:translateY(105%)}
-.ready .ln>span{transform:none;transition:transform 1.1s cubic-bezier(.2,.75,.15,1)}
-.ready .ln:nth-child(2)>span{transition-delay:.12s}.ready .ln:nth-child(3)>span{transition-delay:.24s}
+.ready .st.on .ln>span{transform:none;transition:transform 1.1s cubic-bezier(.2,.75,.15,1) .1s}
+.ready .st.on .ln:nth-child(2)>span{transition-delay:.22s}.ready .st.on .ln:nth-child(3)>span{transition-delay:.34s}
 .hero .lead-p{max-width:470px;margin-bottom:30px}
 .hero .bottom{display:flex;flex-direction:column;align-items:stretch;gap:10px}
 .hours{position:relative;display:flex;gap:12px;flex-wrap:nowrap;white-space:nowrap;padding-top:16px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.06em}
@@ -150,7 +154,7 @@ a:hover .arc img{transform:scale(1.04)}
 .hero .right{height:calc(46vh + 64px);min-height:360px;flex:none;padding:64px 14px 0}
 .hero .left{width:100%;max-width:none;flex:1;padding:20px 20px 24px}
 .top{position:absolute;top:0;left:0;right:0;padding:12px 16px;z-index:4}.top nav .tl{display:none}.top .logo img{height:40px}
-.hero h1{font-size:clamp(38px,10vw,48px);margin-bottom:14px}.hero .lead-p{font-size:19px;margin-bottom:22px}
+.hero .h1{font-size:clamp(38px,10vw,48px);margin-bottom:14px}.hero .lead-p{font-size:19px;margin-bottom:22px}
 .side,.frame,.key{display:none}
 .hero .bottom{gap:12px}.hours{gap:10px 14px;font-size:11px;flex-wrap:wrap;white-space:normal}
 .cap{right:12px;bottom:12px;font-size:17px}
@@ -297,7 +301,7 @@ body{font-size:16px}
 .btns .btn{flex:1 1 auto}
 .bar .in{min-height:58px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.ln>span{transform:none}.arch{clip-path:none}.ring,.frame{opacity:1}.key{transform:rotate(45deg)}}</style>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.ln>span{transform:none}.st .lead-p,.st .btns,.st .kicker{transform:none}.arch{clip-path:none}.ring,.frame{opacity:1}.key{transform:rotate(45deg)}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"De Gulden Hoorn","url":"https://www.deguldenhoorn.be/fr/","image":"https://www.deguldenhoorn.be/assets/img/gevel.jpg","email":"info@deguldenhoorn.be","servesCuisine":"Bières belges et petites assiettes","address":{"@type":"PostalAddress","streetAddress":"Grote Markt 15","postalCode":"1500","addressLocality":"Hal","addressCountry":"BE"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"16:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"16:00","closes":"23:59"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"23:59"}],"sameAs":["https://www.instagram.com/deguldenhoorn"]}</script>
 </head>
 <body class="home" data-lang="fr">
@@ -316,10 +320,30 @@ body{font-size:16px}
 <div class="top"><a class="logo" href="/fr/" aria-label="De Gulden Hoorn"><img src="/assets/img/mono-wit.png" width="147" height="150" alt="De Gulden Hoorn"></a>
 <nav class="lab" aria-label="Menu principal"><a class="tl" href="/fr/maison-de-vacances/">Maison de vacances</a><a class="tl" href="/fr/carte/">Carte</a><a class="tl" href="/fr/salle/">Salle</a><a class="tl" href="/fr/#verhaal">Histoire</a><div class="lang" role="navigation" aria-label="Langue"><a href="/" hreflang="nl" lang="nl" aria-label="Nederlandse versie">NL</a><span aria-current="true">FR</span></div><button class="burger lab" type="button" aria-controls="menu" aria-expanded="false"><i></i>Menu</button></nav></div>
 <div class="mid">
+<div class="st on">
 <p class="lab kicker">Grote Markt 15 · Hal</p>
-<h1><span class="ln"><span>Une auberge</span></span><span class="ln"><span>depuis le</span></span><span class="ln"><span>seizième siècle</span></span></h1>
+<h1 class="h1"><span class="ln"><span>Une auberge</span></span><span class="ln"><span>depuis le</span></span><span class="ln"><span>seizième siècle</span></span></h1>
 <p class="lead-p">De la gueuze au comptoir, une maison de vacances au-dessus du café et une terrasse au pied de la basilique.</p>
 <div class="btns"><a class="btn" href="/fr/carte/">Voir la carte</a><a class="btn line" href="/fr/maison-de-vacances/#boeken">Réserver la maison</a></div>
+</div>
+<div class="st" aria-hidden="true" inert>
+<p class="lab kicker">Le café</p>
+<p class="h1"><span class="ln"><span>Gueuze, café</span></span><span class="ln"><span>et belles</span></span><span class="ln"><span>histoires</span></span></p>
+<p class="lead-p">Lambic de la vallée de la Senne, bières régionales et de quoi grignoter. Ouvert du mercredi au samedi.</p>
+<div class="btns"><a class="btn" href="/fr/carte/">Voir la carte</a><a class="btn line" href="/fr/contact/">Heures et adresse</a></div>
+</div>
+<div class="st" aria-hidden="true" inert>
+<p class="lab kicker">La maison de vacances</p>
+<p class="h1"><span class="ln"><span>Dormir</span></span><span class="ln"><span>sur la</span></span><span class="ln"><span>Grand-Place</span></span></p>
+<p class="lead-p">Une maison de vacances au-dessus du café, face à la basilique. Réservez directement chez nous.</p>
+<div class="btns"><a class="btn" href="/fr/maison-de-vacances/#boeken">Voir les dates libres</a><a class="btn line" href="/fr/maison-de-vacances/">Découvrir la maison</a></div>
+</div>
+<div class="st" aria-hidden="true" inert>
+<p class="lab kicker">La terrasse</p>
+<p class="h1"><span class="ln"><span>Une gueuze</span></span><span class="ln"><span>au pied de</span></span><span class="ln"><span>la basilique</span></span></p>
+<p class="lead-p">Une terrasse sur la Grand-Place de Hal, face au portail de la basilique.</p>
+<div class="btns"><a class="btn" href="/fr/carte/">Voir la carte</a><a class="btn line" href="/fr/contact/">Heures et adresse</a></div>
+</div>
 </div>
 <div class="bottom"><div class="hours"><span>Me 16–22</span><span>Je 10–22</span><span>Ve 16–00</span><span>Sa 10–00</span></div>
 <div class="snav" role="group" aria-label="Photos"><button type="button" class="sarrow" id="s-prev" aria-label="Photo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots"><button type="button" class="on" aria-label="La vitrine de 1907" aria-pressed="true"></button><button type="button" class="" aria-label="La salle rouge"></button><button type="button" class="" aria-label="Au-dessus du café"></button><button type="button" class="" aria-label="La terrasse"></button></div><button type="button" class="sarrow" id="s-next" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
@@ -378,7 +402,7 @@ body{font-size:16px}
 <div><p class="lab">Plus</p><ul><li><a href="/fr/carte/">La carte</a></li><li><a href="/fr/maison-de-vacances/">La maison de vacances</a></li><li><a href="/fr/salle/">Louer la salle</a></li><li><a href="/fr/contact/">Contact</a></li><li><a href="/fr/conditions/">Conditions de location</a></li><li><a href="/fr/confidentialite/">Confidentialité</a></li><li><a href="/fr/airbnb-hal/">Un Airbnb à Hal ?</a></li><li><a href="/fr/logement-hal/">Logement à Hal</a></li><li><a href="/fr/cafe-hal/">Café à Hal</a></li></ul></div>
 </div><div class="base"><span class="sc">De Gulden Hoorn · Hal</span><span>© 2026 De Gulden Hoorn</span></div></div></footer>
 <script src="/assets/js/lenis.min.js" defer></script>
-<script src="/assets/js/site.js?v=mx6f2pom" defer></script>
+<script src="/assets/js/site.js?v=mx6gbxl5" defer></script>
 
 </body>
 </html>
