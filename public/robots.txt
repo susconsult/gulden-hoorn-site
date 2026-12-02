@@ -1,3 +1,5 @@
 User-agent: *
-Allow: /
+Disallow: /beheer/
+Disallow: /api/
+
 Sitemap: https://www.deguldenhoorn.be/sitemap.xml
