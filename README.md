@@ -23,6 +23,7 @@ Het volledige concept (talen, boeken, beheer, Google, Viva, SEO) staat in **[CON
 | `/` | `/fr/` | Homepage: hero De gevel, vandaag open, verhaal, drie vitrines, kaart (uittreksel), avondfoto |
 | `/vakantiehuis/` | `/fr/maison-de-vacances/` | Het huis + **boekingskalender** (`#boeken`) |
 | `/vakantiehuis/verdieping-1/` | `/fr/maison-de-vacances/1er-etage/` | Woning verdieping 1 (kleurrijk, Dries Otten & Axelle Vertommen) + boeken, woning voorgekozen |
+| `/hans/` | `/fr/hans/` | Getuigenis van Hans (Willemsfonds), logeerde op verdieping 1. **DEMO**: quote is voorbeeldtekst met zichtbaar label, pagina op noindex en niet in de sitemap tot Hans zijn eigen woorden en akkoord geeft |
 | `/vakantiehuis/verdieping-2/` | `/fr/maison-de-vacances/2e-etage/` | Woning verdieping 2 (historische schilderingen) + boeken; **nog geen eigen foto's** |
 | `/kaart/` | `/fr/carte/` | Volledige kaart (uit de menukaart-PDF, data in `scripts/menu.mjs`) |
 | `/zaal/` | `/fr/salle/` | Zaal huren + aanvraagformulier |
@@ -97,6 +98,7 @@ npx wrangler dev          # met .dev.vars, bv. DEV_MODE=1 (inloglink verschijnt 
 | Mail | info@ en holiday@deguldenhoorn.be | nog na te vragen |
 
 ## Open punten
+- Pagina Hans: voorbeeldtekst vervangen door Hans' eigen woorden (met zijn akkoord), dan het label weghalen, `noindex` uitzetten en `hans` toevoegen aan de sitemap in `scripts/build.mjs`. Foto van Hans in de woning als die er is.
 
 - Nog na te vragen bij Cleo: maximum aantal personen per woning, verschil tussen de woningen (FAQ), verhuurvoorwaarden, e-mailadressen voor het beheer, bedrijfsgegevens.
 - Apps Script: in de scripteigenschappen `TOKEN`, `CALENDAR_ID_V1` (agenda verdieping 1) en `CALENDAR_ID_V2` (agenda verdieping 2). Zie bovenaan `google/apps-script.gs`.

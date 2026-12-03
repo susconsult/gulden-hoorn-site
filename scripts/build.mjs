@@ -24,6 +24,7 @@ const R = {
   voorwaarden: { nl: '/voorwaarden/', fr: '/fr/conditions/' },
   privacy: { nl: '/privacy/', fr: '/fr/confidentialite/' },
   boeking: { nl: '/boeking/', fr: '/fr/reservation/' },
+  hans: { nl: '/hans/', fr: '/fr/hans/' },
 };
 const UNITS = {
   v1: {
@@ -70,7 +71,7 @@ const SHORT_HOURS = { nl: ['Wo 16–22', 'Do 10–22', 'Vr 16–00', 'Za 10–00
 
 const UI = {
   nl: {
-    skip: 'Naar de inhoud', nav: [['huis', 'Vakantiehuis'], ['kaart', 'Kaart'], ['zaal', 'Zaal'], ['home#verhaal', 'Verhaal'], ['contact', 'Contact']],
+    skip: 'Naar de inhoud', nav: [['huis', 'Vakantiehuis'], ['kaart', 'Kaart'], ['zaal', 'Zaal'], ['home#verhaal', 'Verhaal'], ['hans', 'Hans'], ['contact', 'Contact']],
     book: 'Boek je verblijf', menu: 'Menu', close: 'Sluiten', open: 'Menu openen', mainnav: 'Hoofdmenu', langnav: 'Taal',
     addr: 'Grote Markt 15 · Halle', foot: { cafe: 'Café en events', huis: 'Vakantiehuis', follow: 'Volg ons', more: 'Meer', hours: 'Open' },
     footLinks: [['kaart', 'De kaart'], ['huis', 'Het vakantiehuis'], ['zaal', 'Zaal huren'], ['contact', 'Contact'], ['voorwaarden', 'Verhuurvoorwaarden'], ['privacy', 'Privacy']],
@@ -78,7 +79,7 @@ const UI = {
     home: 'Home',
   },
   fr: {
-    skip: 'Aller au contenu', nav: [['huis', 'Maison de vacances'], ['kaart', 'Carte'], ['zaal', 'Salle'], ['home#verhaal', 'Histoire'], ['contact', 'Contact']],
+    skip: 'Aller au contenu', nav: [['huis', 'Maison de vacances'], ['kaart', 'Carte'], ['zaal', 'Salle'], ['home#verhaal', 'Histoire'], ['hans', 'Hans'], ['contact', 'Contact']],
     book: 'Réserver un séjour', menu: 'Menu', close: 'Fermer', open: 'Ouvrir le menu', mainnav: 'Menu principal', langnav: 'Langue',
     addr: 'Grote Markt 15 · Hal', foot: { cafe: 'Café et événements', huis: 'Maison de vacances', follow: 'Suivez-nous', more: 'Plus', hours: 'Ouvert' },
     footLinks: [['kaart', 'La carte'], ['huis', 'La maison de vacances'], ['zaal', 'Louer la salle'], ['contact', 'Contact'], ['voorwaarden', 'Conditions de location'], ['privacy', 'Confidentialité']],
@@ -310,7 +311,7 @@ for (const l of ['nl', 'fr']) {
 <section class="hero dark" id="hero" aria-label="De Gulden Hoorn">
 <div class="left">
 <div class="top"><a class="logo" href="${R.home[l]}" aria-label="De Gulden Hoorn"><img src="/assets/img/mono-wit.png" width="147" height="150" alt="De Gulden Hoorn"></a>
-<nav class="lab" aria-label="${UI[l].mainnav}">${UI[l].nav.slice(0, 4).map(([k, t]) => `<a class="tl" href="${href(k, l)}">${t}</a>`).join('')}${langSwitch('home', l)}<button class="burger lab" type="button" aria-controls="menu" aria-expanded="false"><i></i>${UI[l].menu}</button></nav></div>
+<nav class="lab" aria-label="${UI[l].mainnav}">${UI[l].nav.slice(0, 5).map(([k, t]) => `<a class="tl" href="${href(k, l)}">${t}</a>`).join('')}${langSwitch('home', l)}<button class="burger lab" type="button" aria-controls="menu" aria-expanded="false"><i></i>${UI[l].menu}</button></nav></div>
 <div class="mid">
 ${SLIDES[l].map((sl, i) => `<div class="st${i ? '' : ' on'}"${i ? ' aria-hidden="true" inert' : ''}>
 <p class="lab kicker">${sl.k}</p>
@@ -459,6 +460,32 @@ ${phead(l, { label: tr(d.name, l), mid: ['huis', fr ? 'Maison de vacances' : 'Va
 ${d.photos.length ? `<section class="sec-tight" aria-label="${fr ? 'Photos' : "Foto's"}"><div class="wrap gallery">${d.photos.map(([n, alt]) => `<div class="arc">${img(n, tr(alt, l), { sizes: '(max-width: 900px) 50vw, 25vw' })}</div>`).join('')}</div></section>` : `<section class="sec-tight"><div class="wrap narrow" style="text-align:center"><p class="note">${fr ? 'Les photos de ce logement arrivent bientôt.' : 'Foto’s van deze woning volgen binnenkort.'}</p></div></section>`}
 ${bookingWidget(l, u)}`;
     built.push(page({ key: u, l, hero: d.photo, js: ['booking'], og: d.photo, ld: LD_HUIS(l), title: tr(d.seoTitle, l), desc: tr(d.seoDesc, l), body }));
+  }
+
+  /* ===== HANS (getuigenis, DEMO: voorbeeldtekst tot Hans zijn eigen woorden geeft) ===== */
+  {
+    const demo = `<p class="note" style="margin:0 0 18px"><span class="badge">${fr ? 'texte d’exemple' : 'voorbeeldtekst'}</span> ${fr ? 'Démo : ce texte sera remplacé par les propres mots de Hans.' : 'Demo: deze tekst wordt vervangen door Hans’ eigen woorden.'}</p>`;
+    const quote = fr
+      ? ['Je suis venu à Hal pour le Willemsfonds et j’ai logé au premier étage. Le matin, la lumière de la Grand-Place entre par les grandes fenêtres et on voit la basilique en prenant le café.', 'Le logement est coloré, calme et très bien équipé. En bas, le café vous accueille comme un habitué.', 'Je le recommande vivement à tous ceux qui veulent découvrir Hal.']
+      : ['Ik kwam voor het Willemsfonds naar Halle en logeerde op de eerste verdieping. ’s Ochtends valt het licht van de Grote Markt door de grote ramen binnen en zie je de basiliek bij je koffie.', 'De woning is kleurrijk, rustig en heel goed uitgerust. Beneden in het café word je ontvangen alsof je er al jaren komt.', 'Ik raad het iedereen die Halle wil ontdekken van harte aan.'];
+    const body = `
+${phead(l, { label: 'Hans', photo: 'woonkamer', alt: fr ? 'Le salon du 1er étage, avec canapé rouge' : 'De woonkamer op de eerste verdieping, met rode zetel',
+    title: fr ? 'Hans a logé au premier étage' : 'Hans logeerde op de eerste verdieping',
+    lead: fr ? 'Hans, du Willemsfonds, a passé quelques nuits dans notre logement de vacances. Voici son expérience.' : 'Hans van het Willemsfonds verbleef enkele nachten in onze vakantiewoning. Dit is zijn ervaring.',
+    btns: `<div class="btns"><a class="btn" href="${R.v1[l]}#boeken">${fr ? 'Réserver le 1er étage' : 'Boek verdieping 1'}</a><a class="btn line" href="${R.v1[l]}">${fr ? 'Voir le logement' : 'Bekijk de woning'}</a></div>` })}
+<section class="sec-tight"><div class="wrap narrow" style="text-align:center">
+<p class="lab kicker" style="justify-content:center">${fr ? 'En ses mots' : 'In zijn woorden'}</p>${demo}
+<blockquote class="getuigenis">${quote.map((t) => `<p>${t}</p>`).join('')}<footer class="lab">Hans · Willemsfonds</footer></blockquote>
+${orn('margin-top:28px')}</div></section>
+<section class="sec-tight dark"><div class="wrap narrow" style="text-align:center">
+<h2>${fr ? 'Logez vous aussi au-dessus du café' : 'Logeer zelf boven het café'}</h2>
+<p>${fr ? 'Deux logements de vacances sur la Grand-Place de Hal, jusqu’à 4 personnes chacun. Réservez directement chez nous.' : 'Twee vakantiewoningen op de Grote Markt van Halle, elk tot 4 personen. Boek rechtstreeks bij ons.'}</p>
+<div class="btns" style="justify-content:center;margin-top:24px"><a class="btn" href="${R.huis[l]}#boeken">${UI[l].book}</a><a class="btn line" style="color:var(--wit);border-color:var(--wit)" href="${R.v1[l]}">${fr ? 'Le 1er étage' : 'Verdieping 1'}</a></div>
+</div></section>`;
+    built.push(page({ key: 'hans', l, hero: 'woonkamer', og: 'woonkamer', noindex: true,
+      title: fr ? 'Hans du Willemsfonds a logé chez nous · De Gulden Hoorn' : 'Hans van het Willemsfonds logeerde bij ons · De Gulden Hoorn',
+      desc: fr ? 'Hans, du Willemsfonds, a logé au 1er étage de De Gulden Hoorn, sur la Grand-Place de Hal, et raconte son séjour.' : 'Hans van het Willemsfonds logeerde op de eerste verdieping van De Gulden Hoorn, op de Grote Markt van Halle, en vertelt over zijn verblijf.',
+      body }));
   }
 
   /* ===== KAART ===== */
